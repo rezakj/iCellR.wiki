@@ -9,7 +9,7 @@ For citation please use this link (our manuscript is in preparation): https://gi
 
 iCellR publications: [PMID 31744829](https://pubmed.ncbi.nlm.nih.gov/31744829-in-vivo-epigenetic-crispr-screen-identifies-asf1a-as-an-immunotherapeutic-target-in-kras-mutant-lung-adenocarcinoma/?from_term=alireza+khodadadi-jamayran&from_filter=years.2019-2019&from_pos=5)
 
-If you are using FlowJo or SeqGeq, they have made plugins for iCellR and other single cell tools: https://www.flowjo.com/exchange/#/ (list of all plugins) and https://www.flowjo.com/exchange/#/plugin/profile?id=34 (iCellR plugin)
+If you are using FlowJo or SeqGeq, they have made plugins for iCellR and other single cell tools: https://www.flowjo.com/exchange/#/ (list of all plugins) and https://www.flowjo.com/exchange/#/plugin/profile?id=34 (iCellR plugin). [SeqGeq DE tutorial](https://www.youtube.com/watch?v=gXFmWRpdwow)
 
 Tutorials: [example 1 code](https://genome.med.nyu.edu/results/external/iCellR/example1/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example1/)
 
@@ -816,7 +816,7 @@ heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters"
  - Run data imputation
 
 ```r
-my.obj <- run.impute(my.obj, dims = 1:10, cell.ratio = 2, data.type = "pca")
+my.obj <- run.impute(my.obj, dims = 1:10, nn = 10, data.type = "pca")
 
 # more examples
 # my.obj <- run.impute(my.obj, cell.ratio = 2, data.type = "tsne")
@@ -953,11 +953,14 @@ cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "heatmap")
 ```r
 clust.stats.plot(my.obj, plot.type = "box.mito", interactive = F)
 clust.stats.plot(my.obj, plot.type = "box.gene", interactive = F)
+clust.stats.plot(my.obj, plot.type = "pie.cc", interactive = F)
 ```
 
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/6_cluster_mito_ratio.png" width="400"/>
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/5_cluster_gene_cov.png" width="400"/>      
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/5_cluster_gene_cov.png" width="400"/>  
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cc.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cc2.png" width="400"/> 
 </p>
 
 
@@ -1199,7 +1202,14 @@ plot_pseudotime_heatmap(my.monoc.obj[MyGenes,],
 	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/14_monocol.png" />
 </p>
 
-# How to perform canonical correlation analysis (CCA) for sample alignment 
+# Batch correction (sample alignment) methods:
+1- CCA
+
+2- MNN
+
+3- Anchor 
+
+# 1- How to perform canonical correlation analysis (CCA) for sample alignment 
 
 ```r
 # this function runs Seurat in the background but only works best if you have 2 samples. 
@@ -1273,11 +1283,11 @@ my.obj <- gene.stats(my.obj, which.data = "main.data")
 my.obj <- make.gene.model(my.obj)
 
 ###### See data without CCA
-my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main",batch.norm = F)
+my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 
 my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn") 
 
-UMAP_NoCCA <- cluster.plot(my.obj,plot.type = "umap",cell.color = "black",col.by = "conditions",cell.transparency = 0.5,interactive = F)
+UMAP_NoCCA <- cluster.plot(my.obj,plot.type = "umap",cell.color = "black",col.by = "conditions",cell.transparency = 0.5)
 
 PCA <- cluster.plot(my.obj,plot.type = "pca",cell.color = "black",col.by = "conditions",cell.transparency = 0.5,interactive = F)
 
@@ -1305,7 +1315,7 @@ Before and After CCA
 </p>
 
 
-# How to perform mutual nearest neighbor (MNN) sample alignment 
+# 2- How to perform mutual nearest neighbor (MNN) sample alignment 
 
 ```r
 library(iCellR)
@@ -1400,7 +1410,7 @@ Before and After MNN analysis
 </p>
 
 
-# How to perform Seurat's anchor (integration) sample alignment 
+# 3- How to perform Seurat's anchor (integration) sample alignment 
 
 ```r
 library(iCellR)
@@ -1788,12 +1798,12 @@ my.obj <- adt.rna.merge(my.obj, adt.data = "main")
 
 # run PCA and the rest is as above
 
-my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main",batch.norm = F)
+my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 
 # 2 pass PCA 
 my.obj <- find.dim.genes(my.obj, dims = 1:20,top.pos = 20, top.neg = 20)
 # second round PC
-my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main",batch.norm = F)
+my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 
 my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn")
 
