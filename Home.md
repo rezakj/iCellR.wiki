@@ -1,13 +1,15 @@
 # iCellR
 iCellR is an interactive R package to work with high-throughput single cell sequencing technologies (i.e scRNA-seq, scVDJ-seq and CITE-seq).
 
+News (april 2020): see our imputation/coverage correction (CC) and batch alignment (CCCA and CPCA) methods. More databases added for cell type prediction. 
+
 Link to Comprehensive R Archive Network [(CRAN)](https://cran.r-project.org/web/packages/iCellR/index.html).  Link to manual: [Manual](https://cran.r-project.org/web/packages/iCellR/iCellR.pdf)
 
 Link to a video tutorial for CITE-Seq and scRNA-Seq analysis: [Video](https://vimeo.com/337822487)
 
-For citation please use this link (our manuscript is in preparation): https://github.com/rezakj/iCellR
+For citation use this: https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1
 
-iCellR publications: [PMID 31744829](https://pubmed.ncbi.nlm.nih.gov/31744829-in-vivo-epigenetic-crispr-screen-identifies-asf1a-as-an-immunotherapeutic-target-in-kras-mutant-lung-adenocarcinoma/?from_term=alireza+khodadadi-jamayran&from_filter=years.2019-2019&from_pos=5)
+iCellR publications: [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA)
 
 If you are using FlowJo or SeqGeq, they have made plugins for iCellR and other single cell tools: https://www.flowjo.com/exchange/#/ (list of all plugins) and https://www.flowjo.com/exchange/#/plugin/profile?id=34 (iCellR plugin). [SeqGeq DE tutorial](https://www.youtube.com/watch?v=gXFmWRpdwow)
 
@@ -75,10 +77,14 @@ To run a test sample follow these steps:
 library("iCellR")
 my.data <- load10x("filtered_gene_bc_matrices/hg19/")
 
-# This directory includes; barcodes.tsv, genes.tsv/features.tsv and matrix.mtx files (data could be zipped or unzipped).
+# This directory includes; barcodes.tsv, genes.tsv/features.tsv and matrix.mtx files
+# Data could be zipped or unzipped.
 
 # if your data is in a csv or tsv format read it like this example
 # my.data <- read.delim("CITE-Seq_sample_RNA.tsv.gz",header=TRUE)
+
+# if your data is in a h5 format read it like this example
+# data <- load.h5("filtered_feature_bc_matrix.h5")
 ```
 
 To see the help page for each function use question mark as: 
@@ -381,7 +387,7 @@ head(my.obj@gene.model)
 #	interactive = T,
 #	out.name = "plot4_gene.model")
 ```
-To view an the html intractive plot click on this links: [Dispersion plot](https://rawgit.com/rezakj/scSeqR/dev/doc/gene.model.html)
+To view an the html interactive plot click on this links: [Dispersion plot](https://rawgit.com/rezakj/scSeqR/dev/doc/gene.model.html)
 
 
 <p align="center">
@@ -424,7 +430,7 @@ Here we cluster the first 10 dimensions of the data which is converted to princi
 
  With the following indexing methods: "kl", "ch", "hartigan", "ccc", "scott", "marriot", "trcovw", "tracew", "friedman", "rubin", "cindex", "db", "silhouette", "duda", "pseudot2", "beale", "ratkowsky", "ball", "ptbiserial", "gap", "frey", "mcclain", "gamma", "gplus", "tau", "dunn", "hubert", "sdindex", "dindex", "sdbw"
 
-We recomand to use the defult options as below:
+We recomend to use the defult options as below:
 
 ```r
 my.obj <- run.clustering(my.obj, 
@@ -471,12 +477,15 @@ my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
 my.obj <- run.pc.tsne(my.obj, dims = 1:10)
 
 # UMAP
-my.obj <- run.umap(my.obj, dims = 1:10, method = "naive")
-# or 
-# my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn") 
+my.obj <- run.umap(my.obj, dims = 1:10)
 
 # diffusion map
-# this requires python packge phate 
+# this requires python packge phate or destiny
+# How to install destiny
+# if (!requireNamespace("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+# BiocManager::install("destiny")
+# How to install phate
 # pip install --user phate
 # Install phateR version 2.9
 # wget https://cran.r-project.org/src/contrib/Archive/phateR/phateR_0.2.9.tar.gz
@@ -487,6 +496,9 @@ my.obj <- run.umap(my.obj, dims = 1:10, method = "naive")
 
 
 # optional 
+# library(destiny)
+# my.obj <- run.diffusion.map(my.obj, dims = 1:10)
+# or 
 # library(phateR)
 # my.obj <- run.diffusion.map(my.obj, dims = 1:10, method = "phate")
 ```
@@ -518,7 +530,7 @@ grid.arrange(A,B,C,D)
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/2_AllConds.png"/>      
 </p>
 
-- 3D plots, density plots and intractive plots 
+- 3D plots, density plots and interactive plots 
 
 ```r
 # 2D
@@ -532,7 +544,7 @@ cluster.plot(my.obj,
 	clust.dim = 2,
 	interactive = F)
 	
-# intractive 2D
+# interactive 2D
 cluster.plot(my.obj,
 	plot.type = "tsne",
 	col.by = "clusters",
@@ -540,7 +552,7 @@ cluster.plot(my.obj,
 	interactive = T,
 	out.name = "tSNE_2D_clusters")
 
-# intractive 3D
+# interactive 3D
 cluster.plot(my.obj,
 	plot.type = "tsne",
 	col.by = "clusters",
@@ -616,41 +628,53 @@ cluster.plot(my.obj,
 	cond.shape = T,
 	interactive = T,
 	out.name = "2d_UMAP_clusters_conds")
+	
+# or 
+cluster.plot(my.obj,
+              cell.size = 0.5,
+              plot.type = "umap",
+              cell.color = "black",
+              back.col = "white",
+              col.by = "conditions",
+              cell.transparency = 0.5,
+              clust.dim = 2,
+              interactive = F,cond.facet = T)
 ```
 
 
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds_clusts.gif"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds_clusts.gif" width="400"/>
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/AllConds_clusts.png" width="400"/>
 </p>
 
 
 - Normalized cell frequencies in clusters and conditions
 
 ```r
-# If normalize.ncell = TRUE it would down sample the conditions randomly so all the conditions have equal number of cells, if FALSE it would output the raw cell counts.
+# If normalize.ncell = TRUE it would normalize based on total cell counts (main.data) in each condition. 
 
 # bar plot
-clust.cond.info(my.obj, plot.type = "bar", normalize.ncell = FALSE, my.out.put = "plot")
+clust.cond.info(my.obj, plot.type = "bar", normalize.ncell = TRUE, my.out.put = "plot")
 # Pie chart 
-clust.cond.info(my.obj, plot.type = "pie", normalize.ncell = FALSE, ,my.out.put = "plot")
+clust.cond.info(my.obj, plot.type = "pie", normalize.ncell = TRUE, ,my.out.put = "plot")
 
 # data 
-my.obj <- clust.cond.info(my.obj, plot.type = "bar", normalize.ncell = F)
+my.obj <- clust.cond.info(my.obj, plot.type = "bar")
 #head(my.obj@my.freq)
-#  conditions clusters Freq
-#1       ctrl        1  199
-#2         KO        1  170
-#3         WT        1  182
-#4       ctrl        2  106
-#5         KO        2  116
-#6         WT        2  113
+#  conditions  TC SF clusters Freq Norm.Freq
+#1       Ctrl 897  1        1  124       124
+#2       Ctrl 897  1        4  167       167
+#3       Ctrl 897  1        3   52        52
+#4       Ctrl 897  1        2   59        59
+#5       Ctrl 897  1        5    5         5
+#6       Ctrl 897  1        8  132       132
 ```
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/3_clust_cond_freq_info_bar.png" width="400"/>
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/4_clust_cond_freq_info_pie.png" width="400"/> 	
 </p>
 
-- Avrage expression per cluster
+- Average expression per cluster
 
 ```r
 # remember to run this command again if you recluster the data (change the number of clusters). 
@@ -903,51 +927,6 @@ grid.arrange(A,B,C,D)
 </p>
  
  
- - Cell type prediction using ImmGen
- 
-Note that ImmGen is mouse genome data and the sample data here is human. For 157 ULI-RNA-Seq samples use this meta data: [metadata](https://github.com/rezakj/scSeqR/blob/dev/doc/uli_RNA_metadat.txt). 
-
-```r
-Cluster = 8
-MyGenes <- top.markers(marker.genes, topde = 40, min.base.mean = 0.2, cluster = Cluster)
-# plot 
-cell.type.pred(immgen.data = "rna", gene = MyGenes, plot.type = "point.plot")
-# and
-cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "point.plot", top.cell.types = 50)
-# or 
-cell.type.pred(immgen.data = "rna", gene = MyGenes, plot.type = "heatmap")
-# and
-cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "heatmap")
-
-# And finally check the genes in the cells and find the common ones to predict
-# heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters")
-
-# As you can see cluster 8 is most likely to be B-cells.  
-
-# for tissue type prediction use this:
-#cell.type.pred(immgen.data = "mca", gene = MyGenes, plot.type = "point.plot")
-```
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_pointPlot_RNA_Cluster_7.png" />
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_pointPlot_ULI-RNA_Cluster_7.png" /> 
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_heatmap_RNA_Cluster_7.png" /> 
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_heatmap_ULI-RNA_Cluster_7.png" />	
-</p>
-
-
- - Pathway analysis
- 
-```r
-# Pathway  
-# pathways.kegg(my.obj, clust.num = 7) 
-# this function is being improved and soon will be available
-```
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/7_cluster_KEGGpathways.png" />    
-</p>
-
 - QC on clusters 
 
 ```r
@@ -972,9 +951,9 @@ a-Comparing a cluster/clusters with different cluster/clusters (e.g. cluster 1 a
 
 b-Comparing a cluster/clusters with different cluster/clusters only in one/more condition/conditions (e.g. cluster 1 vs cluster 2 but only the WT sample)
 
-c-Comparing a condtion/condtions with different condtion/condtions (e.g. WT vs KO)
+c-Comparing a condition/conditions with different condition/conditions (e.g. WT vs KO)
 
-d-Comparing a condtion/condtions with different condtion/condtions only in one/more cluster/clusters (e.g. cluster 1 WT vs cluster 1 KO)
+d-Comparing a condition/conditions with different condition/conditions only in one/more cluster/clusters (e.g. cluster 1 WT vs cluster 1 KO)
 
 ```r
 diff.res <- run.diff.exp(my.obj, de.by = "clusters", cond.1 = c(1,4), cond.2 = c(2))
@@ -998,13 +977,13 @@ head(diff.res1)
 
 # more examples 
 
-# Comparing a condtion/condtions with different condtion/condtions (e.g. WT vs KO)
+# Comparing a condition/conditions with different condition/conditions (e.g. WT vs KO)
 diff.res <- run.diff.exp(my.obj, de.by = "conditions", cond.1 = c("WT"), cond.2 = c("KO"))
 
 # Comparing a cluster/clusters with different cluster/clusters (e.g. cluster 1 and 2 vs. 4)
 diff.res <- run.diff.exp(my.obj, de.by = "clusters", cond.1 = c(1,4), cond.2 = c(2))
 
-# Comparing a condtion/condtions with different condtion/condtions only in one/more cluster/clusters (e.g. cluster 1 WT vs cluster 1 KO)
+# Comparing a condition/conditions with different condition/conditions only in one/more cluster/clusters (e.g. cluster 1 WT vs cluster 1 KO)
 diff.res <- run.diff.exp(my.obj, de.by = "clustBase.condComp", cond.1 = c("WT"), cond.2 = c("KO"), base.cond = 1)
 
 # Comparing a cluster/clusters with different cluster/clusters only in one/more condition/conditions (e.g. cluster 1 vs cluster 2 but only the WT sample)
@@ -1083,7 +1062,7 @@ my.plot <- gene.plot(my.obj, gene = "GNLY",
 	clust.dim = 2,
 	interactive = F)
 
-cell.gating(my.obj, my.plot = my.plot)	
+cell.gating(my.obj, my.plot = my.plot, plot.type = "tsne")	
 
 # or 
 
@@ -1100,11 +1079,175 @@ cell.gating(my.obj, my.plot = my.plot)
 </p>
 
 
-After downloading the cell ids, use the following cammand to rename their cluster. 
+After downloading the cell ids, use the following command to rename their cluster. 
 
 ```r
 my.obj <- gate.to.clust(my.obj, my.gate = "cellGating.txt", to.clust = 10)
  ```
+ 
+# Batch correction (sample alignment) methods:
+1- CPCA (iCellR)** recommended (faster than CCCA)
+
+2- CCCA (iCellR)* recommended
+
+3- MNN (scran wraper) optional
+
+4- MultiCCA (Seurat wraper) optional
+
+# 1- How to perform Combined Principal Component Alignment (CPCA)
+
+We analyzed nine PBMC sample datasets provided by the Broad Institute to detect batch
+differences. These datasets were generated using varying technologies, including 10x
+Chromium v2 (3 samples), 10x Chromium v3, CEL-Seq2, Drop-seq, inDrop, Seq-Well and
+SMART-Seq. For more info read:
+https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1
+
+```r
+## download an object of 9 PBMC samples 
+sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/pbmc_data/my.obj.Robj"
+
+# download the file
+download.file(url = sample.file.url,
+     destfile = "my.obj.Robj",
+     method = "auto")
+     
+### load iCellR and the object 
+library(iCellR)
+load("my.obj.Robj")
+
+### run PCA on top 2000 genes 
+
+my.obj <- run.pca(my.obj, top.rank = 2000)
+
+### find best genes for second round PCA or batch alignment
+
+my.obj <- find.dim.genes(my.obj, dims = 1:30,top.pos = 20, top.neg = 20)
+length(my.obj@gene.model)
+
+########### Batch alignment (CPCA method)
+
+my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CPCA", method = "gene.model", gene.list = my.obj@gene.model)
+
+### impute data 
+
+my.obj <- run.impute(my.obj,dims = 1:10,data.type = "pca", nn = 10)
+
+### tSNE and UMAP
+my.obj <- run.pc.tsne(my.obj, dims = 1:10)
+my.obj <- run.umap(my.obj, dims = 1:10)
+
+### save object 
+save(my.obj, file = "my.obj.Robj")
+
+### plot
+
+ library(gridExtra)
+A= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.1)
+B= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.1) 
+C= cluster.plot(my.obj,plot.type = "umap",col.by = "conditions",interactive = F,cell.size = 0.1)
+D=cluster.plot(my.obj,plot.type = "tsne",col.by = "conditions",interactive = F,cell.size = 0.1)
+
+png('AllClusts.png', width = 12, height = 12, units = 'in', res = 300)
+grid.arrange(A,B,C,D)
+dev.off()
+
+png('AllConds_clusts.png', width = 15, height = 15, units = 'in', res = 300)
+cluster.plot(my.obj,
+              cell.size = 0.5,
+              plot.type = "umap",
+              cell.color = "black",
+              back.col = "white",
+              cell.transparency = 1,
+              clust.dim = 2,
+              interactive = F,cond.facet = T)
+dev.off()
+
+
+genelist = c("PPBP","LYZ","MS4A1","GNLY","FCGR3A","NKG7","CD14","S100A9","CD3E","CD8A","CD4","CD19","IL7R","FOXP3","EPCAM")
+
+for(i in genelist){
+	MyPlot <- gene.plot(my.obj, gene = i, 
+		interactive = F,
+		conds.to.plot = NULL,
+		cell.size = 0.1,
+		data.type = "main",
+		plot.data.type = "umap",
+		scaleValue = T,
+		min.scale = -2.5,max.scale = 2.0,
+		cell.transparency = 1)
+	NameCol=paste("PL",i,sep="_")
+	eval(call("<-", as.name(NameCol), MyPlot))
+}
+
+UMAP = cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.1, anno.size=5)
+library(cowplot)
+filenames <- ls(pattern="PL_")
+filenames <- c("UMAP", filenames)
+
+png('genes.png',width = 18, height = 15, units = 'in', res = 300)
+plot_grid(plotlist=mget(filenames))
+dev.off()
+
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aCPCA.png" />
+	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/aS3.png" />
+	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/aS1.png" />
+</p>
+
+
+# 2- How to perform Combined Coverage Correction Alignment (CCCA)
+
+```r
+# same as above only change the option to CCCA
+
+my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CCCA", method = "gene.model", gene.list = my.obj@gene.model)
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aCCCA.png" />
+</p>
+
+
+# 3- How to perform mutual nearest neighbor (MNN) sample alignment 
+
+```r
+# same as above only use run.mnn function instead of iba.
+###### Run MNN 
+# This would automatically run all the samples in your experiment 
+
+library(scran)
+my.obj <- run.mnn(my.obj, k=20, d=50, method = "gene.model", gene.list = my.obj@gene.model)
+
+# detach the scran pacakge after MNN as it masks some of the functions 
+detach("package:scran", unload=TRUE)
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aMNN.png" />
+</p>
+
+
+# 4- How to perform Seurat's MultiCCA (integration) sample alignment 
+
+```r
+# same as above only use run.anchor function instead of iba.
+###### Run Anchor 
+# This would automatically run all the samples in your experiment 
+
+library(Seurat)
+my.obj <- run.anchor(my.obj,
+    normalization.method = "SCT",
+    scale.factor = 10000,
+    selection.method = "vst",
+    nfeatures = 2000,
+    dims = 1:20)
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aSeurat.png" />
+</p>
 
  - Pseudotime analysis
  
@@ -1200,298 +1343,6 @@ plot_pseudotime_heatmap(my.monoc.obj[MyGenes,],
  <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/13_monocol.png" />
 	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/14_monocol.png" />
-</p>
-
-# Batch correction (sample alignment) methods:
-1- CCA
-
-2- MNN
-
-3- Anchor 
-
-# 1- How to perform canonical correlation analysis (CCA) for sample alignment 
-
-```r
-# this function runs Seurat in the background but only works best if you have 2 samples. 
-# If you have more than 2 samples it's best to run the commands explained in the next code block MNN.
-# After CCA just replace the pca.data slot of iCellR with CCA results from Seurat. 
-
-# We recommand running MNN alignment instead of CCA
-
-library(iCellR)
-library(Seurat)
-
-# download sample 1
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/sample1_for_CCA.tsv.gz"
-
-download.file(url = sample.file.url, 
-     destfile = "sample1_for_CCA.tsv.gz", 
-     method = "auto")  
-
-
-# download sample 2
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/sample2_for_CCA.tsv.gz"
-
-download.file(url = sample.file.url, 
-     destfile = "sample2_for_CCA.tsv.gz", 
-     method = "auto")  
-
-# Read both samples 
-S1 <- read.table("sample1_for_CCA.tsv.gz")
-head(S1)[1:5]
-
-S2 <- read.table("sample2_for_CCA.tsv.gz")
-head(S2)[1:5]
-
-# aggregate both samples  
-my.data <- data.aggregation(samples = c("S1","S2"), condition.names = c("S1","S2"))
-
-# make object
-my.obj <- make.obj(my.data)
-
-# QC
-my.obj <- qc.stats(my.obj,
-s.phase.genes = s.phase, 
-g2m.phase.genes = g2m.phase)
-
-# filter
-my.obj <- cell.filter(my.obj)
-
-## CCA 
-
-require(devtools)
-install_version("Seurat", version = "2.3.4", repos = "http://cran.us.r-project.org")
-library(Seurat)
-
-# this function runs Seurat in the background but only works best if you have 2 samples. 
-# If you have more than 2 samples it's best to run the commands explained in the next code block MNN.
-# After CCA just replace the pca.data slot of iCellR with CCA results from Seurat. 
-
-my.obj <- run.cca(my.obj,
-	top.vari.genes = 1000,
-	cc.number = 30,
-	dims.align = 1:20,
-	normalize.data = TRUE,
-	scale.data = TRUE,
-	normalization.method = "LogNormalize",
-	scale.factor = 10000,
-	display.progress = TRUE)
-
-################ Normalize, gene stats and gene model for PCA
-my.obj <- norm.data(my.obj, norm.method = "ranked.glsf", top.rank = 500) 
-my.obj <- gene.stats(my.obj, which.data = "main.data")
-my.obj <- make.gene.model(my.obj)
-
-###### See data without CCA
-my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
-
-my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn") 
-
-UMAP_NoCCA <- cluster.plot(my.obj,plot.type = "umap",cell.color = "black",col.by = "conditions",cell.transparency = 0.5)
-
-PCA <- cluster.plot(my.obj,plot.type = "pca",cell.color = "black",col.by = "conditions",cell.transparency = 0.5,interactive = F)
-
-##### See data with CCA
-# replace PCA with CCA
-attributes(my.obj)$pca.data <- my.obj@cca.data
-
-my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn") 
-
-UMAP_CCA <- cluster.plot(my.obj,plot.type = "umap",cell.color = "black",col.by = "conditions",cell.transparency = 0.5,interactive = F)
-
-Aligned_CCA <- cluster.plot(my.obj,plot.type = "pca",cell.color = "black",col.by = "conditions",cell.transparency = 0.5,interactive = F)
-
-# plot
-library(gridExtra)
-png('Compare.png', width = 8, height = 8, units = 'in', res = 300)
-grid.arrange(UMAP_NoCCA,PCA,UMAP_CCA,Aligned_CCA)
-dev.off()
-
-```
-Before and After CCA
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Compare.png" />
-</p>
-
-
-# 2- How to perform mutual nearest neighbor (MNN) sample alignment 
-
-```r
-library(iCellR)
-
-# download sample 1
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/sample1_for_CCA.tsv.gz"
-
-download.file(url = sample.file.url, 
-     destfile = "sample1_for_CCA.tsv.gz", 
-     method = "auto")  
-
-
-# download sample 2
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/sample2_for_CCA.tsv.gz"
-
-download.file(url = sample.file.url, 
-     destfile = "sample2_for_CCA.tsv.gz", 
-     method = "auto")  
-
-# Read both samples 
-S1 <- read.table("sample1_for_CCA.tsv.gz")
-head(S1)[1:5]
-
-S2 <- read.table("sample2_for_CCA.tsv.gz")
-head(S2)[1:5]
-
-# aggregate both samples  
-my.data <- data.aggregation(samples = c("S1","S2"), condition.names = c("S1","S2"))
-
-# make object
-my.obj <- make.obj(my.data)
-
-# QC
-my.obj <- qc.stats(my.obj,
-s.phase.genes = s.phase, 
-g2m.phase.genes = g2m.phase)
-
-# filter
-my.obj <- cell.filter(my.obj)
-my.obj <- gene.stats(my.obj, which.data = "main.data")
-
-my.obj <- make.gene.model(my.obj, my.out.put = "data",
-	dispersion.limit = 1.5,
-	base.mean.rank = 500,
-	no.mito.model = T,
-	mark.mito = T,
-	interactive = F,
-	no.cell.cycle = T,
-	out.name = "gene.model")
-	
-###### Run MNN 
-# This would automatically run all the samples in your experiment 
-
-library(scran)
-my.obj <- run.mnn(my.obj,
-    top.rank = 500,
-    k=20,
-    d=50)
-
-# detach the scran pacakge after MNN as it masks some of the functions 
-detach("package:scran", unload=TRUE)
-
-# or 
-#my.obj <- run.mnn(my.obj,
-#    method = "gene.model",
-#    gene.list = my.obj@gene.model,
-#    k=20,
-#    d=50)
-
-# By running MNN alignment you replace the PCA data slot and there is no need to run PCA. 
-# If you run PCA, MNN results will be replaced. (Do only if you want to see the results before and after MNN)
-
-# detach scran
-detach("package:scran", unload=TRUE)
-
-# normaliza the main data for iCellR analyses
-my.obj <- norm.data(my.obj, norm.method = "ranked.glsf", top.rank = 500)
-
-## run tSNE 
-my.obj <- run.pc.tsne(my.obj, dims = 1:10)
-my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn")
-
-cluster.plot(my.obj,plot.type = "tsne",col.by = "conditions",interactive = F)
-
-cluster.plot(my.obj,plot.type = "umap",col.by = "conditions",interactive = F)
-```
-
-Before and After MNN analysis
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/MNN.png" />
-</p>
-
-
-# 3- How to perform Seurat's anchor (integration) sample alignment 
-
-```r
-library(iCellR)
-
-# download sample 1
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/sample1_for_CCA.tsv.gz"
-
-download.file(url = sample.file.url, 
-     destfile = "sample1_for_CCA.tsv.gz", 
-     method = "auto")  
-
-
-# download sample 2
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/sample2_for_CCA.tsv.gz"
-
-download.file(url = sample.file.url, 
-     destfile = "sample2_for_CCA.tsv.gz", 
-     method = "auto")  
-
-# Read both samples 
-S1 <- read.table("sample1_for_CCA.tsv.gz")
-head(S1)[1:5]
-
-S2 <- read.table("sample2_for_CCA.tsv.gz")
-head(S2)[1:5]
-
-# aggregate both samples  
-my.data <- data.aggregation(samples = c("S1","S2"), condition.names = c("S1","S2"))
-
-# make object
-my.obj <- make.obj(my.data)
-
-# QC
-my.obj <- qc.stats(my.obj,
-s.phase.genes = s.phase, 
-g2m.phase.genes = g2m.phase)
-
-# filter
-my.obj <- cell.filter(my.obj)
-my.obj <- gene.stats(my.obj, which.data = "main.data")
-
-my.obj <- make.gene.model(my.obj, my.out.put = "data",
-	dispersion.limit = 1.5,
-	base.mean.rank = 500,
-	no.mito.model = T,
-	mark.mito = T,
-	interactive = F,
-	no.cell.cycle = T,
-	out.name = "gene.model")
-	
-###### Run Anchor 
-# This would automatically run all the samples in your experiment 
-
-library(Seurat)
-my.obj <- run.anchor(my.obj,
-    top.rank = 500,
-    normalization.method = "LogNormalize",
-    scale.factor = 10000,
-    selection.method = "vst",
-    nfeatures = 2000,
-    dims = 1:20)
-
-# By running Anchor alignment you replace the PCA data slot and there is no need to run PCA. 
-# If you run PCA, Anchor results will be replaced. (Do only if you want to see the results before and after MNN)
-
-# normaliza the main data for iCellR analyses
-my.obj <- norm.data(my.obj, norm.method = "ranked.glsf", top.rank = 500)
-
-## run tSNE 
-my.obj <- run.pc.tsne(my.obj, dims = 1:10)
-my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn")
-
-cluster.plot(my.obj,plot.type = "tsne",col.by = "conditions",interactive = F)
-
-cluster.plot(my.obj,plot.type = "umap",col.by = "conditions",interactive = F)
-```
-
-Before and After Anchor analysis
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Anchor.png" />
 </p>
 
 # How to demultiplex with hashtag oligos (HTOs)
@@ -1805,7 +1656,7 @@ my.obj <- find.dim.genes(my.obj, dims = 1:20,top.pos = 20, top.neg = 20)
 # second round PC
 my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 
-my.obj <- run.umap(my.obj, dims = 1:10, method = "umap-learn")
+my.obj <- run.umap(my.obj, dims = 1:10)
 
 # check your object 
 my.obj
@@ -1884,6 +1735,104 @@ grid.arrange(A,B,C,D)
 Here is an example of how to add VDJ data.
 
  ```r
+ ###### an example file 
+ my.vdj <- read.csv(file = system.file('extdata', 'all_contig_annotations.csv',
+               package = 'iCellR'),
+               as.is = TRUE)
+	       
+###
+head(My.VDJ)
+#  raw_clonotype_id            barcode is_cell                   contig_id
+#1       clonotype1 ACGCCAGCAAGCGCTC.1    True ACGCCAGCAAGCGCTC-1_contig_2
+#2       clonotype1 AACGTTGAGTACGATA.1    True AACGTTGAGTACGATA-1_contig_2
+#3       clonotype1 AACTCTTGTCAAAGCG.1    True AACTCTTGTCAAAGCG-1_contig_1
+#4       clonotype1 AACGTTGAGTACGATA.1    True AACGTTGAGTACGATA-1_contig_1
+#5       clonotype1 ACGCCAGCAAGCGCTC.1    True ACGCCAGCAAGCGCTC-1_contig_1
+#6       clonotype1 ACGATGTTCTGGTATG.1    True ACGATGTTCTGGTATG-1_contig_2
+#  high_confidence length chain  v_gene d_gene  j_gene c_gene full_length
+#1            True    571   TRA  TRAV27   None  TRAJ37   TRAC        True
+#2            True    730   TRA  TRAV27   None  TRAJ37   TRAC        True
+#3            True    722   TRB TRBV6-3  TRBD2 TRBJ1-1  TRBC1        True
+#4            True    723   TRB TRBV6-3  TRBD2 TRBJ1-1  TRBC1        True
+#5            True    722   TRB TRBV6-3  TRBD2 TRBJ1-1  TRBC1        True
+#6            True    726   TRA  TRAV27   None  TRAJ37   TRAC        True
+#  productive           cdr3                                    cdr3_nt reads
+#1       True CAGGRSSNTGKLIF TGTGCAGGAGGACGCTCTAGCAACACAGGCAAACTAATCTTT 14241
+#2       True CAGGRSSNTGKLIF TGTGCAGGAGGACGCTCTAGCAACACAGGCAAACTAATCTTT 27679
+#3       True CASRTGAGATEAFF TGTGCCAGCAGGACCGGGGCGGGAGCCACTGAAGCTTTCTTT 51844
+#4       True CASRTGAGATEAFF TGTGCCAGCAGGACCGGGGCGGGAGCCACTGAAGCTTTCTTT 38120
+#5       True CASRTGAGATEAFF TGTGCCAGCAGGACCGGGGCGGGAGCCACTGAAGCTTTCTTT 24635
+#6       True CAGGRSSNTGKLIF TGTGCAGGAGGACGCTCTAGCAACACAGGCAAACTAATCTTT 13720
+#  umis       raw_consensus_id my.raw_clonotype_id clonotype.Freq proportion
+#1    8 clonotype1_consensus_2          clonotype1             43  0.1572212
+#2   10 clonotype1_consensus_2          clonotype1             43  0.1572212
+#3   24 clonotype1_consensus_1          clonotype1             43  0.1572212
+#4   23 clonotype1_consensus_1          clonotype1             43  0.1572212
+#5   11 clonotype1_consensus_1          clonotype1             43  0.1572212
+#6    7 clonotype1_consensus_2          clonotype1             43  0.1572212
+#  total.colonotype
+#1              109
+#2              109
+#3              109
+#4              109
+#5              109
+#6              109
+
+#### Prepare the vdj file
+     My.VDJ <- prep.vdj(vdj.data = my.vdj, cond.name = "NULL")
+###
+head(My.VDJ)
+#  raw_clonotype_id            barcode is_cell                   contig_id
+#1       clonotype1 ACGCCAGCAAGCGCTC.1    True ACGCCAGCAAGCGCTC-1_contig_2
+#2       clonotype1 AACGTTGAGTACGATA.1    True AACGTTGAGTACGATA-1_contig_2
+#3       clonotype1 AACTCTTGTCAAAGCG.1    True AACTCTTGTCAAAGCG-1_contig_1
+#4       clonotype1 AACGTTGAGTACGATA.1    True AACGTTGAGTACGATA-1_contig_1
+#5       clonotype1 ACGCCAGCAAGCGCTC.1    True ACGCCAGCAAGCGCTC-1_contig_1
+#6       clonotype1 ACGATGTTCTGGTATG.1    True ACGATGTTCTGGTATG-1_contig_2
+#  high_confidence length chain  v_gene d_gene  j_gene c_gene full_length
+#1            True    571   TRA  TRAV27   None  TRAJ37   TRAC        True
+#2            True    730   TRA  TRAV27   None  TRAJ37   TRAC        True
+#3            True    722   TRB TRBV6-3  TRBD2 TRBJ1-1  TRBC1        True
+#4            True    723   TRB TRBV6-3  TRBD2 TRBJ1-1  TRBC1        True
+#5            True    722   TRB TRBV6-3  TRBD2 TRBJ1-1  TRBC1        True
+#6            True    726   TRA  TRAV27   None  TRAJ37   TRAC        True
+#  productive           cdr3                                    cdr3_nt reads
+#1       True CAGGRSSNTGKLIF TGTGCAGGAGGACGCTCTAGCAACACAGGCAAACTAATCTTT 14241
+#2       True CAGGRSSNTGKLIF TGTGCAGGAGGACGCTCTAGCAACACAGGCAAACTAATCTTT 27679
+#3       True CASRTGAGATEAFF TGTGCCAGCAGGACCGGGGCGGGAGCCACTGAAGCTTTCTTT 51844
+#4       True CASRTGAGATEAFF TGTGCCAGCAGGACCGGGGCGGGAGCCACTGAAGCTTTCTTT 38120
+#5       True CASRTGAGATEAFF TGTGCCAGCAGGACCGGGGCGGGAGCCACTGAAGCTTTCTTT 24635
+#6       True CAGGRSSNTGKLIF TGTGCAGGAGGACGCTCTAGCAACACAGGCAAACTAATCTTT 13720
+#  umis       raw_consensus_id my.raw_clonotype_id clonotype.Freq proportion
+#1    8 clonotype1_consensus_2          clonotype1             43  0.1572212
+#2   10 clonotype1_consensus_2          clonotype1             43  0.1572212
+#3   24 clonotype1_consensus_1          clonotype1             43  0.1572212
+#4   23 clonotype1_consensus_1          clonotype1             43  0.1572212
+#5   11 clonotype1_consensus_1          clonotype1             43  0.1572212
+#6    7 clonotype1_consensus_2          clonotype1             43  0.1572212
+#  total.colonotype
+#1              109
+#2              109
+#3              109
+#4              109
+#5              109
+#6              109
+
+####
+png('vdj.stats.png',width = 16, height = 8, units = 'in', res = 300)
+vdj.stats(My.VDJ)
+dev.off()
+
+### add vdj data to you object 
+my.obj <- add.vdj(demo.obj, vdj.data = My.VDJ)
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/vdj.stats.png" />
+</p>
+
+Another example with multiple files 
+```r
 # first prepare the files. 
 # this function would filter the files, calculate clonotype frequencies and proportions and add conditions to the cell ids.
 my.vdj.1 <- prep.vdj(vdj.data = "all_contig_annotations.csv", cond.name = "WT")
@@ -1934,10 +1883,39 @@ head(my.vdj.data)
 # add it to iCellR object
 add.vdj(my.obj, vdj.data = my.vdj.data)
  ```
+ How to plot colonotypes
+ 
+ ```r
+# Plot colonotype 1
+clono.plot(my.obj, plot.data.type = "umap", 
+	clono = 1,
+	cell.transparency = 1,
+	clust.dim = 2,
+	interactive = F)
+	
+# plot multiple
+
+clono.list = c(1:12)
+
+for(i in clono.list){
+MyPlot <- clono.plot(my.obj, plot.data.type = "umap", 
+	clono = i,
+	cell.transparency = 1,
+	clust.dim = 2,
+	interactive = F)
+	NameCol=paste("PL",i,sep="_")
+	eval(call("<-", as.name(NameCol), MyPlot))
+}
+
+library(cowplot)
+filenames <- ls(pattern="PL_")
+
+plot_grid(plotlist=mget(filenames))
+ ```
 
 # How to analyze large bulk RNA-Seq data (TCGA)
 
-In this example the samples are normalized using DESeq2 so no noramalizaion is needed.
+In this example the samples are normalized using DESeq2 so no normalization is needed.
 
 ```r
 sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/TCGA_sample_Normalized_data.tsv.gz"
@@ -2012,6 +1990,112 @@ cluster.plot(my.obj,plot.type = "umap",cell.color = "black",cell.transparency = 
 
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/TCGA.png" />
+</p>
+
+ # Cell type prediction using ImmGen, Mouse and Human Cell Atlas 
+ 
+To do this you need to download the following databses from our iCellR data link (more data to come soon). 
+ 
+ ```r
+# download the .rda file from here: https://genome.med.nyu.edu/results/external/iCellR/data/ 
+# Load the .rda databases as below
+
+load("Immgen.GSE109125.205.rda")
+load("Immgen.GSE122108.412.rda")
+load("Immgen.GSE122597.83.rda")
+load("Immgen.GSE124829.190.rda")
+load("Immgen.microarray.GSE15907.653.rda")
+load("Immgen.microarray.GSE37448.189.rda")
+load("immgen.rna.rda")
+load("immgen.uli.rna.rda")
+load("mouse.cell.atlas.rda") 
+ ```
+ 
+ 
+| Key        | Source          | Samples  | Description  | Cell Types |
+| ------------- |:-------------:| -----:| -----:| -----:|
+| [GSE109125](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE109125) | ImmGen | 205 | 83 populations representing all lineages and several differentiation cascades prepared from unchallenged mice and after LPS, anti-CD3, viral infection cell activation. | B Cells, Stromal Cells, Dendritic Cells, Granulocytes, Innate Lymphocytes, Stem Cells, Macrophages, ab T Cells, gd T Cells |
+| [GSE122108](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122108) | ImmGen | 412 | 130 populations comprising progenitors, residents, and stimulated (C.alb, LPS, injury, APAP+ starved overnight and pIC) mononuclear phagocytes for OpenSource MNP Project. | Macrophages, Kupffer Cell/Macrophages, Dendritic Cells, Microglia, Monocytes. |
+| [GSE122597](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122597) | ImmGen | 83 | Five highly purified immunocyte populations profiled to unusual depth as multiple replicates (8 to 16). Suitable for exploration of genes expressed at very low levels. | NK Cells, Follicular B, Naive CD4+ abT, gdT cells and peritoneal macrophages. |
+| [GSE124829](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124829) | ImmGen | 190 | 11 diverse immunocyte populations from male and female mice of varying ages stimulated with different dose of IFN to understand the immune system's sexual differences. | B Cells, Dendritic Cells, Neutrophils, Macrophages, Natural Killer T Cells, ab T Cells, gd T Cells, Microglia, Regulatory T Cells. |
+| [GSE15907](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE15907) | ImmGen | 653 | 178 populations compromiing of gene-expression microarray datasets ("version1" labeling) from primary cells from multiple immune lineages are isolated ex-vivo, primarily from 6weeks B6 male mice. | gd T Cells, ab T Cells, Dendritic Cells, Macrophages, Stem Cells, B Cells, Stromal Cells, Neutrophils, Fibroblast, NK Cells, NK T Cells, Monocytes, CD4 Naive T Cell. |
+| [GSE37448](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE37448) | ImmGen | 189 | 80 populations compromising of gene-expression microarray datasets ("version2" labeling) from primary cells from multiple immune lineages are isolated ex-vivo, primarily from 6weeks B6 male mice. Complements the V1 compendium with additional cells. Unfortunately, the version change in the labeling process, while more efficient, introduced some biases such that the two sections of the data can be compared grossly, but not at fine resolution (we tried...). | gd T Cells, ab T Cells, Dendritic Cells, Macrophages, Stem Cells, B Cells, Stromal Cells, Neutrophils, Fibroblast, NK Cells, NK T Cells, Monocytes, CD4 Naive T Cell. |
+| [rna](https://www.ncbi.nlm.nih.gov/sra?linkname=bioproject_sra_all&from_uid=281360) | ImmGen | 23 | Full depth directional RNA sequencing was performed on the core ImmGen populations to generate reference datasets for the tissues from 5 week-old C57BL/6J (Jackson Laboratory) males and females, double-sorted by flow cytometry, per ImmGen cell preparation SOP.  | B, CD4T, CD8T, DC, MQ,NK, NKT, Treg |
+| [uli.rna](https://github.com/rezakj/scSeqR/blob/dev/doc/uli_RNA_metadat.txt) | ImmGen | 157 | | |
+| [mca](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108097) | Mouse Cell Atlas | 43 tissues | Constructed as a basic scheme for the Mouse Cell Atlas using Microwell-seq. | Uterus, TrophoblastStemCells, Thymus, Testis, Stomach, Spleen, SmallIntestine, Prostate, Placenta, PeripheralBlood, Pancreas, Ovary, NeontalBrain, NeonatalSkin, NeonatalRib, NeonatalMuscle, NeonatalHeart, NeonatalCalvaria, Muscle, Mouse3T3, MesenchymalStemCellsPrimary, MesenchymalStemCells, MammaryGland.Virgin, MammaryGland.Pregnancy, MammaryGland.Lactation, MammaryGland.Involution, Male.fetal.Gonad, Lung, Liver, Kidney, FetalStomach, FetalLung, FetalLiver, FetalKidney, FetalIntestine, FetalBrain, Female.fetal.Gonad, EmbryonicStemCells, EmbryonicMesenchyme, Brain, BoneMarrowcKit, BoneMarrow, Bladder |
+ 
+Choose a cluster and take for example top 10 genes for that cluster and then choose one of the databases that is best for you from the above list and predict your cell type. Note that if you have B cells for example and the database of your choice dose not have B cells, it would predict the closest looking cells to B cells. So it's important to use the right database for the right type of data. 
+
+
+```r
+# Choose top 40 genes for cluster 8 for example
+MyGenes <- top.markers(marker.genes, topde = 40, min.base.mean = 0.2, cluster = 8)
+
+####### predict
+# plot 
+cell.type.pred(immgen.data = "rna", gene = MyGenes, plot.type = "point.plot")
+
+cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "point.plot", top.cell.types = 50)
+ 
+cell.type.pred(immgen.data = "rna", gene = MyGenes, plot.type = "heatmap")
+ 
+cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "heatmap")
+
+# And finally check the genes in the cells and find the common ones to predict
+# heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters")
+
+# As you can see cluster 8 is most likely to be B-cells.  
+
+# for tissue type prediction use this:
+#cell.type.pred(immgen.data = "mca", gene = MyGenes, plot.type = "point.plot")
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_pointPlot_RNA_Cluster_7.png" />
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_pointPlot_ULI-RNA_Cluster_7.png" /> 
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_heatmap_RNA_Cluster_7.png" /> 
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_heatmap_ULI-RNA_Cluster_7.png" />	
+</p>
+
+```r
+# more examples
+cell.type.pred(immgen.data = "GSE109125", gene = MyGenes, plot.type = "point.plot", top.cell.types = 50)
+
+cell.type.pred(immgen.data = "GSE37448", gene = MyGenes, plot.type = "heatmap", top.cell.types = 50)
+```
+
+You can automate this for all the clusters as below. Add as many plot as you wish. 
+
+```r
+Clusters = sort(unique(my.obj@best.clust$clusters))
+
+
+for(i in Clusters){
+	Cluster = i
+	MyGenes <- top.markers(marker.genes, topde = 10, min.base.mean = 0.2, cluster = Cluster)
+# first plot
+Name <- paste("ImmGen_Cluster_",Cluster,"_pointPlot_RNA.pdf",sep="")
+pdf(Name, width = 10, height = 10)
+print(cell.type.pred(immgen.data = "rna", gene = MyGenes, plot.type = "point.plot"))
+dev.off()
+# second plot
+Name <- paste("ImmGen_Cluster_",Cluster,"_check.pdf",sep="")
+pdf(Name, width = 10, height = 10)
+print(heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters"))
+dev.off()
+}
+```
+
+ - Pathway analysis
+ 
+```r
+# Pathway  
+# pathways.kegg(my.obj, clust.num = 7) 
+# this function is being improved and soon will be available
+```
+
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/7_cluster_KEGGpathways.png" />    
 </p>
 
 
