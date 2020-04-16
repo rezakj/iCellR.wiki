@@ -1,13 +1,13 @@
 # iCellR
 iCellR is an interactive R package to work with high-throughput single cell sequencing technologies (i.e scRNA-seq, scVDJ-seq and CITE-seq).
 
-News (april 2020): see our imputation/coverage correction (CC) and batch alignment (CCCA and CPCA) methods. More databases added for cell type prediction. 
+News (april 2020): see our imputation/coverage correction (CC) and batch alignment (CCCA and CPCA) methods. More databases added for cell type prediction (ImmGen and MCA). 
 
 Link to Comprehensive R Archive Network [(CRAN)](https://cran.r-project.org/web/packages/iCellR/index.html).  Link to manual: [Manual](https://cran.r-project.org/web/packages/iCellR/iCellR.pdf)
 
 Link to a video tutorial for CITE-Seq and scRNA-Seq analysis: [Video](https://vimeo.com/337822487)
 
-For citation use this: https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1
+For citation use this: https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full
 
 iCellR publications: [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA)
 
@@ -421,34 +421,48 @@ my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,d
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Opt_Number_Of_PCs.png" />
 </p>
 
+### Clustering
 
-- Cluster the data
+We provide three functions to run the clustering method of your choice:
 
-Here we cluster the first 10 dimensions of the data which is converted to principal components. You have the option of clustering your data based on the following methods: "ward.D", "ward.D2", "single", "complete", "average", "mcquitty", "median", "centroid", "kmeans"
+### 1- iclust (** recommended): 
+Faster and optimized for iCellR. This function takes PCA, UMAP or tSNE as input, however we recommend using the PCA data as in default. This function is using Louvain algorithm for clustering a graph made using KNN. Similar to PhenoGraph (Levine et al., Cell, 2015) however instead of Jaccard similarity values we use distance (euclidean by default) values for the weights.
 
- For the distance calculation used for clustering, you have the following options: "euclidean", "maximum", "manhattan", "canberra", "binary", "minkowski" or "NULL"
+##### 2- run.phenograph: 
+R implementation of the PhenoGraph algorithm. [Rphenograph](https://github.com/JinmiaoChenLab/Rphenograph) wrapper (Levine et al., Cell, 2015). 
 
- With the following indexing methods: "kl", "ch", "hartigan", "ccc", "scott", "marriot", "trcovw", "tracew", "friedman", "rubin", "cindex", "db", "silhouette", "duda", "pseudot2", "beale", "ratkowsky", "ball", "ptbiserial", "gap", "frey", "mcclain", "gamma", "gplus", "tau", "dunn", "hubert", "sdindex", "dindex", "sdbw"
+##### 3- run.clustering: 
+In this function we provide a variety of many other options for you to explore the data with different flavours of clustering and indexing methods. Choose any combinations from the table below.
 
-We recomend to use the defult options as below:
+| clustering methods | distance methods | indexing methods | 
+| ------------- | ------------- | ------------- |
+| ward.D, ward.D2, single, complete, average, mcquitty, median, centroid, kmeans| euclidean, maximum, manhattan, canberra, binary, minkowski or NULL | kl, ch, hartigan, ccc, scott, marriot, trcovw, tracew, friedman, rubin, cindex, db, silhouette, duda, pseudot2, beale, ratkowsky, ball, ptbiserial, gap, frey, mcclain, gamma, gplus, tau, dunn, hubert, sdindex, dindex, sdbw |
+
 
 ```r
-my.obj <- run.clustering(my.obj, 
-	clust.method = "kmeans", 
-	dist.method = "euclidean",
-	index.method = "silhouette",
-	max.clust = 25,
-	min.clust = 2,
-	dims = 1:10)
+my.obj <- iclust(my.obj,
+    dist.method = "euclidean",
+    k = 100,
+    dims = 1:10,
+    data.type = "pca")
 
-# or 
+# or
 
-library(Rphenograph)
-my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
-
+#library(Rphenograph)
+#my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
 
 # if Rphenograph not installed
 #devtools::install_github("JinmiaoChenLab/Rphenograph")
+
+# or 
+
+#my.obj <- run.clustering(my.obj, 
+#	clust.method = "kmeans", 
+#	dist.method = "euclidean",
+#	index.method = "silhouette",
+#	max.clust = 25,
+#	min.clust = 2,
+#	dims = 1:10)
 
 # If you want to manually set the number of clusters, and not used the predicted optimal number, set the minimum and maximum to the number you want:
 #my.obj <- run.clustering(my.obj, 
@@ -1100,7 +1114,7 @@ We analyzed nine PBMC sample datasets provided by the Broad Institute to detect 
 differences. These datasets were generated using varying technologies, including 10x
 Chromium v2 (3 samples), 10x Chromium v3, CEL-Seq2, Drop-seq, inDrop, Seq-Well and
 SMART-Seq. For more info read:
-https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1
+https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full
 
 ```r
 ## download an object of 9 PBMC samples 
@@ -1994,11 +2008,11 @@ cluster.plot(my.obj,plot.type = "umap",cell.color = "black",cell.transparency = 
 
  # Cell type prediction using ImmGen, Mouse and Human Cell Atlas 
  
-To do this you need to download the following databses from our iCellR data link (more data to come soon). 
+To do this you need to download the following databse files from our iCellR data link (more data to come soon). 
  
  ```r
-# download the .rda file from here: https://genome.med.nyu.edu/results/external/iCellR/data/ 
-# Load the .rda databases as below
+# download the .rda files from here: https://genome.med.nyu.edu/results/external/iCellR/data/ 
+# Load the .rda files as below
 
 load("Immgen.GSE109125.205.rda")
 load("Immgen.GSE122108.412.rda")
@@ -2013,7 +2027,7 @@ load("mouse.cell.atlas.rda")
  
  
 | Key        | Source          | Samples  | Description  | Cell Types |
-| ------------- |:-------------:| -----:| -----:| -----:|
+| ------------- |:-------------:| :-----:| :----- | -----|
 | [GSE109125](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE109125) | ImmGen | 205 | 83 populations representing all lineages and several differentiation cascades prepared from unchallenged mice and after LPS, anti-CD3, viral infection cell activation. | B Cells, Stromal Cells, Dendritic Cells, Granulocytes, Innate Lymphocytes, Stem Cells, Macrophages, ab T Cells, gd T Cells |
 | [GSE122108](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122108) | ImmGen | 412 | 130 populations comprising progenitors, residents, and stimulated (C.alb, LPS, injury, APAP+ starved overnight and pIC) mononuclear phagocytes for OpenSource MNP Project. | Macrophages, Kupffer Cell/Macrophages, Dendritic Cells, Microglia, Monocytes. |
 | [GSE122597](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122597) | ImmGen | 83 | Five highly purified immunocyte populations profiled to unusual depth as multiple replicates (8 to 16). Suitable for exploration of genes expressed at very low levels. | NK Cells, Follicular B, Naive CD4+ abT, gdT cells and peritoneal macrophages. |
@@ -2041,13 +2055,18 @@ cell.type.pred(immgen.data = "rna", gene = MyGenes, plot.type = "heatmap")
  
 cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "heatmap")
 
-# And finally check the genes in the cells and find the common ones to predict
-# heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters")
+# As you can see cluster 8 is most likely to be B-cells. 
 
-# As you can see cluster 8 is most likely to be B-cells.  
+# more examples
+cell.type.pred(immgen.data = "GSE109125", gene = MyGenes, plot.type = "point.plot", top.cell.types = 50)
+
+cell.type.pred(immgen.data = "GSE37448", gene = MyGenes, plot.type = "heatmap", top.cell.types = 50)
 
 # for tissue type prediction use this:
-#cell.type.pred(immgen.data = "mca", gene = MyGenes, plot.type = "point.plot")
+cell.type.pred(immgen.data = "mca", gene = MyGenes, plot.type = "point.plot")
+
+# And finally check the genes in the cells and find the common ones to predict
+heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters") 
 ```
 
 <p align="center">
@@ -2057,12 +2076,6 @@ cell.type.pred(immgen.data = "uli.rna", gene = MyGenes, plot.type = "heatmap")
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/ImmGen_heatmap_ULI-RNA_Cluster_7.png" />	
 </p>
 
-```r
-# more examples
-cell.type.pred(immgen.data = "GSE109125", gene = MyGenes, plot.type = "point.plot", top.cell.types = 50)
-
-cell.type.pred(immgen.data = "GSE37448", gene = MyGenes, plot.type = "heatmap", top.cell.types = 50)
-```
 
 You can automate this for all the clusters as below. Add as many plot as you wish. 
 
