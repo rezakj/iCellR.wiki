@@ -1,27 +1,36 @@
+[![CRAN Version](https://www.r-pkg.org/badges/version/iCellR)](https://cran.r-project.org/package=iCellR)
+[![CRAN Downloads](https://cranlogs.r-pkg.org/badges/iCellR)](https://cran.r-project.org/package=iCellR)
+[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
+[![Build Status](https://travis-ci.com/rezakj/iCellR.svg?branch=master)](https://travis-ci.com/rezakj/iCellR)
+
 # iCellR
 iCellR is an interactive R package to work with high-throughput single cell sequencing technologies (i.e scRNA-seq, scVDJ-seq and CITE-seq).
 
-News (april 2020): see our imputation/coverage correction (CC) and batch alignment (CCCA and CPCA) methods. More databases added for cell type prediction (ImmGen and MCA). 
+### News (July 2020): See iCellR version 1.5.5 with new cell cycle analysis for G0, G1S, G2M, M, G1M and S [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png). See Pseudotime Abstract KNetL map [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png). See gene-gene [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). See below for how to. 
 
-Link to Comprehensive R Archive Network [(CRAN)](https://cran.r-project.org/web/packages/iCellR/index.html).  Link to manual: [Manual](https://cran.r-project.org/web/packages/iCellR/iCellR.pdf)
+### News (May 2020): see our dimensionality reduction called [KNetL map](https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1) <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> (pronounced like "nettle"). KNetL map is capable of zooming and shows a lot more details compared to tSNE and UMAP.
+News (April 2020): see our imputation/coverage correction (CC) and batch alignment (CCCA and CPCA) methods. More databases added for cell type prediction (ImmGen and MCA). 
+- Tutorial: [example 1 code](https://genome.med.nyu.edu/results/external/iCellR/example1/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example1/) (based on KNetL map <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/>) 
+- Tutorial: [example 2 code](https://genome.med.nyu.edu/results/external/iCellR/example2/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example2/) (based on CPCA batch alignment and KNetL map <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/>) 
+- Link to a video tutorial for CITE-Seq and scRNA-Seq analysis: [Video](https://vimeo.com/337822487)
+- Link to manual [Manual](https://cran.r-project.org/web/packages/iCellR/iCellR.pdf) and Comprehensive R Archive Network [(CRAN)](https://cran.r-project.org/web/packages/iCellR/index.html). 
 
-Link to a video tutorial for CITE-Seq and scRNA-Seq analysis: [Video](https://vimeo.com/337822487)
-
-For citation use this: https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full
-
-iCellR publications: [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA)
+iCellR Viewer (web GUI app): https://compbio.nyumc.org/icellr/
 
 If you are using FlowJo or SeqGeq, they have made plugins for iCellR and other single cell tools: https://www.flowjo.com/exchange/#/ (list of all plugins) and https://www.flowjo.com/exchange/#/plugin/profile?id=34 (iCellR plugin). [SeqGeq DE tutorial](https://www.youtube.com/watch?v=gXFmWRpdwow)
 
-Tutorials: [example 1 code](https://genome.med.nyu.edu/results/external/iCellR/example1/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example1/)
-
-iCellR Viewer (web GUI app): https://compbio.nyumc.org/icellr/
+For citing iCellR use these:
+- Citation for batch alignment and imputation: https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full
+- Citation for KNetL map: https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1.full
+- iCellR publications: [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA), [PMID: 32550269](https://pubmed.ncbi.nlm.nih.gov/32550269/) (scVDJ-seq)
 
 ### Single (i) Cell R package (iCellR)
 
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/first.gif" width="400"/>
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/out2.gif" width="400"/>
+		 <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide1_1.png"/>
+			 <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide5_1.png"/>
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/out3.gif" width="400"/>
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/out4.gif" width="400"/> 
 	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/gating2.gif"/>
@@ -102,13 +111,17 @@ dim(my.data)
 # [1] 32738  2700
 
 # divide your sample into three samples for this example 
-  sample1 <- my.data[1:900]
-  sample2 <- my.data[901:1800]
-  sample3 <- my.data[1801:2700]
-  
-# merge all of your samples to make a single aggregated file.    
-my.data <- data.aggregation(samples = c("sample1","sample2","sample3"), 
-	condition.names = c("WT","KO","Ctrl"))
+
+sample1 <- my.data[1:900]
+sample2 <- my.data[901:1800]
+sample3 <- my.data[1801:2300]
+sample4 <- my.data[2301:2700]
+   
+   
+# merge all of your samples to make a single aggregated file.  
+
+my.data <- data.aggregation(samples = c("sample1","sample2","sample3","sample4"),
+	condition.names = c("WT","KO","Ctrl","KD"))
 ```
 
 - Check the head of your file.
@@ -139,26 +152,34 @@ my.obj
 |  |'  '--'\   --. |  ||  ||  |
 `--' `-----' `----'`--'`--'`--' '--'
 ###################################
-An object of class iCellR version: 0.99.0 
-    Raw/original data dimentions (rows,columns): 32738,2700 
-    Data conditions in raw data: Ctrl,KO,WT (900,900,900) 
-    Row names: A1BG,A1BG.AS1,A1CF ... 
-    Columns names: WT_AAACATACAACCAC.1,WT_AAACATTGAGCTAC.1,WT_AAACATTGATCAGC.1 ... 
+An object of class iCellR version: 1.5.5
+Raw/original data dimentions (rows,columns): 32738,2700
+Data conditions in raw data: Ctrl,KD,KO,WT (500,400,900,900)
+Row names: A1BG,A1BG.AS1,A1CF ...
+Columns names: WT_AAACATACAACCAC.1,WT_AAACATTGAGCTAC.1,WT_AAACATTGATCAGC.1 ...
 ###################################
-   QC stats performed: FALSE , PCA performed: FALSE , CCA performed: FALSE
-   Clustering performed: FALSE , Number of clusters: 0
-   tSNE performed: FALSE , UMAP performed: FALSE , DiffMap performed: FALSE
-   Main data dimentions (rows,columns): 0 0
-   Normalization factors:  ...
-   Imputed data dimentions (rows,columns): 0 0
-############## scVDJ-Seq ###########
-   VDJ data dimentions (rows,columns): 0 0
-############## CITE-Seq ############
-   ADT raw data dimentions (rows,columns): 0 0
-   ADT main data dimentions (rows,columns): 0 0
-   ADT columns names:  ...
-   ADT row names:  ...
-######## iCellR object made ########
+   QC stats performed:TRUE, PCA performed:TRUE
+   Clustering performed:FALSE, Number of clusters:0
+   tSNE performed:TRUE, UMAP performed:TRUE, DiffMap performed:FALSE
+   Main data dimensions (rows,columns): 32738,2643
+   Data conditions in main data:Ctrl,KD,KO,WT(491,388,879,885)
+   Normalization factors:1.06283342125181,...
+   Imputed data dimensions (rows,columns):0,0
+############## scVDJ-seq ###########
+VDJ data dimentions (rows,columns):0,0
+############## CITE-seq ############
+   ADT raw data  dimensions (rows,columns):0,0
+   ADT main data  dimensions (rows,columns):0,0
+   ADT columns names:...
+   ADT row names:...
+############## scATAC-seq ############
+   ATAC raw data  dimensions (rows,columns):0,0
+   ATAC main data  dimensions (rows,columns):0,0
+   ATAC columns names:...
+   ATAC row names:...
+############## Spatial ###########
+Spatial data dimentions (rows,columns):0,0
+########### iCellR object ##########
 ```
 
 - Perform some QC 
@@ -166,44 +187,6 @@ An object of class iCellR version: 0.99.0
 ```r
 my.obj <- qc.stats(my.obj)
 ``` 
-
-
-- Cell cycle prediction 
-
-```r
-my.obj <- cc(my.obj, s.genes = s.phase, g2m.genes = g2m.phase)
-head(my.obj@stats)
-
-#                                CellIds nGenes UMIs mito.percent
-#WT_AAACATACAACCAC.1 WT_AAACATACAACCAC.1    781 2421  0.030152829
-#WT_AAACATTGAGCTAC.1 WT_AAACATTGAGCTAC.1   1352 4903  0.037935958
-#WT_AAACATTGATCAGC.1 WT_AAACATTGATCAGC.1   1131 3149  0.008891712
-#WT_AAACCGTGCTTCCG.1 WT_AAACCGTGCTTCCG.1    960 2639  0.017430845
-#WT_AAACCGTGTATGCG.1 WT_AAACCGTGTATGCG.1    522  981  0.012232416
-#WT_AAACGCACTGGTAC.1 WT_AAACGCACTGGTAC.1    782 2164  0.016635860
-#                    S.phase.probability g2m.phase.probability      S.Score
-#WT_AAACATACAACCAC.1        0.0012391574          0.0004130525  0.030569081
-#WT_AAACATTGAGCTAC.1        0.0002039568          0.0004079135 -0.077860621
-#WT_AAACATTGATCAGC.1        0.0003175611          0.0019053668 -0.028560560
-#WT_AAACCGTGCTTCCG.1        0.0007578628          0.0011367942  0.001917225
-#WT_AAACCGTGTATGCG.1        0.0000000000          0.0020387360 -0.020085210
-#WT_AAACGCACTGGTAC.1        0.0000000000          0.0000000000 -0.038953135
-#                        G2M.Score Phase
-#WT_AAACATACAACCAC.1 -0.0652390011     S
-#WT_AAACATTGAGCTAC.1 -0.1277015099    G1
-#WT_AAACATTGATCAGC.1 -0.0036505733    G1
-#WT_AAACCGTGCTTCCG.1 -0.0499511543     S
-#WT_AAACCGTGTATGCG.1  0.0009426363   G2M
-#WT_AAACGCACTGGTAC.1 -0.0680240629    G1
-
-
-# plot cell cycle rate
-pie(table(my.obj@stats$Phase))
-```
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/iCellR_1.png" width="400"/>
-</p>
 
 - Plot QC
 
@@ -213,7 +196,7 @@ By default all the plotting functions would create interactive html files unless
 # plot UMIs, genes and percent mito all at once and in one plot. 
 # you can make them individually as well, see the arguments ?stats.plot.
 stats.plot(my.obj,
-	plot.type = "all.in.one",
+	plot.type = "three.in.one",
 	out.name = "UMI-plot",
 	interactive = FALSE,
 	cell.color = "slategray3", 
@@ -224,7 +207,7 @@ stats.plot(my.obj,
 ```
 
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/stats.png" />
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/plot1_QC_stats.png" />
 </p>
 
 ```r  
@@ -296,26 +279,22 @@ my.obj <- norm.data(my.obj,
 #my.obj <- norm.data(my.obj, norm.method = "no.norm") # if the data is already normalized
 ```
 
-- Perform second QC 
+- Perform second QC (optioal)
 
 ```r
-my.obj <- qc.stats(my.obj,which.data = "main.data")
+#my.obj <- qc.stats(my.obj,which.data = "main.data")
 
-stats.plot(my.obj,
-	plot.type = "all.in.one",
-	out.name = "UMI-plot",
-	interactive = F,
-	cell.color = "slategray3", 
-	cell.size = 1, 
-	cell.transparency = 0.5,
-	box.color = "red",
-	box.line.col = "green",
-	back.col = "white")
+#stats.plot(my.obj,
+#	plot.type = "all.in.one",
+#	out.name = "UMI-plot",
+#	interactive = F,
+#	cell.color = "slategray3", 
+#	cell.size = 1, 
+#	cell.transparency = 0.5,
+#	box.color = "red",
+#	box.line.col = "green",
+#	back.col = "white")
 ``` 
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/stats2.png" />
-</p>
 
 - Scale data (optional)
 
@@ -404,22 +383,94 @@ my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,d
 
 opt.pcs.plot(my.obj)
 
-# 2 round PCA (to find top genes in the first 10 PCs and re-run PCA for better clustering
+# 2 round PCA (optional)
+# This is to find top genes in the first 10 PCs and re-run PCA for better clustering. 
 ## This is optional and might not be good in some cases
-length(my.obj@gene.model)
-# 681
-my.obj <- find.dim.genes(my.obj, dims = 1:10,top.pos = 20, top.neg = 20) # (optional)
 
-length(my.obj@gene.model)
-# 214
+#length(my.obj@gene.model)
+# 683
+#my.obj <- find.dim.genes(my.obj, dims = 1:10,top.pos = 20, top.neg = 20) # (optional)
+
+#length(my.obj@gene.model)
+# 211
 
 # second round PC
-my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
+#my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 ```        
 
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Opt_Number_Of_PCs.png" />
 </p>
+
+
+- Perform other dimensionality reductiond (tSNE, UMAP, KNetL, PHATE, diffusion map)
+
+We recommend tSNE, UMAP and KNetL. KNetL is fundamentally more powerful. 
+
+```r
+# tSNE
+my.obj <- run.pc.tsne(my.obj, dims = 1:10)
+
+# UMAP
+my.obj <- run.umap(my.obj, dims = 1:10)
+
+# KNetL (for lager than 5000 cell use a k of about 400) 
+# Because knetl has a very high resolution it's best to use a dim of 20 (this usually works best for most data)
+my.obj <- run.knetl(my.obj, dims = 1:20, k = 110, dim.redux = "umap")
+
+########################### IMPORTANT NOTE ########################################
+#### Because KNetl has a very high resolution it's best to use a dim of 20 (this usually works best for most data)
+#### For zooming use the k value. For data with more than 5000 cells use a k of about 400. 
+#### A k value of 400 is usually good for big data but adjust it for intended resolution. 
+#### Just like a microscope, you need to zoom to see the intended amount of details. 
+#### Here we use a k of 100 or 110 but this might not be ideal for your data.
+#### example: # my.obj <- run.knetl(my.obj, dims = 1:20, k = 400)
+#### Because knetl has a very high resolution it's best to use a dim of 20 (this usually works best for most data)
+###################################################################################
+###################################################################################
+###################################################################################
+###################################################################################
+
+# diffusion map
+# this requires python packge phate or bioconductor R package destiny
+# How to install destiny
+# if (!requireNamespace("BiocManager", quietly = TRUE))
+#    install.packages("BiocManager")
+# BiocManager::install("destiny")
+# How to install phate
+# pip install --user phate
+# Install phateR version 2.9
+# wget https://cran.r-project.org/src/contrib/Archive/phateR/phateR_0.2.9.tar.gz
+# install.packages('phateR/', repos = NULL, type="source")
+# or 
+# library(devtools)
+# install_version("phateR", version = "0.2.9", repos = "http://cran.us.r-project.org")
+
+
+# optional 
+# library(destiny)
+# my.obj <- run.diffusion.map(my.obj, dims = 1:10)
+# or 
+# library(phateR)
+# my.obj <- run.diffusion.map(my.obj, dims = 1:10, method = "phate")
+```
+
+- Visualizing the results of dimensionality reductions before clustering (optional)
+
+```r
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F)
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F)
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F)
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F)
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+```
+
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/All.not.Clustered.png"/>   
+</p>
+
 
 ### Clustering
 
@@ -438,25 +489,34 @@ In this function we provide a variety of many other options for you to explore t
 | ------------- | ------------- | ------------- |
 | ward.D, ward.D2, single, complete, average, mcquitty, median, centroid, kmeans| euclidean, maximum, manhattan, canberra, binary, minkowski or NULL | kl, ch, hartigan, ccc, scott, marriot, trcovw, tracew, friedman, rubin, cindex, db, silhouette, duda, pseudot2, beale, ratkowsky, ball, ptbiserial, gap, frey, mcclain, gamma, gplus, tau, dunn, hubert, sdindex, dindex, sdbw |
 
+### Conventionally people cluster based on PCA data however because KNetL map is more powerful we recommend clustering based on KNetL map.
+
+This is one of the harder parts of the analysis and sometimes you need to adjust your clustering based on marker genes. This means you might need to merge some clusters, gate (see our cell gating tools) or try different sensitivities to find more or less communities.
 
 ```r
-my.obj <- iclust(my.obj,
-    dist.method = "euclidean",
-    k = 100,
-    dims = 1:10,
-    data.type = "pca")
+# clustering based on KNetL
+
+my.obj <- iclust(my.obj, k = 150, data.type = "knetl") 
+
+# play with k to get the clusters right. Usually 150 is good.
+
+###### more examples 
+
+# clustering based on PCA
+
+# my.obj <- iclust(my.obj,
+#    dist.method = "euclidean",
+#    k = 100,
+#    dims = 1:10,
+#    data.type = "pca")
 
 # or
-
-#library(Rphenograph)
-#my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
-
-# if Rphenograph not installed
-#devtools::install_github("JinmiaoChenLab/Rphenograph")
+# run.phenograph
+# my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
 
 # or 
-
-#my.obj <- run.clustering(my.obj, 
+# run.clustering
+# my.obj <- run.clustering(my.obj, 
 #	clust.method = "kmeans", 
 #	dist.method = "euclidean",
 #	index.method = "silhouette",
@@ -484,233 +544,233 @@ my.obj <- iclust(my.obj,
 #	dims = 1:10)
 ```
 
-- Perform Dimensionality reduction
+- Visualize data clustering results 
 
 ```r
-# tSNE
-my.obj <- run.pc.tsne(my.obj, dims = 1:10)
+# plot clusters (in the figures below clustering is done based on KNetL) 
+# example: # my.obj <- iclust(my.obj, k = 150, data.type = "knetl") 
 
-# UMAP
-my.obj <- run.umap(my.obj, dims = 1:10)
-
-# diffusion map
-# this requires python packge phate or destiny
-# How to install destiny
-# if (!requireNamespace("BiocManager", quietly = TRUE))
-#    install.packages("BiocManager")
-# BiocManager::install("destiny")
-# How to install phate
-# pip install --user phate
-# Install phateR version 2.9
-# wget https://cran.r-project.org/src/contrib/Archive/phateR/phateR_0.2.9.tar.gz
-# install.packages('phateR/', repos = NULL, type="source")
-# or 
-# library(devtools)
-# install_version("phateR", version = "0.2.9", repos = "http://cran.us.r-project.org")
-
-
-# optional 
-# library(destiny)
-# my.obj <- run.diffusion.map(my.obj, dims = 1:10)
-# or 
-# library(phateR)
-# my.obj <- run.diffusion.map(my.obj, dims = 1:10, method = "phate")
-```
-
-- Visualize data
-
-```r
-# clusters
-A= cluster.plot(my.obj,plot.type = "pca",interactive = F)
-B= cluster.plot(my.obj,plot.type = "umap",interactive = F)
-C= cluster.plot(my.obj,plot.type = "tsne",interactive = F) 
-D= cluster.plot(my.obj,plot.type = "diffusion",interactive = F)
+A <- cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
+B <- cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+C <- cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+D <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
 
 library(gridExtra)
 grid.arrange(A,B,C,D)
+```
 
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts_not_in_order.png"/>   
+</p>
+
+
+- Re-numbering clusters based on their distances, this is so that the are more in consecutive order (optional)
+
+This is visually helpful to look at your heatmap after finding marker genes and can help you decide which clusters need to be merged and adjusted. 
+
+```r
+
+my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "distance")
+#my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "random")
+
+
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+```
+
+<p align="center">
+    <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.png"/>    
+</p>
+
+- Look at conditions
+
+```r
 # conditions 
-A= cluster.plot(my.obj,plot.type = "pca",col.by = "conditions",interactive = F)
-B= cluster.plot(my.obj,plot.type = "umap",col.by = "conditions",interactive = F)
-C= cluster.plot(my.obj,plot.type = "tsne",col.by = "conditions",interactive = F)
-D= cluster.plot(my.obj,plot.type = "diffusion",col.by = "conditions",interactive = F)
+A <- cluster.plot(my.obj,plot.type = "pca",col.by = "conditions",interactive = F,cell.size = 0.5)
+B <- cluster.plot(my.obj,plot.type = "umap",col.by = "conditions",interactive = F,cell.size = 0.5)
+C <- cluster.plot(my.obj,plot.type = "tsne",col.by = "conditions",interactive = F,cell.size = 0.5)
+D <- cluster.plot(my.obj,plot.type = "knetl",col.by = "conditions",interactive = F,cell.size = 0.5)
 
 library(gridExtra)
 grid.arrange(A,B,C,D)
-```
 
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/1_AllClusts.png"/>
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/2_AllConds.png"/>      
-</p>
+### or 
 
-- 3D plots, density plots and interactive plots 
-
-```r
-# 2D
-cluster.plot(my.obj,
-	cell.size = 1,
-	plot.type = "tsne",
-	cell.color = "black",
-	back.col = "white",
-	col.by = "clusters",
-	cell.transparency = 0.5,
-	clust.dim = 2,
-	interactive = F)
-	
-# interactive 2D
-cluster.plot(my.obj,
-	plot.type = "tsne",
-	col.by = "clusters",
-	clust.dim = 2,
-	interactive = T,
-	out.name = "tSNE_2D_clusters")
-
-# interactive 3D
-cluster.plot(my.obj,
-	plot.type = "tsne",
-	col.by = "clusters",
-	clust.dim = 3,
-	interactive = T,
-	out.name = "tSNE_3D_clusters")
-
-# Density plot for clusters 
-cluster.plot(my.obj,
-	plot.type = "pca",
-	col.by = "clusters",
-	interactive = F,
-	density=T)
-
-# Density plot for conditions 
-cluster.plot(my.obj,
-	plot.type = "pca",
-	col.by = "conditions",
-	interactive = F,
-	density=T)
-```
-## To see the above made interactive plots click on these links: [2Dplot](https://rawgit.com/rezakj/scSeqR/dev/doc/tSNE_2D_clusters.html) and [3Dplot](https://rawgit.com/rezakj/scSeqR/dev/doc/tSNE_3D_clusters.html)
-        
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_2D_clusters.png" width="400"/>
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_3D.png" width="400"/> 
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/density_conditions.png" width="400"/>
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/density_clusters.png" width="400"/> 	
-</p>
-
-- More plots
-
-```r
-# plot 
-cluster.plot(my.obj,
-	cell.size = 1,
-	plot.type = "diffusion",
-	cell.color = "black",
-	back.col = "white",
-	col.by = "clusters",
-	cell.transparency = 0.5,
-	clust.dim = 2,
-	interactive = F)
-	
-cluster.plot(my.obj,
-	cell.size = 1,
-	plot.type = "diffusion",
-	cell.color = "black",
-	back.col = "white",
-	col.by = "clusters",
-	cell.transparency = 0.5,
-	clust.dim = 3,
-	interactive = F)	
-	
-```
-
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Diffusion.png" width="400"/>
-	<img src="https://github.com/rezakj/scSeqR/blob/dev/doc/diffiusion3D.gif" width="400"/>
-</p>
-
-- Plotting clusters and conditions at the same time
-
-```r
-cluster.plot(my.obj,
-	cell.size = 1,
-	plot.type = "umap",
-	cell.color = "black",
-	back.col = "white",
-	col.by = "clusters",
-	cell.transparency = 0.5,
-	clust.dim = 2,
-	cond.shape = T,
-	interactive = T,
-	out.name = "2d_UMAP_clusters_conds")
-	
-# or 
 cluster.plot(my.obj,
               cell.size = 0.5,
-              plot.type = "umap",
+              plot.type = "knetl",
               cell.color = "black",
               back.col = "white",
               col.by = "conditions",
-              cell.transparency = 0.5,
+              cell.transparency = 1,
               clust.dim = 2,
               interactive = F,cond.facet = T)
 ```
 
-
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds_clusts.gif" width="400"/>
-	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/AllConds_clusts.png" width="400"/>
+      <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allconds.png"/> 
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allconds_clusts.png"/> 
 </p>
 
-
-- Normalized cell frequencies in clusters and conditions
+- Pseudotime Abstract KNetL map (PAK map)
+This is very helpful to see the distances or similarities between different communities. The shorter and thiker the lines/links (rubber bands) are the more similar the communities. The nodes are the clusters and the edges or links are the distance between them. 
 
 ```r
-# If normalize.ncell = TRUE it would normalize based on total cell counts (main.data) in each condition. 
+pseudotime.knetl(my.obj,interactive = F,cluster.membership = F,conds.to.plot = NULL)
 
-# bar plot
-clust.cond.info(my.obj, plot.type = "bar", normalize.ncell = TRUE, my.out.put = "plot")
-# Pie chart 
-clust.cond.info(my.obj, plot.type = "pie", normalize.ncell = TRUE, ,my.out.put = "plot")
+## with memberships 
+pseudotime.knetl(my.obj,interactive = F,cluster.membership = T,conds.to.plot = NULL)
 
-# data 
-my.obj <- clust.cond.info(my.obj, plot.type = "bar")
-#head(my.obj@my.freq)
-#  conditions  TC SF clusters Freq Norm.Freq
-#1       Ctrl 897  1        1  124       124
-#2       Ctrl 897  1        4  167       167
-#3       Ctrl 897  1        3   52        52
-#4       Ctrl 897  1        2   59        59
-#5       Ctrl 897  1        5    5         5
-#6       Ctrl 897  1        8  132       132
+
+### intractive plot
+pseudotime.knetl(my.obj,interactive = T)
 ```
+
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/3_clust_cond_freq_info_bar.png" width="400"/>
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/4_clust_cond_freq_info_pie.png" width="400"/> 	
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png" width="400"/>
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.membered.png" width="400"/>
 </p>
 
 - Average expression per cluster
 
 ```r
-# remember to run this command again if you recluster the data (change the number of clusters). 
-# This is because this data slot with avrage expressions per cluster is used for finding markers and downstream analysis. 
+# for all cunditions
+my.obj <- clust.avg.exp(my.obj, conds.to.avg = NULL)
 
-my.obj <- clust.avg.exp(my.obj)
+# for one cundition
+#my.obj <- clust.avg.exp(my.obj, conds.to.avg = "WT")
+
+# for two cundition
+#my.obj <- clust.avg.exp(my.obj, conds.to.avg = c("WT","KO"))
 
 head(my.obj@clust.avg)
-#      gene   cluster_1   cluster_2  cluster_3 cluster_4   cluster_5   cluster_6
-#1     A1BG 0.072214723 0.092648973 0.08258609         0 0.027183115 0.072291636
-#2 A1BG.AS1 0.014380756 0.003280237 0.01817982         0 0.000000000 0.011545546
-#3     A1CF 0.000000000 0.000000000 0.00000000         0 0.000000000 0.000000000
-#4      A2M 0.000000000 0.000000000 0.00000000         0 0.007004131 0.004672857
-#5  A2M.AS1 0.003520828 0.039985296 0.00876364         0 0.056596203 0.018445562
-#6    A2ML1 0.000000000 0.000000000 0.00000000         0 0.000000000 0.000000000
-#   cluster_7  cluster_8   cluster_9
-#1 0.09058946 0.04466827 0.027927923
-#2 0.00000000 0.01534541 0.005930566
-#3 0.00000000 0.00000000 0.000000000
-#4 0.00000000 0.00000000 0.003411938
-#5 0.00000000 0.00000000 0.000000000
-#6 0.00000000 0.00000000 0.000000000
+#      gene cluster_1   cluster_2   cluster_3   cluster_4   cluster_5
+#1     A1BG         0 0.034248447 0.029590643 0.076486590 0.090270833
+#2 A1BG.AS1         0 0.000000000 0.006274854 0.019724138 0.004700000
+#3     A1CF         0 0.000000000 0.000000000 0.000000000 0.000000000
+#4      A2M         0 0.006925466 0.003614035 0.000000000 0.000000000
+#5  A2M.AS1         0 0.056155280 0.000000000 0.005344828 0.006795833
+#6    A2ML1         0 0.000000000 0.000000000 0.000000000 0.000000000
+#    cluster_6  cluster_7  cluster_8   cluster_9  cluster_10
+#1 0.074360294 0.07623494 0.04522321 0.088735057 0.065292818
+#2 0.000000000 0.00000000 0.01553869 0.013072698 0.013550645
+#3 0.000000000 0.00000000 0.00000000 0.000000000 0.000000000
+#4 0.000000000 0.00000000 0.00000000 0.001810985 0.003200737
+#5 0.008191176 0.06227108 0.00000000 0.011621971 0.012837937
+#6 0.000000000 0.00000000 0.00000000 0.000000000 0.000000000
+```
+
+- Cell cycle prediction 
+
+```r
+# old method 
+# my.obj <- cc(my.obj, s.genes = s.phase, g2m.genes = g2m.phase)
+
+# new method 
+
+G0 <- readLines(system.file('extdata', 'G0.txt', package = 'iCellR'))
+G1S <- readLines(system.file('extdata', 'G1S.txt', package = 'iCellR'))
+G2M <- readLines(system.file('extdata', 'G2M.txt', package = 'iCellR'))
+M <- readLines(system.file('extdata', 'M.txt', package = 'iCellR'))
+MG1 <- readLines(system.file('extdata', 'MG1.txt', package = 'iCellR'))
+S <- readLines(system.file('extdata', 'S.txt', package = 'iCellR'))
+
+# Tirosh scoring method (recomanded)
+my.obj <- cell.cycle(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S"), scoring.method = "tirosh")
+
+# Coverage scoring method (recomanded)
+# my.obj <- cell.cycle(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S"), scoring.method = "coverage")
+
+# plot cell cycle
+
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T,col.by = "cc")
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T, col.by = "cc")
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T, col.by = "cc")
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T, col.by = "cc")
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+
+## or 
+cluster.plot(my.obj,
+              cell.size = 0.5,
+              plot.type = "knetl",
+              col.by = "cc",
+              cell.color = "black",
+              back.col = "white",
+              cell.transparency = 1,
+              clust.dim = 2,
+              interactive = F,cond.facet = T)
+
+# Pie
+clust.stats.plot(my.obj, plot.type = "pie.cc", interactive = F, conds.to.plot = NULL)
+dev.off()
+
+# bar
+clust.stats.plot(my.obj, plot.type = "bar.cc", interactive = F, conds.to.plot = NULL)
+dev.off()
+
+# or per condition
+# clust.stats.plot(my.obj, plot.type = "pie.cc", interactive = F, conds.to.plot = "WT")
+```
+
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png" />
+	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/AllConds_cellcycle.png" />
+	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cellcycle_pie.png" width="400"/>
+	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cellcycle_bar.png" width="400"/>
+</p>
+
+- Cell frequencies and proportions
+
+```r
+clust.cond.info(my.obj, plot.type = "pie", normalize.ncell = TRUE, my.out.put = "plot", normalize.by = "percentage")
+
+clust.cond.info(my.obj, plot.type = "bar", normalize.ncell = TRUE,my.out.put = "plot", normalize.by = "percentage")
+
+clust.cond.info(my.obj, plot.type = "pie.cond", normalize.ncell = T, my.out.put = "plot", normalize.by = "percentage")
+
+clust.cond.info(my.obj, plot.type = "bar.cond", normalize.ncell = T,my.out.put = "plot", normalize.by = "percentage")
+
+my.obj <- clust.cond.info(my.obj)
+head(my.obj@my.freq)
+#  conditions  TC    SF clusters Freq Norm.Freq percentage
+#1       Ctrl 491 1.265        1    4     3.162       0.81
+#2       Ctrl 491 1.265       11   32    25.296       6.52
+#3       Ctrl 491 1.265        8  114    90.119      23.22
+#4       Ctrl 491 1.265        5   43    33.992       8.76
+#5       Ctrl 491 1.265        2   33    26.087       6.72
+#6       Ctrl 491 1.265        9   86    67.984      17.52
+```
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Clust_cond_freq_pie.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Clust_cond_freq_bar.png" width="400"/>
+	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Clust_cond_freq_pie.cond.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Clust_cond_freq_bar.cond.png" width="400"/> 
+</p>
+
+
+- Cluster QC
+
+```r
+clust.stats.plot(my.obj, plot.type = "box.mito", interactive = F)
+
+clust.stats.plot(my.obj, plot.type = "box.gene", interactive = F)
+```
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-mito_ratio.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-gene_cov.png" width="400"/>
+</p>
+
+ - Run data imputation
+
+```r
+my.obj <- run.impute(my.obj, dims = 1:10, nn = 10, data.type = "pca")
 ```
 
 - Save your object
@@ -718,6 +778,54 @@ head(my.obj@clust.avg)
 ```r
 save(my.obj, file = "my.obj.Robj")
 ```        
+
+- gene gene correlation 
+
+```r
+# impute more cells by increasing nn for better resulst. 
+my.obj <- run.impute(my.obj,dims = 1:10,data.type = "pca", nn = 50)
+
+# main data
+A <- gg.cor(my.obj, 
+	interactive = F, 
+	gene1 = "GNLY",
+	gene2 = "NKG7", 
+	conds = NULL,
+	clusts = NULL,
+	data.type = "main")
+
+# imputed data 
+B <- gg.cor(my.obj, 
+	interactive = F, 
+	gene1 = "GNLY",
+	gene2 = "NKG7", 
+	conds = NULL,
+	clusts = NULL,
+	data.type = "imputed")
+
+C <- gg.cor(my.obj, 
+	interactive = F, 
+	gene1 = "GNLY",
+	gene2 = "NKG7", 
+	conds = NULL,
+	clusts = c(3,2),
+	data.type = "imputed")
+
+
+# imputed data 
+D <- gg.cor(my.obj, 
+	interactive = F, 
+	gene1 = "GNLY",
+	gene2 = "NKG7", 
+	conds = c("WT"),
+	clusts = NULL,
+	data.type = "imputed")
+
+grid.arrange(A,B,C,D)
+```
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png"/>
+</p>
 
 - Find marker genes
 
@@ -730,34 +838,34 @@ dim(marker.genes)
 # [1] 1070   17
 
 head(marker.genes)
-#                row   baseMean    baseSD AvExpInCluster AvExpInOtherClusters
-#LRRN3         LRRN3 0.01428477 0.1282046     0.05537243          0.003437002
-#LINC00176 LINC00176 0.06757573 0.2949763     0.21404151          0.028906516
-#FHIT           FHIT 0.10195359 0.3885343     0.31404936          0.045957058
-#TSHZ2         TSHZ2 0.04831334 0.2628778     0.14300998          0.023311970
-#CCR7           CCR7 0.28132627 0.6847417     0.81386444          0.140728033
-#SCGB3A1     SCGB3A1 0.06319598 0.3554273     0.18130557          0.032013232
-#          foldChange log2FoldChange         pval         padj clusters
-#LRRN3      16.110677       4.009945 1.707232e-06 2.847662e-03        1
-#LINC00176   7.404611       2.888424 4.189197e-16 7.117446e-13        1
-#FHIT        6.833539       2.772633 1.576339e-19 2.681353e-16        1
-#TSHZ2       6.134616       2.616973 8.613622e-10 1.455702e-06        1
-#CCR7        5.783243       2.531879 1.994533e-42 3.400679e-39        1
-#SCGB3A1     5.663457       2.501683 2.578484e-07 4.313805e-04        1
-#               gene  cluster_1   cluster_2   cluster_3 cluster_4   cluster_5
-#LRRN3         LRRN3 0.05537243 0.004102916 0.002190847         0 0.010902326
-#LINC00176 LINC00176 0.21404151 0.016772401 0.005203161         0 0.009293024
-#FHIT           FHIT 0.31404936 0.008713243 0.022934924         0 0.035701186
-#TSHZ2         TSHZ2 0.14300998 0.008996236 0.009444180         0 0.000000000
-#CCR7           CCR7 0.81386444 0.075719109 0.034017494         0 0.021492756
-#SCGB3A1     SCGB3A1 0.18130557 0.039644151 0.001183264         0 0.000000000
-#            cluster_6  cluster_7   cluster_8   cluster_9
-#LRRN3     0.002087831 0.00000000 0.000000000 0.012113258
-#LINC00176 0.086762509 0.01198777 0.003501552 0.003560614
-#FHIT      0.104189143 0.04144293 0.041064681 0.007218861
-#TSHZ2     0.065509372 0.01690584 0.002352707 0.015350123
-#CCR7      0.272580821 0.06523324 0.257130255 0.031304151
-#SCGB3A1   0.078878071 0.01198777 0.000000000 0.043410608
+#      baseMean    baseSD AvExpInCluster AvExpInOtherClusters   foldChange
+#PPBP  0.8257760 12.144694       181.3945            0.1399852 1295.8120969
+#GPX1  1.3989591  4.344717        57.4034            1.1862571   48.3903523
+#CALM3 0.5469743  1.230942        10.7848            0.5080915   21.2260968
+#OAZ1  4.9077851  5.979586        46.7867            4.7487311    9.8524635
+#MYL6  3.0806167  3.562124        21.3690            3.0111584    7.0966045
+#CD74  8.5523704 13.359205         2.6120            8.5749316    0.3046088
+#      log2FoldChange         pval        padj clusters  gene cluster_1
+#PPBP       10.339641 1.586683e-06 0.014786300        1  PPBP  181.3945
+#GPX1        5.596648 1.107541e-07 0.001103775        1  GPX1   57.4034
+#CALM3       4.407767 2.098341e-06 0.019415953        1 CALM3   10.7848
+#OAZ1        3.300485 7.857814e-07 0.007464137        1  OAZ1   46.7867
+#MYL6        2.827129 1.296112e-06 0.012156230        1  MYL6   21.3690
+#CD74       -1.714970 9.505749e-06 0.083983296        1  CD74    2.6120
+#      cluster_2  cluster_3  cluster_4  cluster_5  cluster_6 cluster_7
+#PPBP  0.0000000  0.1444327  0.2282912  0.0640625 0.01739706 0.1541084
+#GPX1  0.2424969  1.2218772  3.9292720  4.4329583 0.25663235 0.2712831
+#CALM3 0.6537205  0.8149415  0.6071034  0.5245625 0.44687500 0.5081867
+#OAZ1  3.2077826 12.2072339  8.6080077 10.8738208 2.71288971 3.6402289
+#MYL6  4.9660870  5.7945673  4.2813218  4.3046458 2.42854412 3.9030542
+#CD74  2.9385839  8.9848538 15.7646245  5.9454250 2.19555882 3.8323072
+#        cluster_8 cluster_9 cluster_10
+#PPBP   0.02478274 0.3668433 0.01026335
+#GPX1   0.61210714 0.4635153 0.39311786
+#CALM3  0.22591369 0.5210339 0.48856538
+#OAZ1   3.67225595 2.3590420 2.53362063
+#MYL6   1.72344048 1.6460420 2.59901289
+#CD74  36.10877976 1.5638853 1.82587477
 
 # baseMean: average expression in all the cells
 # baseSD: Standard Deviation
@@ -772,10 +880,39 @@ head(marker.genes)
 # the rest are the average expression for each cluster
 ```
 
+- Heatmap
+
+```r
+# find top genes
+MyGenes <- top.markers(marker.genes, topde = 10, min.base.mean = 0.2,filt.ambig = F)
+MyGenes <- unique(MyGenes)
+
+# main data 
+heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters", conds.to.plot = NULL)
+
+# imputed data 
+heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters", data.type = "imputed", conds.to.plot = NULL)
+
+# sort cells and plot only one condition
+heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters", data.type = "imputed", cell.sort = TRUE, conds.to.plot = c("WT"))
+
+# Pseudotime stile
+heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "none", data.type = "imputed", cell.sort = TRUE)
+
+# intractive 
+# heatmap.gg.plot(my.obj, gene = MyGenes, interactive = T, out.name = "heatmap_gg", cluster.by = "clusters")
+````
+
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed.png" width="400"/>  
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed_sorted_WT.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed_sudo.png" width="400"/> 
+</p>
+
 - Plot genes
 
 ```r
-# tSNE 2D
 A <- gene.plot(my.obj, gene = "MS4A1", 
 	plot.type = "scatterplot",
 	interactive = F,
@@ -785,7 +922,7 @@ B <- gene.plot(my.obj, gene = "MS4A1",
 	plot.type = "scatterplot",
 	interactive = F,
 	out.name = "scatter_plot",
-	plot.data.type = "pca")
+	plot.data.type = "umap")
 	
 # Box Plot
 C <- gene.plot(my.obj, gene = "MS4A1", 
@@ -804,94 +941,133 @@ D <- gene.plot(my.obj, gene = "MS4A1",
 	out.name = "bar_plot")
 	
 library(gridExtra)
+png('gene.plots.png', width = 8, height = 8, units = 'in', res = 300)
 grid.arrange(A,B,C,D)	
+dev.off()
+
+### same on imputed data 
+
+A <- gene.plot(my.obj, gene = "MS4A1", 
+	plot.type = "scatterplot",
+	interactive = F,
+	data.type = "imputed",
+	out.name = "scatter_plot")
+# PCA 2D	
+B <- gene.plot(my.obj, gene = "MS4A1", 
+	plot.type = "scatterplot",
+	interactive = F,
+	out.name = "scatter_plot",
+	data.type = "imputed",
+	plot.data.type = "umap")
+	
+# Box Plot
+C <- gene.plot(my.obj, gene = "MS4A1", 
+	box.to.test = 0, 
+	box.pval = "sig.signs",
+	col.by = "clusters",
+	plot.type = "boxplot",
+	interactive = F,
+	data.type = "imputed",
+	out.name = "box_plot")
+	
+# Bar plot (to visualize fold changes)	
+D <- gene.plot(my.obj, gene = "MS4A1", 
+	col.by = "clusters",
+	plot.type = "barplot",
+	interactive = F,
+	data.type = "imputed",
+	out.name = "bar_plot")
+	
+library(gridExtra)
+png('gene.plots_imputed.png', width = 8, height = 8, units = 'in', res = 300)
+grid.arrange(A,B,C,D)	
+dev.off()
+	
 ```
 
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/7_genePlots.png"/>
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene_plots.png" />
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene_plots_imputed.png" />
 </p>
-
 
 - Multiple plots
 
+Change the section in between #### signs for different plots (e.g. boxplot, bar, ...). 
+
 ```r
-genelist = c("PPBP","LYZ","MS4A1","GNLY","LTB","NKG7","IFITM2","CD14","S100A9")
-###
+genelist = c("MS4A1","GNLY","FCGR3A","NKG7","CD14","CD3E","CD8A","CD4","GZMH","CCR7","CD68")
+
+rm(list = ls(pattern="PL_"))
 for(i in genelist){
-	MyPlot <- gene.plot(my.obj, gene = i, 
-		interactive = F,
-		plot.data.type = "umap",
-		cell.transparency = 1)
-	NameCol=paste("PL",i,sep="_")
-	eval(call("<-", as.name(NameCol), MyPlot))
+####
+    MyPlot <- gene.plot(my.obj, gene = i,
+        interactive = F,
+        cell.size = 0.1,
+        plot.data.type = "knetl",
+        data.type = "main",
+        scaleValue = T,
+        min.scale = 0,max.scale = 2.0,
+        cell.transparency = 1)
+####
+    NameCol=paste("PL",i,sep="_")
+    eval(call("<-", as.name(NameCol), MyPlot))
 }
-###
+
 library(cowplot)
 filenames <- ls(pattern="PL_")
-plot_grid(plotlist=mget(filenames[1:9]))
+
+B <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.1,cell.transparency = 1,anno.clust=T)
+filenames <- c("B",filenames)
+
+png('genes_KNetL.png',width = 15, height = 12, units = 'in', res = 300)
+plot_grid(plotlist=mget(filenames))
+dev.off()
+
+# or heatmap 
+# heatmap.gg.plot(my.obj, gene = genelist, interactive = F, cluster.by = "clusters")
 ```
 
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/8_genePlots.png" />
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Genes.KNetL.png" />
+	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Genes.heatmap.png" />
 </p>
 
-- Heatmap
+ - Annotating clusters 
+ 
+ ```r
+ ###### Labeling the clusters 
+#CD3E: only in T Cells
+#FCGR3A (CD16): in CD16+ monocytes and some expression NK cells
+#GNLY: NK cells
+#MS4A1: B cells
+#GZMH: in GZMH+ T8 cells and some expression NK cells
+#CD8A: in T8 cells
+#CD4: in T4 and some myeloid cells
+#CCR7: expressed more in memory cells 
+#CD14: in CD14+ monocytes
+#CD68: in monocytes/MF
 
-```r
-# find top genes
-MyGenes <- top.markers(marker.genes, topde = 10, min.base.mean = 0.2,filt.ambig = F)
-MyGenes <- unique(MyGenes)
-# plot
-heatmap.gg.plot(my.obj, gene = MyGenes, interactive = T, out.name = "plot", cluster.by = "clusters")
-# or 
-heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters")
-```
+my.obj <- change.clust(my.obj, change.clust = 1, to.clust = "001.MG")
+my.obj <- change.clust(my.obj, change.clust = 2, to.clust = "002.NK")
+my.obj <- change.clust(my.obj, change.clust = 3, to.clust = "003.CD16+.Mono")
+my.obj <- change.clust(my.obj, change.clust = 4, to.clust = "004.MF")
+my.obj <- change.clust(my.obj, change.clust = 5, to.clust = "005.CD14+.Mono")
+my.obj <- change.clust(my.obj, change.clust = 6, to.clust = "006.Naive.T8")
+my.obj <- change.clust(my.obj, change.clust = 7, to.clust = "007.GZMH+.T8")
+my.obj <- change.clust(my.obj, change.clust = 8, to.clust = "008.B")
+my.obj <- change.clust(my.obj, change.clust = 9, to.clust = "009.Memory.T4")
+my.obj <- change.clust(my.obj, change.clust = 10, to.clust = "010.Naive.T4")
 
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/9_heatmap_gg.png" />
-</p>
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
 
- - Run data imputation
-
-```r
-my.obj <- run.impute(my.obj, dims = 1:10, nn = 10, data.type = "pca")
-
-# more examples
-# my.obj <- run.impute(my.obj, cell.ratio = 2, data.type = "tsne")
-# my.obj <- run.impute(my.obj, cell.ratio = 2, data.type = "umap")
-
-# save after imputation 
-save(my.obj, file = "my.obj.Robj")
-
-# some more plots from another analysis 
-A=heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters", cell.sort = TRUE)
-B=heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters", data.type = "imputed", cell.sort = TRUE)
-C=heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "conditions", cell.sort = TRUE)
-D=heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "none", data.type = "imputed", cell.sort = TRUE)
-
-# If cluster.by = "none", your heamap would have like a Pseudotime effect.
-# It calculates the distance between the cells based on the genes in the heatmap. 
-
-library(gridExtra)
 grid.arrange(A,B,C,D)
-
-# main data 
-gene.plot(my.obj, gene = "MS4A1", 
-    plot.type = "scatterplot",
-    interactive = F,
-    data.type = "main")
-
-# imputed data 
-gene.plot(my.obj, gene = "MS4A1", 
-    plot.type = "scatterplot",
-    interactive = F,
-    data.type = "imputed")		
-```
+ ```
 
 <p align="center">
-	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/heatmaps.png" />
-	<img src="https://github.com/rezakj/scSeqR/blob/dev/doc/imputed_dotPlot.png" />
-	<img src="https://github.com/rezakj/scSeqR/blob/dev/doc/imputed_BoxPlot.png" />
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png" />
 </p>
 
  - Plotting conditions and clusters for genes
@@ -937,25 +1113,97 @@ grid.arrange(A,B,C,D)
  ```
  
  <p align="center">
-	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds.png" />
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/genes.in_conditions_and_clusters.png" />
 </p>
- 
- 
-- QC on clusters 
+
+- Some example 2D and 3D plots and plotting clusters and conditions at the same time
 
 ```r
-clust.stats.plot(my.obj, plot.type = "box.mito", interactive = F)
-clust.stats.plot(my.obj, plot.type = "box.gene", interactive = F)
-clust.stats.plot(my.obj, plot.type = "pie.cc", interactive = F)
+# example
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "umap",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 2,
+	cond.shape = T,
+	interactive = T,
+	out.name = "2d_UMAP_clusters_conds")
+
+# 2D
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "tsne",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 2,
+	interactive = F)
+	
+# interactive 2D
+cluster.plot(my.obj,
+	plot.type = "tsne",
+	col.by = "clusters",
+	clust.dim = 2,
+	interactive = T,
+	out.name = "tSNE_2D_clusters")
+
+# interactive 3D
+cluster.plot(my.obj,
+	plot.type = "tsne",
+	col.by = "clusters",
+	clust.dim = 3,
+	interactive = T,
+	out.name = "tSNE_3D_clusters")
+
+# Density plot for clusters 
+cluster.plot(my.obj,
+	plot.type = "pca",
+	col.by = "clusters",
+	interactive = F,
+	density=T)
+
+# Density plot for conditions 
+cluster.plot(my.obj,
+	plot.type = "pca",
+	col.by = "conditions",
+	interactive = F,
+	density=T)
+	
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "diffusion",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 2,
+	interactive = F)
+	
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "diffusion",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 3,
+	interactive = F)	
 ```
-
+## To see the above made interactive plots click on these links: [2Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/2d_tSNE_clusters.html) and [3Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/3d_tSNE_clusters.html)
+        
 <p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/6_cluster_mito_ratio.png" width="400"/>
-  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/5_cluster_gene_cov.png" width="400"/>  
-  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cc.png" width="400"/>
-  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cc2.png" width="400"/> 
+	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds_clusts.gif"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_2D_clusters.png" width="400"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_3D.png" width="400"/> 
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/density_conditions.png" width="400"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/density_clusters.png" width="400"/> 	
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Diffusion.png" width="400"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/diffiusion3D.gif" width="400"/>
 </p>
-
 
 - Differential Expression Analysis 
 
@@ -1108,6 +1356,8 @@ my.obj <- gate.to.clust(my.obj, my.gate = "cellGating.txt", to.clust = 10)
 
 4- MultiCCA (Seurat wraper) optional
 
+5- CPCA + <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> KNetL based clustering (iCellR)*** recommended for best results!
+
 # 1- How to perform Combined Principal Component Alignment (CPCA)
 
 We analyzed nine PBMC sample datasets provided by the Broad Institute to detect batch
@@ -1243,7 +1493,7 @@ detach("package:scran", unload=TRUE)
 </p>
 
 
-# 4- How to perform Seurat's MultiCCA (integration) sample alignment 
+# 4- How to perform Seurat's MultiCCA sample alignment 
 
 ```r
 # same as above only use run.anchor function instead of iba.
@@ -1262,6 +1512,104 @@ my.obj <- run.anchor(my.obj,
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aSeurat.png" />
 </p>
+
+# 5- How to perform CPCA + KNetL based clustering for sample alignment/integration 
+
+```r
+## download an object of 9 PBMC samples 
+sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/example2/my.obj.Robj"
+
+# download the file
+download.file(url = sample.file.url,
+     destfile = "my.obj.Robj",
+     method = "auto")
+     
+### load iCellR and the object 
+library(iCellR)
+load("my.obj.Robj")
+
+### run PCA on top 2000 genes 
+
+my.obj <- run.pca(my.obj, top.rank = 2000)
+
+### find best genes for second round PCA or batch alignment
+
+my.obj <- find.dim.genes(my.obj, dims = 1:30,top.pos = 20, top.neg = 20)
+length(my.obj@gene.model)
+
+########### Batch alignment (CPCA method)
+
+my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CPCA", method = "gene.model", gene.list = my.obj@gene.model)
+
+### impute data 
+
+my.obj <- run.impute(my.obj,dims = 1:10,data.type = "pca", nn = 10)
+
+### tSNE and UMAP
+my.obj <- run.pc.tsne(my.obj, dims = 1:10)
+my.obj <- run.umap(my.obj, dims = 1:10)
+### run KNetL 
+my.obj <- run.knetl(my.obj, dims = 1:20, k = 400)
+
+### cluster based on KNetL coordinates 
+# The object is already clustered but here is an example: 
+# my.obj <- iclust(my.obj, k = 300, data.type = "knetl")
+
+### save object 
+save(my.obj, file = "my.obj.Robj")
+
+### plot 1 
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=F)
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=F)
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=F)
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=F)
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+
+### plot 2
+cluster.plot(my.obj,
+              cell.size = 0.5,
+              plot.type = "knetl",
+              cell.color = "black",
+              back.col = "white",
+              cell.transparency = 1,
+              clust.dim = 2,
+              interactive = F,cond.facet = T)
+	      
+### plot 3	      	      
+genelist = c("LYZ","MS4A1","GNLY","FCGR3A","NKG7","CD14","S100A9","CD3E","CD8A","CD4","CD19","KLRB1","LTB","IL7R","GZMH","CD68","CCR7","CD68","CD69","CXCR4","IFITM3","IL32","JCHAIN","VCAN","PPBP")	      
+
+
+rm(list = ls(pattern="PL_"))
+for(i in genelist){
+    MyPlot <- gene.plot(my.obj, gene = i,
+        interactive = F,
+        cell.size = 0.1,
+        plot.data.type = "knetl",
+        data.type = "main",
+        scaleValue = T,
+        min.scale = -2.5,max.scale = 2.0,
+        cell.transparency = 1)
+    NameCol=paste("PL",i,sep="_")
+    eval(call("<-", as.name(NameCol), MyPlot))
+}
+
+library(cowplot)
+filenames <- ls(pattern="PL_")
+
+B <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.1,cell.transparency = 1,anno.clust=T)
+filenames <- c("B",filenames)
+
+plot_grid(plotlist=mget(filenames))	      
+```
+
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example2/AllClusters.png" />
+<img src="https://genome.med.nyu.edu/results/external/iCellR/example2/AllCondsClusts.png" />	
+<img src="https://genome.med.nyu.edu/results/external/iCellR/example2/genes_KNetL-plot.png" />	
+</p>
+
 
  - Pseudotime analysis
  
