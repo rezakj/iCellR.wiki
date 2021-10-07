@@ -1,12 +1,11 @@
 [![CRAN Version](https://www.r-pkg.org/badges/version/iCellR)](https://cran.r-project.org/package=iCellR)
 [![CRAN Downloads](https://cranlogs.r-pkg.org/badges/iCellR)](https://cran.r-project.org/package=iCellR)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
-[![Build Status](https://travis-ci.com/rezakj/iCellR.svg?branch=master)](https://travis-ci.com/rezakj/iCellR)
 
 # iCellR
 iCellR is an interactive R package to work with high-throughput single cell sequencing technologies (i.e scRNA-seq, scVDJ-seq, scATAC-seq, CITE-Seq and Spatial Transcriptomics (ST)).
 
-### News (April 2021): Use iCellR version 1.6.4 for scATAC-seq and Spatial Transcriptomics (ST). Use function i.score for scoring (scoring cells based on genes of your interest) methods (i.e. tirosh, mean, sum, gsva, ssgsea, zscore and plage). 
+### News (April 2021): Use iCellR version 1.6.4 for scATAC-seq and Spatial Transcriptomics (ST). Use the i.score function for scoring (scoring cells based on gene signatures) methods (i.e. tirosh, mean, sum, gsva, ssgsea, zscore and plage). 
 
 ### News (July 2020): See iCellR version 1.5.5 with new cell cycle analysis for G0, G1S, G2M, M, G1M and S [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png), Pseudotime Abstract KNetL map [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png) and gene-gene [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). See below for how to. 
 
@@ -24,10 +23,9 @@ iCellR Viewer (web GUI app): https://compbio.nyumc.org/icellr/
 
 If you are using FlowJo or SeqGeq, they have made plugins for iCellR and other single cell tools: https://www.flowjo.com/exchange/#/ (list of all plugins) and https://www.flowjo.com/exchange/#/plugin/profile?id=34 (iCellR plugin). [SeqGeq DE tutorial](https://www.youtube.com/watch?v=gXFmWRpdwow)
 
-For citing iCellR use these:
-- Citation for batch alignment and imputation: https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full
-- Citation for KNetL map: https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1.full
-- iCellR publications: [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA), [PMID: 32550269](https://pubmed.ncbi.nlm.nih.gov/32550269/) (scVDJ-seq)
+For citing iCellR use this [PMID: 34353854](https://cancerdiscovery.aacrjournals.org/content/early/2021/07/28/2159-8290.CD-21-0369)
+
+iCellR publications: [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA), [PMID: 32550269](https://pubmed.ncbi.nlm.nih.gov/32550269/) (scVDJ-seq), [PMID: 34135081](https://jasn.asnjournals.org/content/32/8/1987), [PMID: 33593073](https://www.ahajournals.org/doi/10.1161/CIRCRESAHA.120.317914)
 
 ### Single (i) Cell R package (iCellR)
 
@@ -506,7 +504,7 @@ In this function we provide a variety of many other options for you to explore t
 | ------------- | ------------- | ------------- |
 | ward.D, ward.D2, single, complete, average, mcquitty, median, centroid, kmeans| euclidean, maximum, manhattan, canberra, binary, minkowski or NULL | kl, ch, hartigan, ccc, scott, marriot, trcovw, tracew, friedman, rubin, cindex, db, silhouette, duda, pseudot2, beale, ratkowsky, ball, ptbiserial, gap, frey, mcclain, gamma, gplus, tau, dunn, hubert, sdindex, dindex, sdbw |
 
-### Conventionally people cluster based on PCA data (usually first 10 dimensions) however you have the option of choosing tSNA, UMAP and KNetL map as well. If you have adjusted your KNetL map and are confident about the results we recommend clustering based on KNetL map.
+### Conventionally people cluster based on PCA data (usually first 10 dimensions) however you have the option of choosing tSNE, UMAP and KNetL map dimensions as well. If you have adjusted your KNetL map and are confident about the results we recommend clustering based on KNetL map.
 
 This is one of the harder parts of the analysis and sometimes you need to adjust your clustering based on marker genes. This means you might need to merge some clusters, gate (see our cell gating tools) or try different sensitivities to find more or less communities.
 
@@ -2933,7 +2931,7 @@ heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters"
 dev.off()
  ```
 
-Work on scATAC data
+Work on scATAC data (normalize and find marker peaks for each cluster)
 
 ```r
 # normalize ACAT
@@ -3006,12 +3004,34 @@ my.obj <- run.impute(my.obj,data.type = "knetl", nn = 10, ATAC.data = FALSE)
 png('heatmap_gg_peaks.png', width = 10, height = 10, units = 'in', res = 300)
 heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "clusters",cell.sort = F, conds.to.plot = NULL, data.type = "atac.imputed")
 dev.off()
+
+## you can also find avarage peak intensity per cluster
+
+my.obj <- clust.avg.exp(my.obj, data.type = "atac")
+head(my.obj@clust.avg)
+
+#gene  cluster_1  cluster_2	...
+#chr1.100037799.100038931 0.38238731 0.36750000	...
+#chr1.100132733.100133298 0.11195725 1.13593827	...
+#chr1.100249637.100250160 0.09851425 0.09511728	...
+#chr1.100265992.100266479 0.06768394 0.17707407	...
+#chr1.10032488.10033387 0.35273705 0.14885802	...
+#chr1.100352150.100352921 0.12006088 0.00000000	...
+
+# find out which cluster has the highest number 
+
+dat <- as.data.frame(t((my.obj@clust.avg)[,-1]))
+dat <- hto.anno(hto.data = dat)
+
+head(dat$assignment.annotatio)
+#[1] cluster_1 cluster_2 cluster_4 cluster_2 cluster_3 cluster_4
+#8 Levels: cluster_1 cluster_2 cluster_3 cluster_4 cluster_5 ... cluster_8
 ```
 
 Peak analysis
 
 ```r
-# make bed file per cluster
+# make a bed file per cluster from the marker.peaks file you made up here
 make.bed(marker.peaks)
 
 # load packages 
@@ -3072,8 +3092,158 @@ lapply(1:length(genes), function(i) write.table(genes[[i]],
 
 ```
 
+Merging scATAC files with different intervals (as dipicted in bedtools website)
 
+<p align="center">
+  <img src="https://bedtools.readthedocs.io/en/latest/_images/merge-glyph.png" />
+</p>
 
+```
+# Let's say you have 3 files that you need to merege
+
+# example file
+head(File1)[1:3]
+#                   AAACAGCCAAGTGAAC.1 AAACAGCCACTGACCG.1 AAACAGCCATGATTGT.1
+#chr1.181218.181695                  0                  0                  1
+#chr1.191296.191699                  0                  0                  0
+#chr1.629770.630129                  0                  0                  0
+#chr1.633806.634251                  0                  0                  0
+#chr1.778422.779040                  0                  0                  0
+#chr1.827306.827702                  0                  0                  0
+
+# get the row names from each file and concatenate them as below:
+
+f1 <- row.names(File1)
+f2 <- row.names(File2)
+f3 <- row.names(File3)
+
+all.peaks <- c(f1,f2,f3)
+head(all.peaks)
+#[1] "chr1.181218.181695" "chr1.191296.191699" "chr1.629770.630129"
+#[4] "chr1.633806.634251" "chr1.778422.779040" "chr1.827306.827702"
+
+chr <- as.character(as.matrix(data.frame(do.call('rbind', strsplit(as.character(all.peaks),'.',fixed=TRUE)))[1]))
+start <- data.frame(do.call('rbind', strsplit(as.character(all.peaks),'.',fixed=TRUE)))[2]
+end <- data.frame(do.call('rbind', strsplit(as.character(all.peaks),'.',fixed=TRUE)))[3]
+
+# make a bed file
+
+DAT <- as.data.frame(chr)
+DAT$start <- as.numeric(as.matrix(start))
+DAT$end <- as.numeric(as.matrix(end))
+head(DAT)
+#   chr  start    end
+#1 chr1 181218 181695
+#2 chr1 191296 191699
+#3 chr1 629770 630129
+#4 chr1 633806 634251
+#5 chr1 778422 779040
+#6 chr1 827306 827702
+
+# make a  GenomicRanges object
+
+library("GenomicRanges")
+
+all.gr <- GRanges(seqnames=DAT$chr,ranges=IRanges(start=DAT$start,end=DAT$end))
+
+all.gr
+#GRanges object with ?? ranges and 0 metadata columns:
+#       seqnames          ranges strand
+#          <Rle>       <IRanges>  <Rle>
+#   [1]     chr1   181218-181695      *
+#   [2]     chr1   191296-191699      *
+#   [3]     chr1   629770-630129      *
+#   [4]     chr1   633806-634251      *
+#   [5]     chr1   778422-779040      *
+#   ...      ...             ...    ...
+#  [52]     chr1 1303892-1306216      *
+#  [53]     chr1 1307242-1309359      *
+#  [54]     chr1 1324425-1325236      *
+#  [55]     chr1 1348940-1349958      *
+#  [56]     chr1 1372031-1372220      *
+#  -------
+#  seqinfo: 1 sequence from an unspecified genome; no seqlengths
+
+# sort and merge the peaks
+
+mrg <- reduce(all.gr)
+
+########################## choose file and give name
+
+MyFile <- f1
+name="f1_new.bed"
+
+########################## copy paste the code here to make a new bed file 
+########################## the new bed has the old and new intervals (new intervals to be replaced with old)
+
+chr <- as.character(as.matrix(data.frame(do.call('rbind', strsplit(as.character(MyFile),'.',fixed=TRUE)))[1]))
+start <- data.frame(do.call('rbind', strsplit(as.character(MyFile),'.',fixed=TRUE)))[2]
+end <- data.frame(do.call('rbind', strsplit(as.character(MyFile),'.',fixed=TRUE)))[3]
+# make a bed file
+DAT <- as.data.frame(chr)
+DAT$start <- as.numeric(as.matrix(start))
+DAT$end <- as.numeric(as.matrix(end))
+MyFile <- DAT
+
+# make intrval file to replace to new regions
+MyFile.gr <- GRanges(seqnames=MyFile$chr,ranges=IRanges(start=MyFile$start,end=MyFile$end))
+
+F <- subsetByOverlaps(MyFile.gr,mrg)
+M <- subsetByOverlaps(mrg,MyFile.gr)
+###
+chr <- as.character(F@seqnames)
+DAT <- as.data.frame(chr)
+DAT$start <- F@ranges@start
+DAT$end <- (F@ranges@start + F@ranges@width) - 1
+DAT$new.chr<- as.character(M@seqnames)
+DAT$new.start <- M@ranges@start
+DAT$new.end <- (M@ranges@start + M@ranges@width) - 1
+# diff
+ADD <- setdiff(mrg,MyFile.gr)
+L <- length(as.character(ADD@seqnames))
+chr <-rep("NA",L)
+DAT1 <- as.data.frame(chr)
+DAT1$start <- rep("NA",L)
+DAT1$end <- rep("NA",L)
+DAT1$new.chr<- as.character(ADD@seqnames)
+DAT1$new.start <- ADD@ranges@start
+DAT1$new.end <- (ADD@ranges@start + ADD@ranges@width) - 1
+
+Final.DAT <- rbind(DAT,DAT1)
+
+##### Write
+
+write.table(Final.DAT,name,row.names=FALSE,sep="\t", quote = FALSE)
+
+# example file
+# head(Final.DAT,10)
+#    chr  start    end new.chr new.start new.end
+#1  chr1 181218 181695    chr1    181218  181695
+#2  chr1 191296 191699    chr1    191296  191699
+#3  chr1 629770 630129    chr1    629770  630129
+#4  chr1 633806 634251    chr1    633806  634251
+#5  chr1 778422 779040    chr1    778422  779040
+#6  chr1 827306 827702    chr1    827306  827702
+#7    NA     NA     NA    chr1    904635  904943
+#8    NA     NA     NA    chr1    923684  924085
+#9    NA     NA     NA    chr1    940590  940783
+#10   NA     NA     NA    chr1    959052  959594
+
+# The first 3 columns are the original peaks and the last 3 are the ones that need to be replaced with original one. The NA peaks would also get the new peak ids but in the matrix the cells will have 0 for expressions. To do this use the iCellR function replace.peak.id.
+
+MyATAC1 <- replace.peak.id(atac.data=MyATAC1, bed.file = Final.DAT)
+MyATAC2 <- replace.peak.id(atac.data=MyATAC2, bed.file = Final.DAT)
+MyATAC3 <- replace.peak.id(atac.data=MyATAC3, bed.file = Final.DAT)
+
+# finally aggregate the samples and add to iCellR object
+
+my.atac.data <- data.aggregation(samples = c("MyATAC1","MyATAC2","MyATAC3"),
+	condition.names = c("WT","KO","Ctrl"))
+	
+# add ATAC-Seq data
+my.obj@atac.raw <- my.atac.data
+my.obj@atac.main <- my.atac.data
+```
 
 
 
