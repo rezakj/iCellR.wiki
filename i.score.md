@@ -128,8 +128,8 @@ g <- colnames(g)
 library(ggpubr)
 
 for(i in g){
-    name <- paste("boxplot",i,".png",sep="")
-    png(name,width = 5, height = 4)
+    name <- paste("boxplot_",i,".png",sep="")
+    png(name,width = 6, height = 4, units = 'in', res = 300)
     print(ggplot(data, aes(x= GO_nonGO,y=data[, i],fill = GO_nonGO, alpha = 0.5)) +
     geom_jitter(size = 0.2, color="black") +
     geom_violin(trim=FALSE, col = "black", alpha = 0.5) +
