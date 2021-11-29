@@ -99,12 +99,10 @@ Prepare data to plot
 
 ```r 
 dir.create("boxplots_tirosh")
-
 setwd("boxplots_tirosh")
-data <- read.table("../tirosh_all.tsv",sep="\t",header=T)
 
+data <- read.table("../tirosh_all.tsv",sep="\t",header=T)
 dataCC <- read.table("../tirosh_G0.tsv",sep="\t",header=T)
-head(dataCC)
 
 df = as.character(dataCC$assignment.annotation) == "G0"
 df[ df == "TRUE" ] <- "GO"
