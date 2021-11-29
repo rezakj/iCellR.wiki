@@ -119,6 +119,32 @@ data <- cbind(cond = rep("sample",length(df)),
 write.table((data),file="data.xls",sep="\t", row.names =F)
 ```
 
+Plot:
+
+```r
+data <- read.table("data.xls",sep="\t",header=T)
+
+g <- head(data)[5:55]
+g <- colnames(g)
+
+library(ggpubr)
+
+for(i in g){
+    name <- paste("boxplot",i,".pdf",sep="")
+    pdf(name,width = 5, height = 4)
+    print(ggplot(data, aes(x= GO_nonGO,y=data[, i],fill = GO_nonGO, alpha = 0.5)) +
+    geom_jitter(size = 0.2, color="black") +
+    geom_violin(trim=FALSE, col = "black", alpha = 0.5) +
+    geom_boxplot(outlier.color = NA) +
+    theme_bw() +
+    xlab("Condition") +
+    ylab("Signature Score") +
+    scale_y_continuous(trans = "log1p") +
+    stat_compare_means(aes(group = GO_nonGO), label = "p.signif", label.x = 1.5) +
+    theme(axis.text.x = element_blank()))
+    dev.off()
+}
+```
 
 
 
