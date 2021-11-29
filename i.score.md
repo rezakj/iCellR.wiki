@@ -117,7 +117,7 @@ data <- cbind(cond = rep("sample",length(df)),
 write.table((data),file="data.xls",sep="\t", row.names =F)
 ```
 
-Plot:
+Plot all the signatures individually:
 
 ```r
 data <- read.table("data.xls",sep="\t",header=T)
@@ -144,5 +144,13 @@ for(i in g){
 }
 ```
 
+To see all the plots made as above go to this link:
+https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/ 
+
+Example:
+
+<p align="center">
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/boxplotlum_DTP_included_DEG_DN.txt.pdf"/>
+</p>
 
 
