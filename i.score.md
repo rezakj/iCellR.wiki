@@ -1,0 +1,1 @@
+ # How to use i.score to rank/score the cells:  
