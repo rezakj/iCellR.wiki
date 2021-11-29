@@ -10,7 +10,7 @@ Download gene signatures from here: https://genome.med.nyu.edu/results/external/
 
 
 ```r
-# load sample gene signature in iCellR
+# load sample gene signature that are in iCellR (these cell cycle signatures are from here: https://www.nature.com/articles/s41586-019-1884-x)
 
 library(iCellR)
 G0 <- readLines(system.file('extdata', 'G0.txt', package = 'iCellR'))
