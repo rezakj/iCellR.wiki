@@ -84,6 +84,41 @@ load("BT474_DTP.Robj")
 Score for cell cycle gene signatures 
 
 ```r 
-dat1 <- i.score(my.obj,scoring.List = c("G0","G1S","G2M","M","MG1","S") , scoring.method = "tirosh",return.stats = TRUE, data.type = "raw.data")
+dat1 <- i.score(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S") ,scoring.method = "tirosh",return.stats = TRUE, data.type = "raw.data")
 write.table(dat1,"tirosh_G0.tsv",sep="\t")
 ```
+
+Score for all the other signatures
+
+```r
+dat2 <- i.score(my.obj, scoring.List = All ,scoring.method = "tirosh",return.stats = TRUE, data.type = "raw.data")
+write.table(dat2,"tirosh_all.tsv",sep="\t")
+```
+
+Prepare data to plot
+
+```r 
+dir.create("boxplots_tirosh")
+
+setwd("boxplots_tirosh")
+data <- read.table("../tirosh_all.tsv",sep="\t",header=T)
+
+dataCC <- read.table("../tirosh_G0.tsv",sep="\t",header=T)
+head(dataCC)
+
+df = as.character(dataCC$assignment.annotation) == "G0"
+df[ df == "TRUE" ] <- "GO"
+df[ df == "FALSE" ] <- "nonGO"
+
+data <- cbind(cond = rep("sample",length(df)),
+    ID = rownames(data),
+    assignment.annotation = dataCC$assignment.annotation,
+    GO_nonGO = df,
+    data)
+
+write.table((data),file="data.xls",sep="\t", row.names =F)
+```
+
+
+
+
