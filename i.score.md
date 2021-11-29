@@ -144,13 +144,12 @@ for(i in g){
 }
 ```
 
-To see all the plots made as above go to this link:
-https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/ 
-
-Example:
+Example for "lum_DTP_included_DEG_DN.txt"
 
 <p align="center">
 	<img src="https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/boxplot_lum_DTP_included_DEG_DN.txt.png"/>
 </p>
 
+To see all the plots made as above go to this link:
+https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/ 
 
