@@ -150,7 +150,7 @@ https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/
 Example:
 
 <p align="center">
-	<img src="https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/boxplotlum_DTP_included_DEG_DN.txt.png"/>
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/i.score/test/boxplots_tirosh/boxplot_lum_DTP_included_DEG_DN.txt.png"/>
 </p>
 
 
