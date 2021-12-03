@@ -84,6 +84,7 @@ load("BT474_DTP.Robj")
 ```
 
 Score for cell cycle gene signatures with any of the following scoring methods: tirosh, mean, sum, gsva, ssgsea, zscore and plage. 
+(tirosh and zscore methods are recommended to perform best)
 
 ```r 
 dat1 <- i.score(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S") ,scoring.method = "tirosh",return.stats = TRUE, data.type = "raw.data")
