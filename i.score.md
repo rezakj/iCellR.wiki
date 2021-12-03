@@ -4,7 +4,7 @@ This data is from this publication (GEO number: GSE156246 and pubmed id: TBD)
 
 This is a how to guide to run i.score function in iCellR. 
 
-Download the sample iCellR objects from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/ 
+Download the sample iCellR objects (used in the publication) from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/ 
 (my.obj@raw.data in these objects are log normalized)
 
 Download sample gene signatures from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/gene_signatures.tar.gz 
