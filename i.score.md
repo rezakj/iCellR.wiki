@@ -1,13 +1,14 @@
 # How to use i.score to rank/score the cells:  
 
-This data is from this publication (GEO number: GSE156246 and pubmed id: TBD (accepted in Cancer Discovery))
+This data is from this publication (GEO number: GSE156246 and pubmed id: TBD)
 
-All the codes here are for reproducibility and a how to guide to run i.score function in iCellR. 
+This is a how to guide to run i.score function in iCellR. 
 
-Download the samples from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/ 
+Download the sample iCellR objects from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/ 
+(my.obj@raw.data in these objects are log normalized)
 
-Download gene signatures from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/gene_signatures.tar.gz 
-
+Download sample gene signatures from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/gene_signatures.tar.gz 
+(gene signatures used in the publication are in the supplementary data of the paper)
 
 ```r
 # load sample gene signature that are in iCellR 
@@ -82,21 +83,21 @@ Load your sample iCellR object
 load("BT474_DTP.Robj")
 ```
 
-Score for cell cycle gene signatures 
+Score for cell cycle gene signatures with any of the following scoring methods: tirosh, mean, sum, gsva, ssgsea, zscore and plage. 
 
 ```r 
 dat1 <- i.score(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S") ,scoring.method = "tirosh",return.stats = TRUE, data.type = "raw.data")
 write.table(dat1,"tirosh_G0.tsv",sep="\t")
 ```
 
-Score for all the other signatures
+Score for all the other signatures (tirosh, mean, sum, gsva, ssgsea, zscore and plage)
 
 ```r
 dat2 <- i.score(my.obj, scoring.List = All ,scoring.method = "tirosh",return.stats = TRUE, data.type = "raw.data")
 write.table(dat2,"tirosh_all.tsv",sep="\t")
 ```
 
-Prepare data to plot
+Prepare data to plot (marge dat1 and dat2)
 
 ```r 
 dir.create("boxplots_tirosh")
