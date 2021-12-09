@@ -2,7 +2,7 @@
 
 This data is from this publication (GEO number: GSE156246 and pubmed id: TBD)
 
-This is a how to guide to run i.score function in iCellR. 
+This is a how to guide to run i.score function in iCellR and to reproduce the above published data for G0 and non G0 cells. 
 
 Download the sample iCellR objects (used in the publication) from here: https://genome.med.nyu.edu/results/external/iCellR/i.score/ 
 (my.obj@raw.data in these objects are log normalized)
