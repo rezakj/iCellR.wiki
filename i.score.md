@@ -1,6 +1,6 @@
 # How to use i.score to rank/score the cells:  
 
-This data is from this publication (GEO number: GSE156246 and PMID: [34911733](https://pubmed.ncbi.nlm.nih.gov/34911733/))
+This data is from this publication (GEO number: GSE156246 and [PMID: 34911733](https://pubmed.ncbi.nlm.nih.gov/34911733/))
 
 This is a how to guide to run i.score function in iCellR and to reproduce the above published data for G0 and non G0 cells. 
 
