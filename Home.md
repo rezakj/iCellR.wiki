@@ -6,6 +6,8 @@
 # iCellR
 iCellR is an interactive R package to work with high-throughput single cell sequencing technologies (i.e scRNA-seq, scVDJ-seq, scATAC-seq, CITE-Seq and Spatial Transcriptomics (ST)).
 
+Maintainer: [Alireza Khodadadi-Jamayran](https://scholar.google.com/scholar?q=author:%22Khodadadi-Jamayran%20A%22)
+
 ### News (April 2021): Use iCellR version 1.6.4 for scATAC-seq and Spatial Transcriptomics (ST). Use the [i.score](https://github.com/rezakj/iCellR/wiki/i.score) function for scoring (scoring cells based on gene signatures) methods (i.e. tirosh, mean, sum, gsva, ssgsea, zscore and plage). 
 
 ### News (July 2020): See iCellR version 1.5.5 with new cell cycle analysis for G0, G1S, G2M, M, G1M and S [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png), Pseudotime Abstract KNetL map [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png) and gene-gene [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). See below for how to. 
@@ -67,7 +69,7 @@ install.packages("iCellR")
 setwd("/your/download/directory")
 
 # save the URL as an object
-sample.file.url = "https://genome.med.nyu.edu/results/external/iCellR/data/pbmc3k_filtered_gene_bc_matrices.tar.gz"
+sample.file.url = "https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz"
 
 # download the file
 download.file(url = sample.file.url, 
@@ -102,6 +104,7 @@ my.data <- load10x("filtered_gene_bc_matrices/hg19/")
 # my.data <- read.delim("CITE-Seq_sample_RNA.tsv.gz",header=TRUE)
 
 # if your data is in a h5 format read it like this example
+# library(hdf5r)
 # data <- load.h5("filtered_feature_bc_matrix.h5")
 ```
 
@@ -937,6 +940,17 @@ heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "none", da
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed.png" width="400"/>  
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed_sorted_WT.png" width="400"/>
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed_sudo.png" width="400"/> 
+</p>
+
+- Bubble heatmap
+
+```r
+png('heatmap_bubble_gg_genes.png', width = 10, height = 20, units = 'in', res = 300)
+bubble.gg.plot(my.obj, gene = MyGenes, interactive = F, conds.to.plot = NULL, size = "Percent.Expressed",colour = "Expression")
+dev.off()
+```
+  <p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_bubble_gg_genes.png" width="400"/>
 </p>
 
 - Plot genes
@@ -2394,14 +2408,51 @@ my.obj <- add.vdj(demo.obj, vdj.data = My.VDJ)
 
 Another example with multiple files 
 ```r
-# first prepare the files. 
-# this function would filter the files, calculate clonotype frequencies and proportions and add conditions to the cell ids.
-my.vdj.1 <- prep.vdj(vdj.data = "all_contig_annotations.csv", cond.name = "WT")
-my.vdj.2 <- prep.vdj(vdj.data = "all_contig_annotations.csv", cond.name = "KO")
-my.vdj.3 <- prep.vdj(vdj.data = "all_contig_annotations.csv", cond.name = "Ctrl")
+# First read the vdj data
+
+File="all_contig_annotations.csv"
+my.vdj.data <- read.csv(File)
+
+# then see the conditions
+my.obj
+
+# For each condition (WT,KO, ...) subset from the VDJ data
+
+Get="WT"
+#######
+dat <- colnames(my.obj@main.data)
+name <- paste(Get,".tsv",sep="")
+do <- grep(Get,dat, value=T)
+do <- as.character(as.matrix(data.frame(do.call('rbind', strsplit(as.character(do),'_',fixed=TRUE)))[2]))
+do <- gsub("\\.","-",do)
+do <- subset(my.vdj.data, my.vdj.data$barcode %in% do)
+write.table((do),file=name,sep="\t", row.names =F)
+#######
+
+Get="KO"
+#######
+dat <- colnames(my.obj@main.data)
+name <- paste(Get,".tsv",sep="")
+do <- grep(Get,dat, value=T)
+do <- as.character(as.matrix(data.frame(do.call('rbind', strsplit(as.character(do),'_',fixed=TRUE)))[2]))
+do <- gsub("\\.","-",do)
+do <- subset(my.vdj.data, my.vdj.data$barcode %in% do)
+write.table((do),file=name,sep="\t", row.names =F)
+#######
+
+#### read and prep all conditions
+Get="WT"
+name <- paste(Get,".tsv",sep="")
+do <- read.table(name, header=T)
+WT <- prep.vdj(vdj.data = do, cond.name = Get)
+
+Get="KO"
+name <- paste(Get,".tsv",sep="")
+do <- read.table(name, header=T)
+KO <- prep.vdj(vdj.data = do, cond.name = Get)
 
 # concatenate all the conditions
-my.vdj.data <- rbind(my.vdj.1, my.vdj.2, my.vdj.3)
+my.vdj.data <- rbind(WT, KO)
 
 # see head of the file
 head(my.vdj.data)
@@ -2543,7 +2594,7 @@ clono.plot(my.obj, plot.data.type = "knetl",
 ordered.clonotypes <- as.character(as.matrix((clonotype.frequency)[1]))
 
 # let's plot top 19 clonotypes with highest frequency:
-clonolist <- head(ordered.clonotypes, 19)
+clonolist <- (ordered.clonotypes)[1:19]
 clonolist
 # [1] "S2_clonotype1" "S1_clonotype1" "S3_clonotype1" "S4_clonotype1"
 # [5] "S5_clonotype1" "S2_clonotype2" "S3_clonotype2" "S1_clonotype2"
