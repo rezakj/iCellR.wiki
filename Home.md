@@ -1,20 +1,23 @@
 [![CRAN Version](https://www.r-pkg.org/badges/version/iCellR)](https://cran.r-project.org/package=iCellR)
 [![CRAN Downloads](https://cranlogs.r-pkg.org/badges/iCellR)](https://cran.r-project.org/package=iCellR)
-[![CRAN Downloads](https://cranlogs.r-pkg.org/badges/grand-total/iCellR)](https://cran.r-project.org/package=iCellR)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
 # iCellR
-iCellR is an interactive R package to work with high-throughput single cell sequencing technologies (i.e scRNA-seq, scVDJ-seq, scATAC-seq, CITE-Seq and Spatial Transcriptomics (ST)).
+iCellR is an interactive R package designed to facilitate the analysis and visualization of high-throughput single-cell sequencing data. It supports a variety of single-cell technologies, including scRNA-seq, scVDJ-seq, scATAC-seq, CITE-Seq, and Spatial Transcriptomics (ST).
 
 Maintainer: [Alireza Khodadadi-Jamayran](https://scholar.google.com/scholar?q=author:%22Khodadadi-Jamayran%20A%22)
 
-### News (April 2021): Use iCellR version 1.6.4 for scATAC-seq and Spatial Transcriptomics (ST). Use the [i.score](https://github.com/rezakj/iCellR/wiki/i.score) function for scoring (scoring cells based on gene signatures) methods (i.e. tirosh, mean, sum, gsva, ssgsea, zscore and plage). 
+### News (April 2021)
+Use the latest version of iCellR (v1.6.4) for scATAC-seq and Spatial Transcriptomics (ST) analyses. Leverage the [i.score](https://github.com/rezakj/iCellR/wiki/i.score) function for scoring cells based on gene signatures using methods such as Tirosh, Mean, Sum, GSVA, ssgsea, Zscore, and Plage.
 
-### News (July 2020): See iCellR version 1.5.5 with new cell cycle analysis for G0, G1S, G2M, M, G1M and S [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png), Pseudotime Abstract KNetL map [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png) and gene-gene [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). See below for how to. 
+### News (July 2020)
+Explore iCellR version 1.5.5, now featuring tools for cell cycle analysis (phases G0, G1S, G2M, M, G1M, and S). See example [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png), New Pseudotime Abstract KNetL (PAK map) functionality added – visualize pseudotime progression [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png). Perform gene-gene correlation analysis using updated visualization tools. [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). 
 
-### News (May 2020): see our dimensionality reduction called [KNetL map](https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png) <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> (pronounced like "nettle"). [KNetL](https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1.full) map is capable of zooming and shows a lot more details compared to tSNE and UMAP.
+### News (May 2020)
+Explore the KNetL map, an advanced adjustable and dynamic dimensionality reduction method [KNetL map](https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png) <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> KNetL (pronounced “nettle”) offers enhanced zooming capabilities [KNetL](https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1.full) to show significantly more detail compared to tSNE and UMAP.
 
-### News (April 2020): see our imputation/coverage correction ([CC](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png)) and batch alignment (CCCA and [CPCA](https://genome.med.nyu.edu/results/external/iCellR/example2/AllCondsClusts.png)) [methods](https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full). More databases added for cell type prediction (ImmGen and MCA). 
+### News (April 2020)
+Introducing imputation and coverage correction (CC) methods for improved gene-gene correlation analysis. ([CC](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png)). Perform batch alignment using CCCA and CPCA tools (CCCA and [CPCA](https://genome.med.nyu.edu/results/external/iCellR/example2/AllCondsClusts.png)) [methods](https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full). Expanded databases for cell type prediction now include ImmGen and MCA. 
 
 - Tutorial: [example 1 code](https://genome.med.nyu.edu/results/external/iCellR/example1/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example1/) (based on KNetL map <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/>) 
 - Tutorial: [example 2 code](https://genome.med.nyu.edu/results/external/iCellR/example2/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example2/) (based on CPCA batch alignment and KNetL map <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/>) 
@@ -28,7 +31,7 @@ If you are using FlowJo or SeqGeq, they have made plugins for iCellR and other s
 
 For citing iCellR use this [PMID: 34353854](https://cancerdiscovery.aacrjournals.org/content/early/2021/07/28/2159-8290.CD-21-0369)
 
-iCellR publications: [PMID: 35660135](https://pubmed.ncbi.nlm.nih.gov/35660135/) (scRNA-seq/KNetL) [PMID: 35180378](https://pubmed.ncbi.nlm.nih.gov/35180378/) (CITE-seq), [PMID: 34911733](https://pubmed.ncbi.nlm.nih.gov/34911733/) (i.score and cell ranking), [PMID: 34963055](https://www.cell.com/cell/fulltext/S0092-8674(21)01427-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867421014276%3Fshowall%3Dtrue) (scRNA-seq), [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA), [PMID: 32550269](https://pubmed.ncbi.nlm.nih.gov/32550269/) (scVDJ-seq), [PMID: 34135081](https://jasn.asnjournals.org/content/32/8/1987), [PMID: 33593073](https://www.ahajournals.org/doi/10.1161/CIRCRESAHA.120.317914), [PMID: 34634466](https://pubmed.ncbi.nlm.nih.gov/34634466/), [PMID: 35302059](https://pubmed.ncbi.nlm.nih.gov/35302059/), [PMID: 34353854](https://cancerdiscovery.aacrjournals.org/content/early/2021/07/28/2159-8290.CD-21-0369)
+iCellR publications: [PMID: 35660135](https://pubmed.ncbi.nlm.nih.gov/35660135/) (scRNA-seq/KNetL) [PMID: 35180378](https://pubmed.ncbi.nlm.nih.gov/35180378/) (CITE-seq/KNetL), [PMID: 34911733](https://pubmed.ncbi.nlm.nih.gov/34911733/) (i.score and cell ranking), [PMID: 34963055](https://www.cell.com/cell/fulltext/S0092-8674(21)01427-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867421014276%3Fshowall%3Dtrue) (scRNA-seq), [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA), [PMID: 32550269](https://pubmed.ncbi.nlm.nih.gov/32550269/) (scVDJ-seq), [PMID: 34135081](https://jasn.asnjournals.org/content/32/8/1987), [PMID: 33593073](https://www.ahajournals.org/doi/10.1161/CIRCRESAHA.120.317914), [PMID: 34634466](https://pubmed.ncbi.nlm.nih.gov/34634466/), [PMID: 35302059](https://pubmed.ncbi.nlm.nih.gov/35302059/), [PMID: 34353854](https://cancerdiscovery.aacrjournals.org/content/early/2021/07/28/2159-8290.CD-21-0369)
 
 
 ### Single (i) Cell R package (iCellR)
@@ -44,111 +47,143 @@ iCellR publications: [PMID: 35660135](https://pubmed.ncbi.nlm.nih.gov/35660135/)
 </p>
 
 ***
-## How to install iCellR
+### How to install iCellR
         
 ```r
-# Install from CRAN 
+# Install the iCellR package
+
+# Option 1: Install from CRAN (recommended for stable releases)
 install.packages("iCellR")
 
-# Install from github
-#library(devtools)
-#install_github("rezakj/iCellR")
+# Option 2: Install the latest development version from GitHub
+# Uncomment the lines below to use these steps:
+# library(devtools)
+# install_github("rezakj/iCellR")
 
-# or
-#git clone https://github.com/rezakj/iCellR.git
-#R
-#install.packages('iCellR/', repos = NULL, type="source")
+# Option 3: Alternatively, clone the repository and install manually:
+# Run this command in your terminal to clone the GitHub repository:
+# git clone https://github.com/rezakj/iCellR.git
+
+# Then, install the package manually from the cloned directory:
+# install.packages('iCellR/', repos = NULL, type = "source")
 ```
 
-## Download a sample data
+### Download a sample data
 
 - Download and unzip a publicly available sample [PBMC](https://en.wikipedia.org/wiki/Peripheral_blood_mononuclear_cell) scRNA-Seq data.
 
 ```r
-# set your working directory 
+# Set your working directory to the location where the file will be downloaded
 setwd("/your/download/directory")
 
-# save the URL as an object
+# Save the URL of the PBMC 3k dataset as an object
 sample.file.url = "https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz"
 
-# download the file
+# Download the file from the URL and save it in the working directory
 download.file(url = sample.file.url, 
      destfile = "pbmc3k_filtered_gene_bc_matrices.tar.gz", 
      method = "auto")  
 
-# unzip the file. 
+# Unzip the downloaded tar.gz file 
 untar("pbmc3k_filtered_gene_bc_matrices.tar.gz")
-```
-more data available here: 
-https://genome.med.nyu.edu/results/external/iCellR/
 
+# Check the contents of the unzipped folder to ensure successful extraction
+list.files()
+```
 ***
-# How to use iCellR for analyzing scRNA-seq data
+### How to use iCellR for analyzing scRNA-seq data
 
 <p align="center">
 	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide8.png"/>
 </p>
 
-To run a test sample follow these steps:
+Steps to run a test sample:
+Open your R environment (R Console or RStudio).
+Load the iCellR package.
+Load the PBMC sample data you downloaded.
 
-- Go to the R environment load the iCellR package and the PBMC sample data that you downloaded.
+### Load from sparse matrix format
+```r
+# Step 1: Load the required library
+library("iCellR")
+
+# Step 2: Load the PBMC dataset from 10x Genomics processed files
+# Specify the directory containing 10x Genomics files (barcodes.tsv, genes.tsv/features.tsv, and matrix.mtx)
+my.data <- load10x(data.dir = "filtered_gene_bc_matrices/hg19/")
+
+# Notes:
+# - The directory ("filtered_gene_bc_matrices/hg19/") should include the following:
+#   - `barcodes.tsv` (cell barcodes)
+#   - `genes.tsv` or `features.tsv` (gene names or features)
+#   - `matrix.mtx` (sparse expression matrix)
+# - The data can be zipped or unzipped; iCellR handles both.
+```
+### Alternative Formats for Data Loading:
+1. If your data is in .csv or .tsv format
 
 ```r
-library("iCellR")
-my.data <- load10x("filtered_gene_bc_matrices/hg19/")
+# Read the dataset directly from a .tsv.gz file
+my.data <- read.delim("my_sample_RNA.tsv.gz", header = TRUE)
 
-# This directory includes; barcodes.tsv, genes.tsv/features.tsv and matrix.mtx files
-# Data could be zipped or unzipped.
+# For uncompressed .csv or .tsv files:
+# my.data <- read.csv("my_sample_RNA.csv", header = TRUE)
+```
+2. If your data is in .h5 format:
+   
+```r
+# Load the hdf5r library to work with .h5 files
+library(hdf5r)
 
-# if your data is in a csv or tsv format read it like this example
-# my.data <- read.delim("CITE-Seq_sample_RNA.tsv.gz",header=TRUE)
-
-# if your data is in a h5 format read it like this example
-# library(hdf5r)
-# data <- load.h5("filtered_feature_bc_matrix.h5")
+# Load the dataset from an h5 file
+data <- load.h5(file = "filtered_feature_bc_matrix.h5")
 ```
 
-To see the help page for each function use question mark as: 
+If you want to see the help page for any function in R, simply use a question mark `(?)` followed by the function name. Here's an example:
 
 ```r
 ?load10x
 ```
 
-- Aggregate data
+### Aggregate data
      
-## Conditions in iCellR are set or shown in the column names of the data and are separated by an underscore "_" sign. Let's say you want to merge multiple datasets (data frames/matrices) into one file and run iCellR in aggregate mode (all samples together). You can do so using "data.aggregation" function.  Here’s an example: I divided this sample into four datasets and then aggregated them into one matrix. Here we are assuming you have four samples (e.g. WT,KO,Ctrl,KD). In this way, iCellR will know you have 4 samples for the rest of the analysis (e.g. batch alignment, plots, DE, etc.). 
+Conditions in iCellR are defined or displayed in the column names of the data and are separated by an underscore `(_)` sign. If you want to merge multiple datasets (data frames/matrices) into one file and run iCellR in aggregate mode (combining all samples together), you can accomplish this using the `data.aggregation` function. 
+
+Example: Suppose you have divided your sample into four datasets and need to aggregate them into a single matrix. Let's say the samples are WT, KO, Ctrl, and KD. After aggregating these datasets into one matrix, iCellR will recognize the presence of four distinct samples for further analyses, such as batch alignment, plotting, differential expression (DE), and more. Here, I have divided this sample into four datasets for a test run. 
 
 ```r
+
+# Check the dimensions of the dataset
 dim(my.data)
-# [1] 32738  2700
+# Output: [1] 32738  2700
 
-# divide your sample into three samples for this example 
-
+# Divide your dataset into four separate samples for this example
 sample1 <- my.data[1:900]
 sample2 <- my.data[901:1800]
 sample3 <- my.data[1801:2300]
 sample4 <- my.data[2301:2700]
-   
-   
-# merge all of your samples to make a single aggregated file.  
 
-my.data <- data.aggregation(samples = c("sample1","sample2","sample3","sample4"),
-	condition.names = c("WT","KO","Ctrl","KD"))
+# Merge all samples into a single aggregated file
+my.data <- data.aggregation(samples = c("sample1", "sample2", "sample3", "sample4"),
+                            condition.names = c("WT", "KO", "Ctrl", "KD"))
 ```
 
-- Check the head of your file.
+- To check the head (the first few rows) of your file or dataset in R, use the head() function. Here's how you can do it.
+
+  This snippet shows how to inspect the header (column names) and the data for the first two cells in an aggregated data file:
 
 ```r
-# here is how the head of the first 2 cells in the aggregated file looks like.	
-head(my.data)[1:2]
-#         WT_AAACATACAACCAC-1 WT_AAACATTGAGCTAC-1
-#A1BG                       0                   0
-#A1BG.AS1                   0                   0
-#A1CF                       0                   0
-#A2M                        0                   0
-#A2M.AS1                    0                   0
+# Display the head of your aggregated data and extract the first 2 columns (cells)
+head(my.data)[, 1:2]
 
-# as you see the header has the conditions now
+# Example Output:
+#         WT_AAACATACAACCAC-1 WT_AAACATTGAGCTAC-1
+# A1BG                       0                   0
+# A1BG.AS1                   0                   0
+# A1CF                       0                   0
+# A2M                        0                   0
+# A2M.AS1                    0                   0
+
+# as you see the header (column names) have the condition names added to the UMIs
 ```
 
 
@@ -201,7 +236,11 @@ my.obj <- qc.stats(my.obj)
 
 - Plot QC
 
-By default all the plotting functions would create interactive html files unless you set this parameter: interactive = FALSE.
+### Default Behavior of Plotting Functions:
+
+In iCellR, all plotting functions generate interactive HTML files by default.
+These interactive plots are useful for exploring data visually in web browsers.
+If you prefer static plots (e.g., for quick visualization or embedding in reports), you can disable interactivity by setting the parameter `interactive = FALSE`.
 
 ```r
 # plot UMIs, genes and percent mito all at once and in one plot. 
@@ -231,55 +270,127 @@ stats.plot(my.obj, plot.type = "point.gene.umi", out.name = "gene-umi-plot")
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/out6.gif" width="400"/>
 </p>
 
-- Filter cells. 
+### Filtering Options in iCellR
 
-iCellR allows you to filter based on library sizes (UMIs), number of genes per cell, percent mitochondrial content, one or more genes, and cell ids.
+The iCellR package provides flexibility to filter single-cell RNA-seq datasets based on various metrics, helping improve data quality and remove unwanted cells or genes from the analysis. You can filter your data using the following criteria:
+
+`Library Sizes (UMIs)`:
+Filter cells based on the total library size (number of UMIs per cell). This can help exclude cells with very low UMI counts, which might indicate doublets or empty droplets.
+
+`Number of Genes per Cell`:
+Filter cells by the number of detected genes. For example, you can remove cells with fewer than a certain threshold of expressed genes to exclude low-quality cells.
+
+`Percent Mitochondrial Content`:
+Filter cells by mitochondrial content. Typically, cells with excessively high mitochondrial expression (e.g., >10% of total expression) may indicate stressed or dying cells.
+
+`Based on One or More Genes`:
+Select cells whose expression levels meet criteria for one or more specific genes (e.g., filter based on marker gene expression).
+
+`Cell IDs`:
+Filter cells by specific cell IDs. This allows for targeted removal or selection of cells identified in previous analyses or metadata.
 
 ```r
-my.obj <- cell.filter(my.obj,
-	min.mito = 0,
-	max.mito = 0.05,
-	min.genes = 200,
-	max.genes = 2400,
-	min.umis = 0,
-	max.umis = Inf)
-	
+# Apply multiple filters to the iCellR object
+my.obj <- cell.filter(
+  my.obj,
+  min.mito = 0,   # Minimum fraction of mitochondrial content allowed
+  max.mito = 0.05, # Maximum fraction of mitochondrial content allowed
+  min.genes = 200, # Minimum number of detected genes per cell
+  max.genes = 2400, # Maximum number of detected genes per cell
+  min.umis = 0,    # Minimum UMI count allowed
+  max.umis = Inf   # Maximum UMI count (set to infinite to not limit)
+)
+
+# Example Output:
 #[1] "cells with min mito ratio of 0 and max mito ratio of 0.05 were filtered."
 #[1] "cells with min genes of 200 and max genes of 2400 were filtered."
 #[1] "No UMI number filter"
 #[1] "No cell filter by provided gene/genes"
 #[1] "No cell id filter"
 #[1] "filters_set.txt file has beed generated and includes the filters set for this experiment."	
-
-# more examples 
-# my.obj <- cell.filter(my.obj, filter.by.gene = c("RPL13","RPL10")) # filter our cell having no counts for these genes
-# my.obj <- cell.filter(my.obj, filter.by.cell.id = c("WT_AAACATACAACCAC.1")) # filter our cell cell by their cell ids.
-
-# chack to see how many cells are left.  
-dim(my.obj@main.data)
-#[1] 32738  2637
 ```
-- Down sampling 
+You can add filters for specific genes. For example, the following line filters out cells that do not have counts for the genes "RPL13" or "RPL10":
+```r
+# my.obj <- cell.filter(my.obj, filter.by.gene = c("RPL13","RPL10")) # filter our cell having no counts for these genes
+```
+This removes the cell WT_AAACATACAACCAC.1 from your dataset.
+```r
+# my.obj <- cell.filter(my.obj, filter.by.cell.id = c("WT_AAACATACAACCAC.1")) # filter our cell cell by their cell ids.
+```
+Check the dimensions after filtering 
+```r
+dim(my.obj@main.data)
+# Output: [1] 32738  2637
+```
 
-This step is optional and is for having the same number of cells for each condition. 
+### Down sampling 
+
+What is Down-Sampling?
+
+Purpose: Down-sampling ensures that each condition (e.g., treatment groups like WT, KO, Ctrl, etc.) has the same number of cells for balanced comparisons.
+
+Why?:
+
+Prevent bias in downstream analyses caused by unequal cell counts across conditions.
+
+### Down-Sampling: Important Considerations
+
+This step is optional and should be used with caution, as it is generally `not recommended`. Down-sampling may result in the loss of important or rare cell populations, which can impact the accuracy of your analysis, especially for heterogeneous datasets with diverse cell types.
+
+However, there are cases where down-sampling can be useful, such as:
+
+When working with datasets containing an extremely large number of cells.
+To speed up computational analysis for complex workflows or resource-limited environments.
+For testing purposes or when uniform cell counts are needed across conditions.
+Ultimately, the decision to down-sample should be made based on your `specific experimental goals` and the nature of your data. This option is available if necessary, but its use should be carefully weighed against the potential impact on downstream analyses.
 
 ```r
 # optional
+# Perform down-sampling to equalize cells across conditions (optional)
 # my.obj <- down.sample(my.obj)
-#[1] "From"
-#[1] "Data conditions: Ctrl,KO,WT (877,877,883)"
-#[1] "to"
-#[1] "Data conditions: Ctrl,KO,WT (877,877,877)"
+
+#Before Down-Sampling:
+#The dataset initially contains cells as follows:
+#Ctrl: 877 cells
+#KO: 877 cells
+#WT: 883 cells
+#After Down-Sampling:
+#Down-sampling has equalized the number of cells across all conditions at 877 cells each.
 ```
 
-- Normalize data
+### Normalization in iCellR
+Normalization is an essential step in single-cell RNA sequencing analysis. iCellR provides several options for normalization, and you can choose the best approach depending on your study objectives and dataset characteristics.
 
-## You have a few options to normalize your data based on your study. You can also normalize your data using tools other than iCellR and import your data to iCellR. We recommend "ranked.glsf" normalization for most single cell studies. This normalization is great for fixing matrixes with lots of zeros and because it's geometric it will reduce some of batch differences in the library sizes, as long as all the data is aggregated into one file (to aggregate your data see "aggregating data" section above). GLSF stands for Geometric Library Size Factor, this is very similar to the normalization done by [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) and the ranked part would take the sum of the top most expressed genes as your library size instead of the full LB size which is to help resduce some of the drop out effects on normalization. 
+Options for Normalization:
+
+`Use iCellR’s Built-in Normalization Methods`:
+
+iCellR offers multiple normalization techniques tailored to single-cell experiments. One highly recommended method is `ranked.glsf`.
+
+`External Tools for Normalization`:
+
+You can normalize your data using external tools, like:
+
+`DESeq2` (Geometric Normalization): Popular for bulk RNA-seq but adaptable for single-cell studies.
+
+`Scran`: Computes size factors using clustering-based normalization for single-cell datasets.
+
+After normalization, you can import the externally normalized data into iCellR for further analysis.
+
+### "Ranked GLSF" Normalization:
+What is it?
+
+Ranked Geometric Library Size Factor (ranked.glsf) is inspired by DESeq2's Geometric Mean Size Factor normalization, but adapted for single-cell challenges.
+The ranked component makes it better suited for sparse datasets by focusing on highly expressed genes.
+
+- Designed to handle single-cell datasets with lots of zeros (dropouts) in the matrix.
+- Because it uses a geometric approach, this normalization reduces batch-wise differences caused by variable library sizes.
 
 ```r
 my.obj <- norm.data(my.obj, 
      norm.method = "ranked.glsf",
      top.rank = 500) # best for scRNA-Seq
+# This focuses on the top 500 most highly expressed genes for calculating library size normalization.
 
 # more examples
 #my.obj <- norm.data(my.obj, norm.method = "ranked.deseq", top.rank = 500)
@@ -291,6 +402,7 @@ my.obj <- norm.data(my.obj,
 ```
 
 - Perform second QC (optioal)
+After initial filtering and normalization, a second QC step can be performed to further refine the dataset. 
 
 ```r
 #my.obj <- qc.stats(my.obj,which.data = "main.data")
@@ -307,15 +419,36 @@ my.obj <- norm.data(my.obj,
 #	back.col = "white")
 ``` 
 
-- Scale data (optional)
+### Scale data (optional)
+Why Scaling is Not Required in iCellR
 
-iCellR does not need this step as it scales the data when they need to be scaled on the fly; like for plotting or running PCA. This is because, it is important to use the untransformed data for differential expression analysis to calculate the accurate/true fold changes. If you run this function the scaled data will "not" replace the main data and instead will be saved in different data slot in the object.
+In iCellR, scaling the data is handled dynamically or "on the fly" during tasks such as plotting or running dimensionality reduction methods like PCA. 
+
+Here's why this design is beneficial:
+
+- To `save storage`: this eliminates the need for permanently scaling your main dataset beforehand. If you do choose to scale your data manually, scaling does not overwrite the main dataset. Instead, scaled data is saved into a separate slot in your iCellR object. iCellR automatically scales the data as needed during specific functions like plot.tsne() or run.pca().
+
+- `Untransformed Data for Differential Expression Analysis`: Untransformed data is used for generating accurate fold-change values during Differential Expression (DE) Analysis.
 
 ```r
 # my.obj <- data.scale(my.obj)
 ```
 
-- Gene stats
+### Gene stats
+Gene statistics typically involve summarizing the behavior or characteristics of genes across cells in your scRNA-seq dataset. iCellR provides tools to calculate and explore gene-level info, such as:
+
+`Gene Expression Levels`:
+Aggregate counts or normalized values for specific genes across all cells or conditions.
+
+`Gene Detection Frequency`:
+Proportion of cells in which each gene is expressed (non-zero counts).
+
+`Gene Variance`:
+Variability in expression levels across all cells or conditions to identify highly variable genes.
+
+`Top-Expressed Genes`:
+Identify genes that are most highly expressed across the dataset or within a condition.
+
 
 ```r
 my.obj <- gene.stats(my.obj, which.data = "main.data")
@@ -337,7 +470,8 @@ head(my.obj@gene.data[order(my.obj@gene.data$numberOfCells, decreasing = T),])
 #27190 2.661361e+01       all
 ```
 
-- Make a gene model for clustering
+### Make a gene model for clustering
+Creating a gene model for clustering in single-cell RNA-seq analysis involves selecting a subset of genes (e.g., highly variable genes, marker genes, or genes of interest) that are most informative for identifying cell clusters. This process helps reduce noise and focus on biologically relevant features for unsupervised clustering.
 
 This function will help you find a good number of genes to use for running PCA. 
 
@@ -381,26 +515,32 @@ To view an the html interactive plot click on this links: [Dispersion plot](http
 </p>
 
 
-- Perform Principal component analysis (PCA)
+### Perform Principal component analysis (PCA)
 
-Note: skip this step if you plan to do batch correction. For batch correction (sample alignment/harmonization/integration) see the sections; CPCA, CCCA, MNN or anchor alignment. 
+Principal Component Analysis (PCA) is a fundamental dimensionality reduction technique often used in single-cell RNA-seq analysis to represent high-dimensional gene expression data in a lower-dimensional space. However, PCA does not harmonize or integrate or batch align the data. 
+
+Skip the PCA step if you plan to perform batch correction, which typically realigns data across batches and conditions. For batch correction (sample alignment/harmonization/integration) see the sections; CPCA, CCCA, MNN or anchor alignment. 
 
 ```r
-# If you run PCA (run.pca) there would be no batch alignment but if you run CPCA (using iba function) this would perform batch alignment and PCA after batch alignment. Example for batch alignment using iba function: 
-# my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CPCA", method = "gene.model", gene.list = my.obj@gene.model)
+# When you run run.pca, iCellR uses raw or normalized data directly without correcting for batch-related artifacts. This results in principal components that may reflect technical variations (batch effects) rather than true biological signals.
 
-# run PCA in case no batch alignment is necessary
+# run PCA 
 my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 
 opt.pcs.plot(my.obj)
+```
 
-# 2 round PCA (optional)
-# This is to find top genes in the first 10 PCs and re-run PCA for better clustering. 
-## This is optional and might not be good in some cases
+<p align="center">
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Opt_Number_Of_PCs.png" />
+</p>
 
-#length(my.obj@gene.model)
-# 683
-#my.obj <- find.dim.genes(my.obj, dims = 1:10,top.pos = 20, top.neg = 20) # (optional)
+2 round PCA (optional)
+
+For finding top genes in the top principal components (PCs) and re-running PCA to achieve better segregation of cell populations. This is optional and not recommended except in certain cases.
+
+```r
+
+#my.obj <- find.dim.genes(my.obj, dims = 1:10, top.pos = 20, top.neg = 20) # (optional)
 
 #length(my.obj@gene.model)
 # 211
@@ -409,48 +549,56 @@ opt.pcs.plot(my.obj)
 #my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 ```        
 
-<p align="center">
-  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Opt_Number_Of_PCs.png" />
-</p>
+### Perform tSNE, UMAP, KNetL, PHATE, destiny, diffusion maps and more
 
-
-- Perform other dimensionality reductions (tSNE, UMAP, KNetL, PHATE, destiny, diffusion maps)
-
-We recommend tSNE, UMAP and KNetL. KNetL is fundamentally more powerful. 
+### Run tSNE
 
 ```r
 # tSNE
 my.obj <- run.pc.tsne(my.obj, dims = 1:10)
+```
 
+### Run UMAP
+
+```r
 # UMAP
 my.obj <- run.umap(my.obj, dims = 1:10)
+```
+### Run KNetL map
 
-# KNetL (for lager than 5000 cell use a zoom of about 400) 
-# Because knetl has a very high resolution it's best to use a dim of 20 (this usually works best for most data)
-my.obj <- run.knetl(my.obj, dims = 1:20, zoom = 110) # (Important note!) don't forget to set the zoom in the right range  
+Don't forget to set the zoom in the right range. 
 
-########################## IMPORTANT DISCLAIMER NOTE ###########################
-            *** KNetL map is very dynamic with zoom and dims! ***
-                 *** Therefore it needs to be adjusted! ***
-# For data with less than 1000 cells use a zoom of about 5-50.
-# For data with 1000-5000 cells use a zoom of about 50-200.
-# For data with 5000-10000 cells use a zoom of about 100-300.
-# For data with 10000-30000 cells use a zoom of about 200-500.
-# For data with more than 30000 cells use a zoom of about 400-600.
-# zoom 400 is usually good for big data but adjust for intended resolution.
-# Lower number for zoom in and higher for zoom out (its reverse).
-# dims = 1:20 is generally good for most data.
-# other parameters are best as default.
+```r
+my.obj <- run.knetl(my.obj, dims = 1:20, zoom = 110)
 
-#### Just like a microscope, you need to zoom to see the intended amount of details. 
-#### Here we use a zoom of 100 or 110 but this might not be ideal for your data.
-#### example: # my.obj <- run.knetl(my.obj, dims = 1:20, zoom = 400)
-#### Because knetl has a very high resolution it's best to use a dim of 20 (this usually works best for most data)
-###################################################################################
-###################################################################################
-###################################################################################
-###################################################################################
+```
 
+KNetL works with a higher resolution; therfore using `dims = 20` (2 times the number of PCs used for UMAP) usually produces the best results for most datasets.
+
+- Recommended `Zoom` Settings:
+  
+`< 1,000` cells: Zoom range 5–50
+
+`1,000–5,000` cells: Zoom range 50–200
+
+`5,000–10,000` cells: Zoom range 100–300
+
+`10,000–30,000` cells: Zoom range 200–500
+
+`> 30,000` cells: Zoom range 400–600
+
+Additional Notes:
+A zoom of 400 generally works well for large datasets, but adjustments might be needed for your desired resolution.
+
+Remember:
+
+Lower zoom numbers = zoom in.
+
+Higher zoom numbers = zoom out (reverse logic).
+
+### Run diffusion map
+
+```r 
 # diffusion map
 # this requires python packge phate or bioconductor R package destiny
 # How to install destiny
@@ -475,16 +623,20 @@ my.obj <- run.knetl(my.obj, dims = 1:20, zoom = 110) # (Important note!) don't f
 # my.obj <- run.diffusion.map(my.obj, dims = 1:10, method = "phate")
 ```
 
-- Visualizing the results of dimensionality reductions before clustering (optional)
+### Visualizing the results of dimensionality reductions before clustering (optional)
 
 ```r
-A= cluster.plot(my.obj,plot.type = "pca",interactive = F)
-B= cluster.plot(my.obj,plot.type = "umap",interactive = F)
-C= cluster.plot(my.obj,plot.type = "tsne",interactive = F)
-D= cluster.plot(my.obj,plot.type = "knetl",interactive = F)
+# Generate cluster plots with different methods
+A <- cluster.plot(my.obj, plot.type = "pca", interactive = FALSE)
+B <- cluster.plot(my.obj, plot.type = "umap", interactive = FALSE)
+C <- cluster.plot(my.obj, plot.type = "tsne", interactive = FALSE)
+D <- cluster.plot(my.obj, plot.type = "knetl", interactive = FALSE)
 
+# Load the gridExtra library for arranging multiple plots
 library(gridExtra)
-grid.arrange(A,B,C,D)
+
+# Combine and arrange the plots (PCA, UMAP, t-SNE, and KNetL) in a grid layout
+grid.arrange(A, B, C, D)
 ```
 
 <p align="center">
@@ -496,38 +648,53 @@ grid.arrange(A,B,C,D)
 
 We provide three functions to run the clustering method of your choice:
 
-### 1- iclust (** recommended): 
-Faster and optimized for iCellR. This function takes PCA, UMAP or tSNE, Destiny (diffusion map), PHATE or KNetL map as input. This function is using Louvain algorithm for clustering a graph made using KNN. Similar to PhenoGraph (Levine et al., Cell, 2015) however instead of Jaccard similarity values we use distance (euclidean by default) values for the weights.
+#### A- iclust (** recommended): 
+This function is optimized for iCellR and supports PCA, UMAP, t-SNE, Destiny (diffusion map), PHATE, or KNetL maps as input. It utilizes the `Louvain algorithm` for clustering a graph constructed using k-Nearest Neighbor (KNN), similar to PhenoGraph (Levine et al., Cell, 2015). However, it employs distance values (Euclidean by default) as weights, instead of Jaccard similarity values.
 
-##### 2- run.phenograph: 
-R implementation of the PhenoGraph algorithm. [Rphenograph](https://github.com/JinmiaoChenLab/Rphenograph) wrapper (Levine et al., Cell, 2015). 
+##### B- run.phenograph: 
+R implementation of the `PhenoGraph` algorithm. [Rphenograph](https://github.com/JinmiaoChenLab/Rphenograph) wrapper (Levine et al., Cell, 2015). 
 
-##### 3- run.clustering: 
-In this function we provide a variety of many other options for you to explore the data with different flavours of clustering and indexing methods. Choose any combinations from the table below.
+##### C- run.clustering: 
+This function offers a wide range of options to explore your data using various clustering and indexing methods. You can select any combination from the table below to experiment with different approaches and "flavors" of analysis.
 
 | clustering methods | distance methods | indexing methods | 
 | ------------- | ------------- | ------------- |
 | ward.D, ward.D2, single, complete, average, mcquitty, median, centroid, kmeans| euclidean, maximum, manhattan, canberra, binary, minkowski or NULL | kl, ch, hartigan, ccc, scott, marriot, trcovw, tracew, friedman, rubin, cindex, db, silhouette, duda, pseudot2, beale, ratkowsky, ball, ptbiserial, gap, frey, mcclain, gamma, gplus, tau, dunn, hubert, sdindex, dindex, sdbw |
 
-### Conventionally people cluster based on PCA data (usually first 10 dimensions) however you have the option of choosing tSNE, UMAP and KNetL map dimensions as well. If you have adjusted your KNetL map and are confident about the results we recommend clustering based on KNetL map.
 
-This is one of the harder parts of the analysis and sometimes you need to adjust your clustering based on marker genes. This means you might need to merge some clusters, gate (see our cell gating tools) or try different sensitivities to find more or less communities.
+### Option 1: Clustering based on KNetL dimentions (or UMAP dimentions)
+
+Conventionally, clustering is performed using PCA data (usually the first 10 dimensions). However, this function allows you to choose t-SNE, UMAP, or KNetL map dimensions as alternatives. If you have fine-tuned your KNetL map and are confident in its results, we recommend clustering based on the KNetL map.
+
+Clustering can be one of the more challenging aspects of data analysis, and adjustments may be necessary based on marker genes. This might involve merging certain clusters, using gating tools (refer to our cell gating tools), or experimenting with different sensitivity values to identify a greater or smaller number of communities.
+
+Notes:
+
+- Adjust sensitivity for more or less clusters. 
+- Lower sensitivity numbers = more clusters.
+- Higher sensitivity numbers = less clusters (reverse logic).
+- 100-150 generally works best for most data. 
 
 ```r
-# clustering based on KNetL
+my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl")
 
-my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl") 
+# data.type could be umap or tsne, etc. 
+```
 
-# clustering based on PCA
+### Option 2: Clustering conventionally based on top pcs
 
-# my.obj <- iclust(my.obj, sensitivity = 150, data.type = "pca", dims=1:10) 
+Adjust sensitivity for more or less clusters. 
 
-# play with k to get the clusters right. Usually 150 is good.
+Top 10 PCs generally works best for most data. 
 
-###### more examples 
+```
+my.obj <- iclust(my.obj, sensitivity = 150, data.type = "pca", dims=1:10)
 
-# clustering based on PCA
+```
 
+Other examples: 
+
+```r 
 # my.obj <- iclust(my.obj,
 #    dist.method = "euclidean",
 #    sensitivity = 100,
@@ -568,7 +735,7 @@ my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl")
 #	dims = 1:10)
 ```
 
-- Visualize data clustering results 
+### Visualize data after clustering results 
 
 ```r
 # plot clusters (in the figures below clustering is done based on KNetL) 
@@ -588,16 +755,21 @@ grid.arrange(A,B,C,D)
 </p>
 
 
-- Re-numbering clusters based on their distances, this is so that the are more in consecutive order (optional)
 
-This is visually helpful to look at your heatmap after finding marker genes and can help you decide which clusters need to be merged and adjusted. 
+### Re-numbering clusters based on their distances (optional): 
+
+This step rearranges clusters so that they appear in a more consecutive order based on gene expression similarities.
+
+This re-ordering can be visually beneficial when analyzing your heatmap after identifying marker genes. Similar cell communities will appear next to each other, making it easier to visually examine and compare them. Additionally, it can help in deciding which clusters may need merging or adjustment.
 
 ```r
-
 my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "distance")
 #my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "random")
+```
 
+Re-plot
 
+```r 
 A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
 B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
 C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
@@ -611,7 +783,9 @@ grid.arrange(A,B,C,D)
     <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.png"/>    
 </p>
 
-- Look at conditions
+### Visualizing sample conditions
+
+Example 1:
 
 ```r
 # conditions 
@@ -622,9 +796,11 @@ D <- cluster.plot(my.obj,plot.type = "knetl",col.by = "conditions",interactive =
 
 library(gridExtra)
 grid.arrange(A,B,C,D)
+```
 
-### or 
+Example 2:
 
+```r
 
 png('AllConds_clusts_knetl.png', width = 16, height = 8, units = 'in', res = 300)
 cluster.plot(my.obj,
@@ -644,9 +820,12 @@ dev.off()
 	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/AllConds_clusts_knetl.png"/> 
 </p>
 
-- Pseudotime Abstract KNetL map (PAK map)
+### Pseudotime Abstract KNetL map (PAK map)
 
-This is very helpful to see the distances or similarities between different communities. The shorter and thicker the lines/links (rubber bands) are the more similar the communities. The nodes are the clusters and the edges or links are the distance between them. 
+This approach is very useful for visualizing the distances or similarities between different communities. The shorter and thicker the lines or links (rubber bands) are, the more similar the communities. In this visualization:
+
+- Nodes represent clusters, and
+- Edges or links represent the distances between clusters.
 
 ```r
 pseudotime.knetl(my.obj,interactive = F,cluster.membership = F,conds.to.plot = NULL)
@@ -664,18 +843,30 @@ pseudotime.knetl(my.obj,interactive = T)
 	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.membered.png" width="400"/>
 </p>
 
-- Average expression per cluster
+### Average expression per cluster
+
+This refers to the calculation of the mean gene expression values for each cluster. By averaging the expression of genes within a cluster, you can summarize the overall expression profile of cell populations, making it easier to compare clusters and identify distinctive marker genes or biological patterns.
+
+- Option 1: all the cells in all the conditions/samples
 
 ```r
 # for all cunditions
 my.obj <- clust.avg.exp(my.obj, conds.to.avg = NULL)
+```
 
+- Option 2: choose condition/condition`s`
+
+```r 
 # for one cundition
 #my.obj <- clust.avg.exp(my.obj, conds.to.avg = "WT")
 
-# for two cundition
+# for two or more cunditions
 #my.obj <- clust.avg.exp(my.obj, conds.to.avg = c("WT","KO"))
+```
 
+To examine the first few rows of the average expression data across clusters use the `head()` function. 
+
+```r
 head(my.obj@clust.avg)
 #      gene cluster_1   cluster_2   cluster_3   cluster_4   cluster_5
 #1     A1BG         0 0.034248447 0.029590643 0.076486590 0.090270833
@@ -693,7 +884,7 @@ head(my.obj@clust.avg)
 #6 0.000000000 0.00000000 0.00000000 0.000000000 0.000000000
 ```
 
-- Cell cycle prediction 
+### Cell cycle prediction (optional)
 
 Tirosh scoring method [Tirosh, et. al. 2016](https://science.sciencemag.org/content/352/6282/189) (default) or coverage is used to calculate G0, G1S, G2M, M, G1M and S phase score. The gene lists for G0, G1S, G2M, M, G1M and S phase are chosen from previously published article [Xue, et.al 2020](https://www.nature.com/articles/s41586-019-1884-x)
 
@@ -758,7 +949,11 @@ dev.off()
 	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster_cellcycle_bar.png" width="400"/>
 </p>
 
-- Cell frequencies and proportions
+### Cell frequencies and proportions
+
+- Cell frequencies refer to the number of cells present in each cluster or category, providing insights into how cells are distributed across the dataset.
+
+- Proportions, on the other hand, represent the relative size of each cluster or category compared to the total number of cells, expressed as a fraction or percentage.
 
 ```r
 clust.cond.info(my.obj, plot.type = "pie", normalize.ncell = TRUE, my.out.put = "plot", normalize.by = "percentage")
@@ -787,7 +982,7 @@ head(my.obj@my.freq)
 </p>
 
 
-- Cluster QC
+### Cluster QC
 
 ```r
 clust.stats.plot(my.obj, plot.type = "box.mito", interactive = F)
@@ -799,19 +994,40 @@ clust.stats.plot(my.obj, plot.type = "box.gene", interactive = F)
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-gene_cov.png" width="400"/>
 </p>
 
- - Run data imputation
+### Run data imputation
+
+Data imputation is the process of inferring and filling in missing values in your dataset. This process is often used when dealing with single-cell RNA-seq data, where dropout events (zero or missing expression values) are common. Data imputation is generally not recommended to avoid introducing noise into your analysis. However, when applied correctly, proper data imputation can enhance downstream analyses such as clustering, visualization, and differential gene expression by generating a more complete and coherent dataset.
 
 ```r
 my.obj <- run.impute(my.obj, dims = 1:10, nn = 10, data.type = "pca")
 ```
 
-- Save your object
+### Save your iCellR object
+
+Saving your iCellR object allows you to preserve your analysis results and reload them later without having to rerun the pipeline.
+
+- Option 1:
 
 ```r
+# Save the iCellR object to a file
 save(my.obj, file = "my.obj.Robj")
-```        
 
-- gene gene correlation 
+# To load the object later
+load("my.obj.Robj")
+
+```
+- Option 2:
+  
+```r
+# Save the iCellR object to a file
+saveRDS(my.obj, file = "my_iCellR_object.rds")
+
+# To load the object later
+my.obj <- readRDS("my_iCellR_object.rds")
+```        
+### gene gene correlation 
+
+Gene-gene correlation refers to the relationship or association between the expression levels of two genes across cells or samples. It helps identify patterns of co-expression, which can provide insights into cell type identification, biological pathways, regulatory networks, or functional relationships.
 
 ```r
 # impute more cells by increasing nn for better resulst. 
@@ -859,13 +1075,18 @@ grid.arrange(A,B,C,D)
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png"/>
 </p>
 
-- Find marker genes
+### Find marker genes for clusters
+
+Identifying marker genes for clusters helps define the unique biological characteristics of each cluster. Marker genes are genes whose expression is significantly enriched in a specific cluster compared to others, often showcasing distinct cell populations and functions.
 
 ```r
 marker.genes <- findMarkers(my.obj,
 	fold.change = 2,
 	padjval = 0.1)
 
+```
+Examin the marker genes:
+```r 
 dim(marker.genes)
 # [1] 1070   17
 
@@ -912,7 +1133,7 @@ head(marker.genes)
 # the rest are the average expression for each cluster
 ```
 
-- Heatmap
+### Heatmap
 
 ```r
 # find top genes
@@ -942,7 +1163,7 @@ heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "none", da
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed_sudo.png" width="400"/> 
 </p>
 
-- Bubble heatmap
+### Bubble heatmap
 
 ```r
 png('heatmap_bubble_gg_genes.png', width = 10, height = 20, units = 'in', res = 300)
@@ -1032,9 +1253,9 @@ dev.off()
 	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene_plots_imputed.png" />
 </p>
 
-- Multiple plots
+### Multiple plots
 
-Change the section in between #### signs for different plots (e.g. boxplot, bar, ...). 
+Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
 
 ```r
 genelist = c("MS4A1","GNLY","FCGR3A","NKG7","CD14","CD3E","CD8A","CD4","GZMH","CCR7","CD68")
@@ -1074,7 +1295,7 @@ dev.off()
 	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Genes.heatmap.png" />
 </p>
 
-- Make your own customized plots
+### Make your own customized plots
 
 ```r
 # You can export the data using this command (one or multiple genes):
@@ -1094,7 +1315,7 @@ gene.plot(my.obj, gene = "MS4A1", write.data = T, scaleValue = F, data.type = "m
 # you use this to make your own plots in ggplot2 or other visualization packages. 
 ```
 
- - Annotating clusters 
+### Annotating clusters 
  
  ```r
  ###### Labeling the clusters 
@@ -1132,7 +1353,7 @@ grid.arrange(A,B,C,D)
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png" />
 </p>
 
- - Plotting conditions and clusters for genes
+### Plotting conditions and clusters for genes
  
  ```r
  A <- gene.plot(my.obj, gene = "MS4A1", 
@@ -1267,17 +1488,30 @@ cluster.plot(my.obj,
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/diffiusion3D.gif" width="400"/>
 </p>
 
-- Differential Expression Analysis 
+### Differential Expression (DE) Analysis in iCellR
+The differential expression (DE) analysis function in iCellR provides users with flexibility to choose between various combinations of clusters and experimental conditions. This enables advanced comparisons and detailed insights into gene expression patterns across diverse biological contexts.
 
-The differential expression (DE) analysis function in iCellR allows the users to choose from any combinations of clusters and conditions. For example, a user with two samples (say WT and KO) has four different possible ways of comparisons:
+#### Possible Comparison Scenarios:
 
-a-Comparing a cluster/clusters with different cluster/clusters (e.g. cluster 1 and 2 vs. 4)
+- Cluster vs. Cluster Comparison:
+Compare the gene expression profile of one cluster/clusters against another cluster/clusters.
 
-b-Comparing a cluster/clusters with different cluster/clusters only in one/more condition/conditions (e.g. cluster 1 vs cluster 2 but only the WT sample)
+Example: Comparing cluster 1 and 2 vs. cluster 4.
 
-c-Comparing a condition/conditions with different condition/conditions (e.g. WT vs KO)
+- Cluster Comparisons Within Specific Conditions:
+Compare clusters in one or more specific condition(s).
 
-d-Comparing a condition/conditions with different condition/conditions only in one/more cluster/clusters (e.g. cluster 1 WT vs cluster 1 KO)
+Example: Cluster 1 vs. Cluster 2 only in the "WT" (wild type) sample.
+
+- Condition vs. Condition Comparison:
+Perform differential expression analysis between experimental conditions regardless of cluster assignment.
+
+Example: Comparing samples labeled "WT" vs. "KO" (knockout).
+
+- Condition Comparison Within Specific Clusters:
+Compare experimental conditions within specific cluster(s).
+
+Example: Cluster 1 "WT" vs. Cluster 1 "KO".
 
 ```r
 diff.res <- run.diff.exp(my.obj, de.by = "clusters", cond.1 = c(1,4), cond.2 = c(2))
@@ -1314,7 +1548,7 @@ diff.res <- run.diff.exp(my.obj, de.by = "clustBase.condComp", cond.1 = c("WT"),
 diff.res <- run.diff.exp(my.obj, de.by = "condBase.clustComp", cond.1 = c(1), cond.2 = c(2), base.cond = "WT")
 ```
 
-- Volcano and MA plots 
+### Volcano and MA plots 
 
 ```r
 # Volcano Plot 
@@ -1337,7 +1571,7 @@ volcano.ma.plot(diff.res,
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/MA_plot.png" width="400"/>      
 </p>
 
- - Merging, resetting, renaming and removing clusters 
+### Merging, resetting, renaming and removing clusters 
  
  ```r
 # let's say you  want to merge cluster 3 and 2.
@@ -1378,7 +1612,7 @@ cluster.plot(my.obj,
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_2D_f.png" width="400"/>  
 </p>
 
- - Cell gating 
+### Cell gating 
  
   ```r
 my.plot <- gene.plot(my.obj, gene = "GNLY", 
@@ -1409,7 +1643,7 @@ After downloading the cell ids, use the following command to rename their cluste
 my.obj <- gate.to.clust(my.obj, my.gate = "cellGating.txt", to.clust = 10)
  ```
  
-# Batch correction (sample alignment) methods:
+### Batch correction (sample alignment) methods:
 1- CPCA (iCellR)** recommended (faster than CCCA)
 
 2- CCCA (iCellR)* recommended
@@ -1420,7 +1654,7 @@ my.obj <- gate.to.clust(my.obj, my.gate = "cellGating.txt", to.clust = 10)
 
 5- CPCA + <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> KNetL based clustering (iCellR)*** recommended for best results!
 
-# 1- How to perform Combined Principal Component Alignment (CPCA)
+### 1- How to perform Combined Principal Component Alignment (CPCA)
 
 We analyzed nine PBMC sample datasets provided by the Broad Institute to detect batch
 differences. These datasets were generated using varying technologies, including 10x
@@ -1523,7 +1757,7 @@ dev.off()
 </p>
 
 
-# 2- How to perform Combined Coverage Correction Alignment (CCCA)
+### 2- How to perform Combined Coverage Correction Alignment (CCCA)
 
 ```r
 # same as above only change the option to CCCA
@@ -1536,7 +1770,7 @@ my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CCCA", method = "gene.mode
 </p>
 
 
-# 3- How to perform mutual nearest neighbor (MNN) sample alignment 
+### 3- How to perform mutual nearest neighbor (MNN) sample alignment 
 
 ```r
 # same as above only use run.mnn function instead of iba.
@@ -1555,7 +1789,7 @@ detach("package:scran", unload=TRUE)
 </p>
 
 
-# 4- How to perform Seurat's MultiCCA sample alignment 
+### 4- How to perform Seurat's MultiCCA sample alignment 
 
 ```r
 # same as above only use run.anchor function instead of iba.
@@ -1575,7 +1809,7 @@ my.obj <- run.anchor(my.obj,
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aSeurat.png" />
 </p>
 
-# 5- How to perform CPCA + KNetL based clustering for sample alignment/integration 
+### 5- How to perform CPCA + KNetL based clustering for sample alignment/integration 
 
 ```r
 ## download an object of 9 PBMC samples 
@@ -1673,7 +1907,7 @@ plot_grid(plotlist=mget(filenames))
 </p>
 
 
- - Pseudotime analysis
+### Pseudotime analysis
  
  ```r
 MyGenes <- top.markers(marker.genes, topde = 50, min.base.mean = 0.2)
@@ -1706,7 +1940,7 @@ pseudotime.tree(my.obj,
 </p>
 
 
- - Pseudotime analysis using monocle
+### Pseudotime analysis using monocle
  
   ```r
 library(monocle)
@@ -1769,27 +2003,44 @@ plot_pseudotime_heatmap(my.monoc.obj[MyGenes,],
 	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/14_monocol.png" />
 </p>
 
-# How to demultiplex with hashtag oligos (HTOs)
+### How to demultiplex with hashtag oligos (HTOs)
 
 ```r
 # Read an example file
  
-my.hto <- read.table(file = system.file('extdata', 'dense_umis.tsv', package = 'iCellR'), as.is = TRUE)
- 
-# see the head of the file for the first few columns
-head(my.hto)[1:3]
-#                         TGACAACAGGGCTCTC AAGGAGCGTCATTAGC AGTGAGGAGACTGTAA
-#Hashtag1-GTCAACTCTTTAGCG                3                7                7
-#Hashtag2-TGATGGCCTATTGGG               18               24             1761
-#Hashtag3-TTCCGCCTCTCTTTG                7                8                5
-#Hashtag4-AGTAAGTTCAGCGTA                0                0                0
-#Hashtag5-AAGTATCGTTTCGCA              890                2               11
-#Hashtag7-TGTCTTTCCTGCCAG                5                3                3
+# my.hto <- read.table(file = system.file('extdata', 'dense_umis.tsv', package = 'iCellR'), as.is = TRUE)
+# or 
+my.data <- load10x("filtered_feature_bc_matrix",gene.name = 2)
+
+# Your HTOs are usually in the end of all the gene names
+
+# tail(row.names(my.data),5)
+# [1] "TotalSeq.C0254_anti.human_Hashtag_4_Antibody"
+# [2] "TotalSeq.C0255_anti.human_Hashtag_5_Antibody"
+# [3] "TotalSeq.C0256_anti.human_Hashtag_6_Antibody"
+# [4] "TotalSeq.C0257_anti.human_Hashtag_7_Antibody"
+# [5] "TotalSeq.C0258_anti.human_Hashtag_8_Antibody" 
+
+# your HTOs are usually in the matrix and have names that are different than gene names
+# Your HTO names 
+HTOs <- grep("^TotalSeq",row.names(my.data),value=T)
+
+# your gene names 
+RNAs <- subset(row.names(my.data), !(row.names(my.data) %in% HTOs))
+
+MyHTOs <- subset(my.data, row.names(my.data) %in% HTOs)
+MyRNAs <- subset(my.data, row.names(my.data) %in% RNAs)
+
+dim(MyHTOs)
+dim(MyRNAs)
+
  
 # run annotation
-htos <- hto.anno(hto.data = my.hto, cov.thr = 10, assignment.thr = 80)
+data <- hto.anno(hto.data = MyHTOs, cov.thr = 3, assignment.thr = 80)
+data <- (cbind(ID = rownames(data),data))
+write.table((data),"HTOs_annotated_HSThigh.tsv",sep="\t", row.names =F)
 
-head(htos)
+head(data)
 #                 Hashtag1-GTCAACTCTTTAGCG Hashtag2-TGATGGCCTATTGGG
 #TGACAACAGGGCTCTC                        3                       18
 #AAGGAGCGTCATTAGC                        7                       24
@@ -1828,20 +2079,21 @@ head(htos)
 
 # plot
 
-A = ggplot(htos, aes(assignment.annotation,percent.match)) +
+A = ggplot(data, aes(assignment.annotation,percent.match)) +
 	geom_jitter(alpha = 0.25, color = "blue") +
 	geom_boxplot(alpha = 0.5) + 
 	theme_bw() + 
 	theme(axis.text.x=element_text(angle=90))
 
-B = ggplot(htos, aes(low.cov,percent.match)) +
+B = ggplot(data, aes(low.cov,percent.match)) +
 	geom_jitter(alpha = 0.25, color = "blue") +
 	geom_boxplot(alpha = 0.5) + 
 	theme_bw() + 
 	theme(axis.text.x=element_text(angle=90))
 
 library(gridExtra)
-png('HTOs.png', width = 8, height = 8, units = 'in', res = 300)
+Name="HTO_stats.png"
+png(Name, width = 8, height = 8, units = 'in', res = 300)
 grid.arrange(A,B,ncol=2)
 dev.off()
 ```
@@ -1853,53 +2105,50 @@ dev.off()
  - Filtering HTOs and merging the samples
  
  ```r
- # let's say you decided filtering based on 80%
- dim(htos)
- # [1] 1500   12
- htos <- subset(htos,htos$percent.match > 80)
- dim(htos)
- # [1] 1073   12 
+# let's see how many cells are there
+dim(data)
+
+# let's say you want to have the cells that are above 80 % likelihood of belonging to an HTO
+data <- subset(data, percent.match > 80)
+
+# let's see how many cells are left
+dim(data)
  
- # Take the cell IDs from Hashtag1
- sample1 <- row.names(subset(htos,htos$assignment.annotation == "Hashtag1-GTCAACTCTTTAGCG"))
- 
- head(sample1)
-# [1] "ATCCACCCATGTTCCC" "AAACGGGCAGGACCCT" "TTCTACATCCTCATTA" "GGTATTGTCCTATGTT"
-# [5] "GTCGTAATCTTACCTA" "ACAGCCGGTTGGGACA"
+ # Take the HTO IDs that passed filtering 
+ bestHTOs <- as.character(unique(data$assignment.annotation))
 
-length(sample1)
-# [1] 213
-# in this case you have 213 cells in sample 1 (Hashtag1)
+####################
+# create new files (matrices) for each HTO (with number of cells added to the folder names)
+####################
 
-# Take the cell IDs from Hashtag2
-sample2 <- row.names(subset(htos,htos$assignment.annotation == "Hashtag2-TGATGGCCTATTGGG"))
+library(Matrix)
+for(i in bestHTOs){
+	sample <- row.names(subset(data,data$assignment.annotation == i))
+	message(paste(" getting sample",i,"..."))
+	sample <- MyRNAs[ , which(names(MyRNAs) %in% sample)]
+	message(paste(" number of cells",dim(sample)[2]))
+	Name=paste("RNAs",i,dim(sample)[2],sep="_")
+	message(paste(" writing sample",i,"..."))
+dir.create(Name)
+COLs <- colnames(sample)
+ROWs <- row.names(sample)
+colnames(sample) <- NULL
+row.names(sample) <- NULL
+sparse.gbm <- Matrix(as.matrix.data.frame(sample), sparse = T )
+Name1=paste(Name,"matrix.mtx",sep="/")
+writeMM(obj = sparse.gbm, file=Name1)
+Name1=paste(Name,"barcodes.tsv.gz",sep="/")
+write.table((COLs),gzfile(Name1), row.names =FALSE, quote = FALSE, col.names = FALSE)
+MY.ROWs <- cbind(ROWs,ROWs)
+Name1=paste(Name,"genes.tsv.gz",sep="/")
+write.table((MY.ROWs),gzfile(Name1),sep="\t", row.names =F, quote = FALSE, col.names = FALSE)
+}
 
-# now read your RNA data 
-# example:
-RNA.data <- load10x("YOUR/data/filtered_gene_bc_matrices/hg19/")
-
-head(RNA.data)[1:2]
-#         AAACATAAAACCAG CCCCATTGAGCTAA
-#A1BG.AS1                   0                   0
-#BCLA                       0                   0
-#A2M                        0                   0
-#GATA1                      0                   0
-
-# NOTE: the RNA data has the cell IDs in the same format as HTOs 
-# "AAACATAAAACCAG" "CCCCATTGAGCTAA" ... 
-# Not "AAACATAAAACCAG.1" "CCCCATTGAGCTAA.1" ... 
-
-# demultiplex RNA data 
-# Take RNA-Seq data with the cell IDs from Hashtag1
-sample1.rna <- RNA.data[ , which(names(RNA.data) %in% sample1)]
-
-# Take RNA-Seq data with the cell IDs from Hashtag2
-sample2.rna <- RNA.data[ , which(names(RNA.data) %in% sample2)]
-
-# aggregate (merge the 2 or more samples after demultiplexing)
-
-my.data <- data.aggregation(samples = c("sample1.rna","sample2.rna"), 
-	condition.names = c("S1","S2"))
+####################
+####################
+# example data aggregation for 2 samples/HTOs
+my.data <- data.aggregation(samples = c("HTO1","HTO2"), 
+	condition.names = c("HTO1","HTO2"))
 	
 # make iCellR object	
 my.obj <- make.obj(my.data)
