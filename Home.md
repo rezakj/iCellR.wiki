@@ -3,21 +3,24 @@
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
 # iCellR
-iCellR is an interactive R package designed to facilitate the analysis and visualization of high-throughput single-cell sequencing data. It supports a variety of single-cell technologies, including scRNA-seq, scVDJ-seq, scATAC-seq, CITE-Seq, and Spatial Transcriptomics (ST).
+iCellR is an interactive R package designed to facilitate the analysis and visualization of high-throughput single-cell sequencing data. It supports a variety of single-cell technologies, including `scRNA-Seq`, `scVDJ-Seq`, `scATAC-Seq`, `CITE-Seq`, and `Spatial Transcriptomics` (ST).
 
 Maintainer: [Alireza Khodadadi-Jamayran](https://scholar.google.com/scholar?q=author:%22Khodadadi-Jamayran%20A%22)
 
 ### News (April 2021)
-Use the latest version of iCellR (v1.6.4) for scATAC-seq and Spatial Transcriptomics (ST) analyses. Leverage the [i.score](https://github.com/rezakj/iCellR/wiki/i.score) function for scoring cells based on gene signatures using methods such as Tirosh, Mean, Sum, GSVA, ssgsea, Zscore, and Plage.
+Use the latest version of iCellR (v1.6.4) for scATAC-seq and Spatial Transcriptomics (ST) analyses. Leverage the [i.score](https://github.com/rezakj/iCellR/wiki/i.score) function for `scoring cells based on gene signatures` using methods such as `Tirosh, Mean, Sum, GSVA, ssgsea, Zscore, and Plage`.
 
 ### News (July 2020)
-Explore iCellR version 1.5.5, now featuring tools for cell cycle analysis (phases G0, G1S, G2M, M, G1M, and S). See example [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png), New Pseudotime Abstract KNetL (PAK map) functionality added – visualize pseudotime progression [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png). Perform gene-gene correlation analysis using updated visualization tools. [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). 
+Explore iCellR version 1.5.5, now featuring tools for cell cycle analysis `(phases G0, G1S, G2M, M, G1M, and S)`. See example [phase](https://genome.med.nyu.edu/results/external/iCellR/example1/All_cellcycle.png), New Pseudotime Abstract KNetL (PAK map) functionality added – visualize pseudotime progression [(PAK map)](https://genome.med.nyu.edu/results/external/iCellR/example1/pseudotime.KNetL.png). Perform gene-gene correlation analysis using updated visualization tools. [correlations](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png). 
 
 ### News (May 2020)
-Explore the KNetL map, an advanced adjustable and dynamic dimensionality reduction method [KNetL map](https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png) <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> KNetL (pronounced “nettle”) offers enhanced zooming capabilities [KNetL](https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1.full) to show significantly more detail compared to tSNE and UMAP.
+Explore the `KNetL map`, an advanced adjustable and dynamic dimensionality reduction method [KNetL map](https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png) <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> KNetL (pronounced “nettle”) offers enhanced zooming capabilities [KNetL](https://www.biorxiv.org/content/10.1101/2020.05.05.078550v1.full) to show significantly more detail compared to tSNE and UMAP.
 
 ### News (April 2020)
-Introducing imputation and coverage correction (CC) methods for improved gene-gene correlation analysis. ([CC](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png)). Perform batch alignment using CCCA and CPCA tools (CCCA and [CPCA](https://genome.med.nyu.edu/results/external/iCellR/example2/AllCondsClusts.png)) [methods](https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full). Expanded databases for cell type prediction now include ImmGen and MCA. 
+Introducing `imputation and coverage correction (CC)` methods for improved gene-gene correlation analysis. ([CC](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png)). Perform `batch alignment using iCellR's CPCA` and CCCA tools (CCCA and [CPCA](https://genome.med.nyu.edu/results/external/iCellR/example2/AllCondsClusts.png)) [methods](https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full). Expanded databases for cell type prediction now include ImmGen and MCA. 
+
+### News (Sep. 2018)
+`scSeqR` has been renamed to `iCellR`, and scSeqR has been discontinued. Please use iCellR moving forward, as scSeqR is no longer supported.
 
 - Tutorial: [example 1 code](https://genome.med.nyu.edu/results/external/iCellR/example1/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example1/) (based on KNetL map <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/>) 
 - Tutorial: [example 2 code](https://genome.med.nyu.edu/results/external/iCellR/example2/code.txt) and [results](https://genome.med.nyu.edu/results/external/iCellR/example2/) (based on CPCA batch alignment and KNetL map <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/>) 
@@ -97,11 +100,6 @@ list.files()
 	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide8.png"/>
 </p>
 
-Steps to run a test sample:
-Open your R environment (R Console or RStudio).
-Load the iCellR package.
-Load the PBMC sample data you downloaded.
-
 ### Load from sparse matrix format
 ```r
 # Step 1: Load the required library
@@ -135,7 +133,21 @@ my.data <- read.delim("my_sample_RNA.tsv.gz", header = TRUE)
 library(hdf5r)
 
 # Load the dataset from an h5 file
-data <- load.h5(file = "filtered_feature_bc_matrix.h5")
+my.data <- load.h5(file = "filtered_feature_bc_matrix.h5")
+```
+
+3. If your data is in S3 or S4 object format types like (Seurat or iCellR objects, etc.)
+
+   Here we use a Seurat object as an exacple: 
+
+```r
+# my.Seurat.object is your Seurat 5 object name
+
+# get the raw data from your Seurat object slots 
+
+my.data <- as.data.frame(as.matrix(my.Seurat.object@assays$RNA@layers$counts))
+rownames(my.data) <- rownames(my.Seurat.object@assays$RNA@features@.Data)
+colnames(my.data) <- rownames(my.Seurat.object@assays$RNA@cells@.Data)
 ```
 
 If you want to see the help page for any function in R, simply use a question mark `(?)` followed by the function name. Here's an example:
@@ -228,15 +240,15 @@ Spatial data dimentions (rows,columns):0,0
 ########### iCellR object ##########
 ```
 
-- Perform some QC 
+### Perform some QC 
 
 ```r
 my.obj <- qc.stats(my.obj)
 ``` 
 
-- Plot QC
+### Plot QC
 
-### Default Behavior of Plotting Functions:
+#### Default Behavior of Plotting Functions:
 
 In iCellR, all plotting functions generate interactive HTML files by default.
 These interactive plots are useful for exploring data visually in web browsers.
@@ -3728,6 +3740,3 @@ my.atac.data <- data.aggregation(samples = c("MyATAC1","MyATAC2","MyATAC3"),
 my.obj@atac.raw <- my.atac.data
 my.obj@atac.main <- my.atac.data
 ```
-
-
-
