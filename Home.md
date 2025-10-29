@@ -2,7 +2,7 @@
 [![CRAN Downloads](https://cranlogs.r-pkg.org/badges/iCellR)](https://cran.r-project.org/package=iCellR)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
-# iCellR
+# Single (i) Cell R package (iCellR)
 iCellR is an interactive R package designed to facilitate the analysis and visualization of high-throughput single-cell sequencing data. It supports a variety of single-cell technologies, including `scRNA-Seq`, `scVDJ-Seq`, `scATAC-Seq`, `CITE-Seq`, and `Spatial Transcriptomics` (ST).
 
 Maintainer: [Alireza Khodadadi-Jamayran](https://scholar.google.com/scholar?q=author:%22Khodadadi-Jamayran%20A%22)
@@ -20,7 +20,7 @@ Explore the `KNetL map`, an advanced adjustable and dynamic dimensionality reduc
 Introducing `imputation and coverage correction (CC)` methods for improved gene-gene correlation analysis. ([CC](https://genome.med.nyu.edu/results/external/iCellR/example1/gene-gene.correlation.png)). Perform `batch alignment using iCellR's CPCA` and CCCA tools (CCCA and [CPCA](https://genome.med.nyu.edu/results/external/iCellR/example2/AllCondsClusts.png)) [methods](https://www.biorxiv.org/content/10.1101/2020.03.31.019109v1.full). Expanded databases for cell type prediction now include ImmGen and MCA. 
 
 ### News (Sep. 2018)
-`scSeqR` has been renamed to `iCellR`, and scSeqR has been discontinued. Please use iCellR moving forward, as scSeqR is no longer supported.
+`scSeqR` has been renamed to `iCellR`, and scSeqR has been discontinued. Please use iCellR moving forward, as scSeqR is no longer supported. `UMAP` is added to iCellR. Interactive `cell gating` has been added, allowing users to select cells directly within HTML plots using Plotly.
 
 ### Tutorials and manual
 - Link to `manual` [Manual](https://cran.r-project.org/web/packages/iCellR/iCellR.pdf) and Comprehensive R Archive Network [(CRAN)](https://cran.r-project.org/web/packages/iCellR/index.html).
@@ -34,7 +34,7 @@ For `citing iCellR` use this [PMID: 34353854](https://cancerdiscovery.aacrjourna
 iCellR publications: [PMID: 35660135](https://pubmed.ncbi.nlm.nih.gov/35660135/) (scRNA-seq/KNetL) [PMID: 35180378](https://pubmed.ncbi.nlm.nih.gov/35180378/) (CITE-seq/KNetL), [PMID: 34911733](https://pubmed.ncbi.nlm.nih.gov/34911733/) (i.score and cell ranking), [PMID: 34963055](https://www.cell.com/cell/fulltext/S0092-8674(21)01427-6?_returnURL=https%3A%2F%2Flinkinghub.elsevier.com%2Fretrieve%2Fpii%2FS0092867421014276%3Fshowall%3Dtrue) (scRNA-seq), [PMID 31744829](https://www.ncbi.nlm.nih.gov/pubmed/31744829) (scRNA-seq), [PMID: 31934613](https://www.ncbi.nlm.nih.gov/pubmed/31934613) (bulk RNA-seq from TCGA), [PMID: 32550269](https://pubmed.ncbi.nlm.nih.gov/32550269/) (scVDJ-seq), [PMID: 34135081](https://jasn.asnjournals.org/content/32/8/1987), [PMID: 33593073](https://www.ahajournals.org/doi/10.1161/CIRCRESAHA.120.317914), [PMID: 34634466](https://pubmed.ncbi.nlm.nih.gov/34634466/), [PMID: 35302059](https://pubmed.ncbi.nlm.nih.gov/35302059/), [PMID: 34353854](https://cancerdiscovery.aacrjournals.org/content/early/2021/07/28/2159-8290.CD-21-0369)
 
 
-### Single (i) Cell R package (iCellR)
+Single (i) Cell R package (iCellR)
 
 <p align="center">
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/first.gif" width="400"/>
