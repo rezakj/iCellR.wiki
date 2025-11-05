@@ -1,4 +1,4 @@
-- Visualize clusters
+#### Visualize clusters
 
 ```r
 # plot clusters (in the figures below clustering is done based on KNetL) 
@@ -18,7 +18,7 @@ grid.arrange(A,B,C,D)
 </p>
 
 
-- Visualize cconditions
+#### Visualize cconditions
 
 Example 1:
 
@@ -71,7 +71,7 @@ cluster.plot(my.obj,
 dev.off()
 
 ```
-- Plot genes
+#### Plot genes
 
 ```r
 A <- gene.plot(my.obj, gene = "MS4A1", 
@@ -150,7 +150,7 @@ dev.off()
 	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene_plots_imputed.png" />
 </p>
 
-### Multiple plots
+#### Multiple plots
 
 Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
 
@@ -192,7 +192,7 @@ dev.off()
 	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Genes.heatmap.png" />
 </p>
 
-### Make your own customized plots
+#### Make your own customized plots
 
 ```r
 # You can export the data using this command (one or multiple genes):
