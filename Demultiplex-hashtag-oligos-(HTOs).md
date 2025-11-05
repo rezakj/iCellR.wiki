@@ -24,6 +24,7 @@ tail(row.names(my.data),5)
 In the example above, the word `TotalSeq` appears at the beginning of all the HTOs. Use the `grep` function to identify them and store the results in an object.
 
 ```r 
+# your HTO names 
 HTOs <- grep("^TotalSeq",row.names(my.data),value=T)
 ```
 
