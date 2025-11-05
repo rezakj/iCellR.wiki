@@ -1,10 +1,10 @@
--How to use iCellR for analyzing scRNA-seq data
+ How to use iCellR for analyzing scRNA-seq data
 
 <p align="center">
 	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide8.png"/>
 </p>
 
--Load from sparse matrix format
+ Load from sparse matrix format
 ```r
 # Step 1: Load the required library
 library("iCellR")
@@ -20,7 +20,7 @@ my.data <- load10x(data.dir = "filtered_gene_bc_matrices/hg19/")
 #   - `matrix.mtx` (sparse expression matrix)
 # - The data can be zipped or unzipped; iCellR handles both.
 ```
-### Alternative Formats for Data Loading:
+ Alternative Formats for Data Loading:
 1. If your data is in .csv or .tsv format
 
 ```r
@@ -60,7 +60,7 @@ If you want to see the help page for any function in R, simply use a question ma
 ?load10x
 ```
 
-### Aggregate data
+ Aggregate data
      
 Conditions in iCellR are defined or displayed in the column names of the data and are separated by an underscore `(_)` sign. If you want to merge multiple datasets (data frames/matrices) into one file and run iCellR in aggregate mode (combining all samples together), you can accomplish this using the `data.aggregation` function. 
 
@@ -144,15 +144,15 @@ Spatial data dimentions (rows,columns):0,0
 ########### iCellR object ##########
 ```
 
-### Perform some QC 
+ - Perform some QC 
 
 ```r
 my.obj <- qc.stats(my.obj)
 ``` 
 
-### Plot QC
+ - Plot QC
 
-#### Default Behavior of Plotting Functions:
+ Default Behavior of Plotting Functions:
 
 In iCellR, all plotting functions generate interactive HTML files by default.
 These interactive plots are useful for exploring data visually in web browsers.
