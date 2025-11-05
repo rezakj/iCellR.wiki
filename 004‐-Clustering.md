@@ -20,6 +20,10 @@ This function offers a wide range of options to explore your data using various 
 
 Adjust sensitivity for more or less clusters. 
 
+- Lower sensitivity numbers = more clusters.
+- Higher sensitivity numbers = less clusters (reverse logic).
+- 100-150 generally works best for most data. 
+
 Using the top 10 PCs generally works best for most datasets. Use `opt.pcs.plot(my.obj)` to find the suggested optimal number of PCs to use. We recommend using 10.
 
 ```
