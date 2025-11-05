@@ -212,3 +212,176 @@ gene.plot(my.obj, gene = "MS4A1", write.data = T, scaleValue = F, data.type = "m
 # you use this to make your own plots in ggplot2 or other visualization packages. 
 ```
 
+### Annotating clusters 
+ 
+ ```r
+ ###### Labeling the clusters 
+#CD3E: only in T Cells
+#FCGR3A (CD16): in CD16+ monocytes and some expression NK cells
+#GNLY: NK cells
+#MS4A1: B cells
+#GZMH: in GZMH+ T8 cells and some expression NK cells
+#CD8A: in T8 cells
+#CD4: in T4 and some myeloid cells
+#CCR7: expressed more in memory cells 
+#CD14: in CD14+ monocytes
+#CD68: in monocytes/MF
+
+my.obj <- change.clust(my.obj, change.clust = 1, to.clust = "001.MG")
+my.obj <- change.clust(my.obj, change.clust = 2, to.clust = "002.NK")
+my.obj <- change.clust(my.obj, change.clust = 3, to.clust = "003.CD16+.Mono")
+my.obj <- change.clust(my.obj, change.clust = 4, to.clust = "004.MF")
+my.obj <- change.clust(my.obj, change.clust = 5, to.clust = "005.CD14+.Mono")
+my.obj <- change.clust(my.obj, change.clust = 6, to.clust = "006.Naive.T8")
+my.obj <- change.clust(my.obj, change.clust = 7, to.clust = "007.GZMH+.T8")
+my.obj <- change.clust(my.obj, change.clust = 8, to.clust = "008.B")
+my.obj <- change.clust(my.obj, change.clust = 9, to.clust = "009.Memory.T4")
+my.obj <- change.clust(my.obj, change.clust = 10, to.clust = "010.Naive.T4")
+
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+
+grid.arrange(A,B,C,D)
+ ```
+
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png" />
+</p>
+
+### Plotting conditions and clusters for genes
+ 
+ ```r
+ A <- gene.plot(my.obj, gene = "MS4A1", 
+	plot.type = "scatterplot",
+	interactive = F,
+	cell.transparency = 1,
+	scaleValue = TRUE,
+	min.scale = 0,
+	max.scale = 2.5,
+	back.col = "white",
+	cond.shape = TRUE)
+B <- gene.plot(my.obj, gene = "MS4A1", 
+	plot.type = "scatterplot",
+	interactive = F,
+	cell.transparency = 1,
+	scaleValue = TRUE,
+	min.scale = 0,
+	max.scale = 2.5,
+	back.col = "white",
+	cond.shape = TRUE,
+	conds.to.plot = c("KO","WT"))
+
+C <- gene.plot(my.obj, gene = "MS4A1", 
+	plot.type = "boxplot",
+	interactive = F,
+	back.col = "white",
+	cond.shape = TRUE,
+	conds.to.plot = c("KO"))
+
+D <- gene.plot(my.obj, gene = "MS4A1", 
+	plot.type = "barplot",
+	interactive = F,
+	cell.transparency = 1,
+	back.col = "white",
+	cond.shape = TRUE,
+	conds.to.plot = c("KO","WT"))
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+ ```
+ 
+ <p align="center">
+	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/genes.in_conditions_and_clusters.png" />
+</p>
+
+- Some example 2D and 3D plots and plotting clusters and conditions at the same time
+
+```r
+# example
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "umap",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 2,
+	cond.shape = T,
+	interactive = T,
+	out.name = "2d_UMAP_clusters_conds")
+
+# 2D
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "tsne",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 2,
+	interactive = F)
+	
+# interactive 2D
+cluster.plot(my.obj,
+	plot.type = "tsne",
+	col.by = "clusters",
+	clust.dim = 2,
+	interactive = T,
+	out.name = "tSNE_2D_clusters")
+
+# interactive 3D
+cluster.plot(my.obj,
+	plot.type = "tsne",
+	col.by = "clusters",
+	clust.dim = 3,
+	interactive = T,
+	out.name = "tSNE_3D_clusters")
+
+# Density plot for clusters 
+cluster.plot(my.obj,
+	plot.type = "pca",
+	col.by = "clusters",
+	interactive = F,
+	density=T)
+
+# Density plot for conditions 
+cluster.plot(my.obj,
+	plot.type = "pca",
+	col.by = "conditions",
+	interactive = F,
+	density=T)
+	
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "diffusion",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 2,
+	interactive = F)
+	
+cluster.plot(my.obj,
+	cell.size = 1,
+	plot.type = "diffusion",
+	cell.color = "black",
+	back.col = "white",
+	col.by = "clusters",
+	cell.transparency = 0.5,
+	clust.dim = 3,
+	interactive = F)	
+```
+## To see the above made interactive plots click on these links: [2Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/2d_tSNE_clusters.html) and [3Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/3d_tSNE_clusters.html)
+        
+<p align="center">
+	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds_clusts.gif"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_2D_clusters.png" width="400"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/tSNE_3D.png" width="400"/> 
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/density_conditions.png" width="400"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/density_clusters.png" width="400"/> 	
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/Diffusion.png" width="400"/>
+  <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/diffiusion3D.gif" width="400"/>
+</p>
+
