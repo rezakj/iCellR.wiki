@@ -46,7 +46,7 @@ my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl")
 # data.type could be umap or tsne, etc. 
 ```
 
-- Other examples for iclust: 
+- Other examples for using `iclust`: 
 
 ```r 
 my.obj <- iclust(my.obj, sensitivity = 150, data.type = "umap")
@@ -56,7 +56,7 @@ my.obj <- iclust(my.obj, sensitivity = 150, data.type = "umap")
 my.obj <- iclust(my.obj, sensitivity = 150, data.type = "tsne")
 ```
 
-- or use run.phenograph instead of iclust
+- or use `run.phenograph` instead of iclust
 
 ```r
 my.obj <- run.phenograph(my.obj, k = 100, data.type = "pca", dims=1:10)
