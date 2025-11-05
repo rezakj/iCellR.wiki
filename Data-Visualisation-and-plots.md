@@ -1,5 +1,3 @@
-Visualizing sample conditions
-
 - Visualize clusters
 
 ```r
