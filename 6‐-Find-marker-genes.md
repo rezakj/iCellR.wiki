@@ -104,8 +104,8 @@ Let's say you have these markers:
 genelist = c("MS4A1","GNLY","FCGR3A","NKG7","CD14","CD3E","CD8A","CD4","GZMH","CCR7","CD68")
 ```
 
-Make a `function` like below
-Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
+- Make a `function` like below
+change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
 
 ```r
 rm(list = ls(pattern="PL_"))
