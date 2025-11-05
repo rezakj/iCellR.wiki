@@ -4,7 +4,7 @@
 	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide8.png"/>
 </p>
 
-- Load data 
+#### Load data 
 
  Load from sparse matrix format
 ```r
@@ -276,7 +276,8 @@ Ultimately, the decision to down-sample should be made based on your `specific e
 #Down-sampling has equalized the number of cells across all conditions at 877 cells each.
 ```
 
-# Data Normalization
+#### Data Normalization
+
 Normalization is an essential step in single-cell RNA sequencing analysis. iCellR provides several options for normalization, and you can choose the best approach depending on your study objectives and dataset characteristics.
 
 Options for Normalization:
