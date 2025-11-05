@@ -212,7 +212,7 @@ gene.plot(my.obj, gene = "MS4A1", write.data = T, scaleValue = F, data.type = "m
 # you use this to make your own plots in ggplot2 or other visualization packages. 
 ```
 
-### Annotating clusters 
+#### Annotating clusters 
  
  ```r
  ###### Labeling the clusters 
@@ -250,7 +250,7 @@ grid.arrange(A,B,C,D)
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.Annotated.png" />
 </p>
 
-### Plotting conditions and clusters for genes
+#### Plotting conditions and clusters for genes
  
  ```r
  A <- gene.plot(my.obj, gene = "MS4A1", 
@@ -373,7 +373,7 @@ cluster.plot(my.obj,
 	clust.dim = 3,
 	interactive = F)	
 ```
-## To see the above made interactive plots click on these links: [2Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/2d_tSNE_clusters.html) and [3Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/3d_tSNE_clusters.html)
+- To see the above made interactive plots click on these links: [2Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/2d_tSNE_clusters.html) and [3Dplot](https://genome.med.nyu.edu/results/external/iCellR/example1/3d_tSNE_clusters.html)
         
 <p align="center">
 	  <img src="https://github.com/rezakj/scSeqR/blob/master/doc/Conds_clusts.gif"/>
