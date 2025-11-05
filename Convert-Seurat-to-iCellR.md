@@ -58,10 +58,11 @@ colnames(my.data) <- MyUMIs
 my.obj <- make.obj(my.data)
 
 my.obj@main.data <- my.obj@raw.data
-my.obj
 
 my.obj@umap.data <- myUMAP
 my.obj@best.clust <- MyClust
 my.obj@pca.data <- myPCA
+
+my.obj
 ```
 Now you can use iCellR for the rest of the analysis. 
