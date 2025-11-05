@@ -98,11 +98,16 @@ dev.off()
 
 #### Multiple plots for markers
 
-Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
+Let's say you have these markers:
 
 ```r
 genelist = c("MS4A1","GNLY","FCGR3A","NKG7","CD14","CD3E","CD8A","CD4","GZMH","CCR7","CD68")
+```
 
+Make a `function` like below
+Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
+
+```r
 rm(list = ls(pattern="PL_"))
 for(i in genelist){
 ####
@@ -118,7 +123,9 @@ for(i in genelist){
     NameCol=paste("PL",i,sep="_")
     eval(call("<-", as.name(NameCol), MyPlot))
 }
-
+```
+Scatter Plot 
+```r 
 library(cowplot)
 filenames <- ls(pattern="PL_")
 
@@ -128,9 +135,10 @@ filenames <- c("B",filenames)
 png('genes_KNetL.png',width = 15, height = 12, units = 'in', res = 300)
 plot_grid(plotlist=mget(filenames))
 dev.off()
-
-# or heatmap 
-# heatmap.gg.plot(my.obj, gene = genelist, interactive = F, cluster.by = "clusters")
+```
+Heatmap
+```r 
+heatmap.gg.plot(my.obj, gene = genelist, interactive = F, cluster.by = "clusters")
 ```
 
 <p align="center">
