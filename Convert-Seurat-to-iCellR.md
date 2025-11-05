@@ -29,6 +29,30 @@ MyClust <- as.data.frame(objectName@active.ident)
 colnames(MyClust) <- "clusters"
 head(MyClust)
 ```
+
+To add condition names, modify the row names in the raw data and the column names in the PCA, UMAP, and cluster data before creating the iCellR object. Conditions in iCellR are defined or displayed in the column names of the data and are separated by an underscore `(_)` sign. 
+
+```r 
+###### Optional but good to do
+# get the cell IDs
+MyUMIs <- colnames(my.data)
+
+# clean the UMIs if they have "_". Replace "_" with "." 
+
+MyUMIs <- gsub("-",".",MyUMIs)
+MyUMIs <- gsub("_",".",MyUMIs)
+
+# if you want to get the condition names and add them to the rownames, find them in the meta data 
+# meta.data <- (objectName@meta.data)
+
+# replace UMIs with corrected names and added conditions if needed
+rownames(myPCA) <- MyUMIs
+rownames(myUMAP) <- MyUMIs
+rownames(MyClust) <- MyUMIs
+colnames(my.data) <- MyUMIs
+```
+
+
 - Make iCellR object 
 ```r
 my.obj <- make.obj(my.data)
@@ -40,8 +64,4 @@ my.obj@umap.data <- myUMAP
 my.obj@best.clust <- MyClust
 my.obj@pca.data <- myPCA
 ```
-
-To add condition names, modify the row names in the raw data and the column names in the PCA, UMAP, and cluster data before creating the iCellR object.
-
-
-
+Now you can use iCellR for the rest of the analysis. 
