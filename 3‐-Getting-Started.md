@@ -146,7 +146,7 @@ Spatial data dimentions (rows,columns):0,0
 ########### iCellR object ##########
 ```
 
- - Perform some QC 
+#### QC and filtering 
 
 ```r
 my.obj <- qc.stats(my.obj)
@@ -276,7 +276,7 @@ Ultimately, the decision to down-sample should be made based on your `specific e
 #Down-sampling has equalized the number of cells across all conditions at 877 cells each.
 ```
 
-- Normalization in iCellR
+# Data Normalization
 Normalization is an essential step in single-cell RNA sequencing analysis. iCellR provides several options for normalization, and you can choose the best approach depending on your study objectives and dataset characteristics.
 
 Options for Normalization:
@@ -433,7 +433,7 @@ To view an the html interactive plot click on this links: [Dispersion plot](http
 </p>
 
 
-- Perform Principal component analysis (PCA)
+#### Run PCA
 
 Principal Component Analysis (PCA) is a fundamental dimensionality reduction technique often used in single-cell RNA-seq analysis to represent high-dimensional gene expression data in a lower-dimensional space. However, PCA does not harmonize or integrate or batch align the data. 
 
@@ -469,20 +469,20 @@ For finding top genes in the top principal components (PCs) and re-running PCA t
 
 - Perform tSNE, UMAP, KNetL, PHATE, destiny, diffusion maps and more
 
-- Run tSNE
+#### Run tSNE
 
 ```r
 - tSNE
 my.obj <- run.pc.tsne(my.obj, dims = 1:10)
 ```
 
-- Run UMAP
+#### Run UMAP
 
 ```r
 # UMAP
 my.obj <- run.umap(my.obj, dims = 1:10)
 ```
-- Run KNetL map
+#### Run KNetL map
 
 Don't forget to set the zoom in the right range. 
 
@@ -514,7 +514,7 @@ Lower zoom numbers = zoom in.
 
 Higher zoom numbers = zoom out (reverse logic).
 
-- Run diffusion map
+#### Run diffusion map
 
 ```r 
 # diffusion map
