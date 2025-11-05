@@ -28,7 +28,7 @@ list.files()
 ```
 
 #### in your browser
-cp and paste this link to download 
+Copy and paste this link in your web browser to download the file and unzip
 ```
 https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz 
 ```
