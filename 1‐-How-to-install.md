@@ -1,10 +1,12 @@
 How to install iCellR
-   
+
+#### CRAN
 Option 1: Install from CRAN (recommended for stable releases)     
 ```r
 install.packages("iCellR")
 ```
 
+#### GitHub
 Option 2: Install the latest development version from GitHub
 
 ```r 
