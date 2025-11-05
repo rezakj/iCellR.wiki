@@ -93,3 +93,51 @@ my.obj <- run.phenograph(my.obj, k = 100, data.type = "pca", dims=1:10)
 #	min.clust = 2,
 #	dims = 1:10)
 ```
+### Visualize data after clustering results 
+
+```r
+# plot clusters (in the figures below clustering is done based on KNetL) 
+# example: # my.obj <- iclust(my.obj, k = 150, data.type = "knetl") 
+
+A <- cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
+B <- cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+C <- cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+D <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+```
+
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts_not_in_order.png"/>   
+</p>
+
+
+
+### Re-numbering clusters based on their distances (optional): 
+
+This step rearranges clusters so that they appear in a more consecutive order based on gene expression similarities.
+
+This re-ordering can be visually beneficial when analyzing your heatmap after identifying marker genes. Similar cell communities will appear next to each other, making it easier to visually examine and compare them. Additionally, it can help in deciding which clusters may need merging or adjustment.
+
+```r
+my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "distance")
+#my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "random")
+```
+
+Re-plot
+
+```r 
+A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
+B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
+
+library(gridExtra)
+grid.arrange(A,B,C,D)
+```
+
+<p align="center">
+    <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.png"/>    
+</p>
+
