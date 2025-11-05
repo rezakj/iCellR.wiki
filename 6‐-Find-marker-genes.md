@@ -124,19 +124,23 @@ for(i in genelist){
     eval(call("<-", as.name(NameCol), MyPlot))
 }
 ```
-Scatter Plot 
+Write all the plots made using the function above 
 ```r 
 library(cowplot)
+
+# make a list of all plots
 filenames <- ls(pattern="PL_")
 
+# add the cluster plot to the list
 B <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.1,cell.transparency = 1,anno.clust=T)
 filenames <- c("B",filenames)
 
+# write as PNG
 png('genes_KNetL.png',width = 15, height = 12, units = 'in', res = 300)
 plot_grid(plotlist=mget(filenames))
 dev.off()
 ```
-Heatmap
+Heatmap of the marker genes 
 ```r 
 heatmap.gg.plot(my.obj, gene = genelist, interactive = F, cluster.by = "clusters")
 ```
