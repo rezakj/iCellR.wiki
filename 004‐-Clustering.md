@@ -20,7 +20,7 @@ This function offers a wide range of options to explore your data using various 
 
 Adjust sensitivity for more or less clusters. 
 
-Top 10 PCs generally works best for most data. Use `opt.pcs.plot(my.obj)` to find suggested optimal number of PCs to be used, we suggestr using 10. 
+Using the top 10 PCs generally works best for most datasets. Use `opt.pcs.plot(my.obj)` to find the suggested optimal number of PCs to use. We recommend using 10.
 
 ```
 my.obj <- iclust(my.obj, sensitivity = 150, data.type = "pca", dims=1:10)
