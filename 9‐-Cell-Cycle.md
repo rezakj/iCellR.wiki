@@ -20,11 +20,12 @@ S <- readLines(system.file('extdata', 'S.txt', package = 'iCellR'))
 # Tirosh scoring method (recomanded)
 my.obj <- cell.cycle(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S"), scoring.method = "tirosh")
 
-# Coverage scoring method (recomanded)
+# Coverage scoring method (also recomanded)
 # my.obj <- cell.cycle(my.obj, scoring.List = c("G0","G1S","G2M","M","MG1","S"), scoring.method = "coverage")
+```
 
-# plot cell cycle
-
+Plot
+```r
 A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T,col.by = "cc")
 B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T, col.by = "cc")
 C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T, col.by = "cc")
