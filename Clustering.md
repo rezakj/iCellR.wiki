@@ -1,4 +1,4 @@
-- Clustering
+Clustering
 
 We provide three functions to run the clustering method of your choice:
 
@@ -45,28 +45,34 @@ my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl")
 
 # data.type could be umap or tsne, etc. 
 ```
-Other examples: 
+
+- Other examples for iclust: 
 
 ```r 
-# my.obj <- iclust(my.obj,
-#    dist.method = "euclidean",
-#    sensitivity = 100,
-#    dims = 1:10,
-#    data.type = "pca")
-
-# or
-# run.phenograph
-# my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
+my.obj <- iclust(my.obj, sensitivity = 150, data.type = "umap")
 
 # or 
-# run.clustering
-# my.obj <- run.clustering(my.obj, 
-#	clust.method = "kmeans", 
-#	dist.method = "euclidean",
-#	index.method = "silhouette",
-#	max.clust = 25,
-#	min.clust = 2,
-#	dims = 1:10)
+
+my.obj <- iclust(my.obj, sensitivity = 150, data.type = "tsne")
+```
+
+- or use run.phenograph instead of iclust
+
+```r
+my.obj <- run.phenograph(my.obj, k = 100, data.type = "pca", dims=1:10)
+
+```
+
+- Alternatively, use the `run.clustering` function to pick and customize your adventure.
+
+```r 
+ my.obj <- run.clustering(my.obj, 
+	clust.method = "kmeans", 
+	dist.method = "euclidean",
+	index.method = "silhouette",
+	max.clust = 25,
+	min.clust = 2,
+	dims = 1:10)
 
 # If you want to manually set the number of clusters, and not used the predicted optimal number, set the minimum and maximum to the number you want:
 #my.obj <- run.clustering(my.obj, 
