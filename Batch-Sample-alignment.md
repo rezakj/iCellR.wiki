@@ -18,7 +18,10 @@ For batch alignment, simply run the command below. This will replace your origin
 my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CPCA", method = "gene.model", gene.list = my.obj@gene.model)
 ```
 
-#### Example with 9 sample datasets
+
+
+
+# To explore further, here’s an example run using 9 sample datasets:
 
 #### 1- How to perform Combined Principal Component Alignment (CPCA)
 
