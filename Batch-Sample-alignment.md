@@ -9,9 +9,20 @@ Batch correction (sample alignment) methods:
 
 5- CPCA + <img src="https://github.com/rezakj/scSeqR/blob/master/doc/logo.png" alt="drawing" width="30"/> KNetL based clustering (iCellR)*** recommended for best results!
 
-### 1- How to perform Combined Principal Component Alignment (CPCA)
 
-We analyzed nine PBMC sample datasets provided by the Broad Institute to detect batch
+#### Run CPCA
+
+For batch alignment, simply run the command below. This will replace your original PCA data with batch-aligned data. However, you will need to re-run processes such as UMAP, KNetL, t-SNE, clustering, and marker detection afterward.
+
+```r
+my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CPCA", method = "gene.model", gene.list = my.obj@gene.model)
+```
+
+#### Example with 9 sample datasets
+
+#### 1- How to perform Combined Principal Component Alignment (CPCA)
+
+Here we analyzed nine PBMC sample datasets provided by the Broad Institute to detect batch
 differences. These datasets were generated using varying technologies, including 10x
 Chromium v2 (3 samples), 10x Chromium v3, CEL-Seq2, Drop-seq, inDrop, Seq-Well and
 SMART-Seq. For more info read:
@@ -112,7 +123,7 @@ dev.off()
 </p>
 
 
-### 2- How to perform Combined Coverage Correction Alignment (CCCA)
+#### 2- How to perform Combined Coverage Correction Alignment (CCCA)
 
 ```r
 # same as above only change the option to CCCA
@@ -125,7 +136,7 @@ my.obj <- iba(my.obj,dims = 1:30, k = 10,ba.method = "CCCA", method = "gene.mode
 </p>
 
 
-### 3- How to perform mutual nearest neighbor (MNN) sample alignment 
+#### 3- How to perform mutual nearest neighbor (MNN) sample alignment 
 
 ```r
 # same as above only use run.mnn function instead of iba.
@@ -144,7 +155,7 @@ detach("package:scran", unload=TRUE)
 </p>
 
 
-### 4- How to perform Seurat's MultiCCA sample alignment 
+#### 4- How to perform Seurat's MultiCCA sample alignment 
 
 ```r
 # same as above only use run.anchor function instead of iba.
@@ -164,7 +175,7 @@ my.obj <- run.anchor(my.obj,
   <img src="https://github.com/rezakj/scSeqR/blob/master/doc/aSeurat.png" />
 </p>
 
-### 5- How to perform CPCA + KNetL based clustering for sample alignment/integration 
+#### 5- How to perform CPCA + KNetL based clustering for sample alignment/integration 
 
 ```r
 ## download an object of 9 PBMC samples 
