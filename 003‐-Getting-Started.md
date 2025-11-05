@@ -561,3 +561,27 @@ grid.arrange(A, B, C, D)
 <p align="center">
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/All.not.Clustered.png"/>   
 </p>
+
+#### Save your iCellR object
+
+Saving your iCellR object allows you to preserve your analysis results and reload them later without having to rerun the pipeline.
+
+- Option 1:
+
+```r
+# Save the iCellR object to a file
+save(my.obj, file = "my.obj.Robj")
+
+# To load the object later
+load("my.obj.Robj")
+
+```
+- Option 2:
+  
+```r
+# Save the iCellR object to a file
+saveRDS(my.obj, file = "my_iCellR_object.rds")
+
+# To load the object later
+my.obj <- readRDS("my_iCellR_object.rds")
+```        
