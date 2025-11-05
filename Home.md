@@ -19,7 +19,7 @@ install.packages("iCellR")
 # install.packages('iCellR/', repos = NULL, type = "source")
 ```
 
-### Download a sample data
+Download a sample data
 
 - Download and unzip a publicly available sample [PBMC](https://en.wikipedia.org/wiki/Peripheral_blood_mononuclear_cell) scRNA-Seq data.
 
