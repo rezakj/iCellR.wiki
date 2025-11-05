@@ -141,3 +141,14 @@ grid.arrange(A,B,C,D)
     <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.png"/>    
 </p>
 
+### Cluster QC
+
+```r
+clust.stats.plot(my.obj, plot.type = "box.mito", interactive = F)
+
+clust.stats.plot(my.obj, plot.type = "box.gene", interactive = F)
+```
+<p align="center">
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-mito_ratio.png" width="400"/>
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-gene_cov.png" width="400"/>
+</p>
