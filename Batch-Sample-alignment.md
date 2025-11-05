@@ -1,4 +1,4 @@
-### Batch correction (sample alignment) methods:
+Batch correction (sample alignment) methods:
 1- CPCA (iCellR)** recommended (faster than CCCA)
 
 2- CCCA (iCellR)* recommended
