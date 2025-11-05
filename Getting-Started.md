@@ -4,6 +4,8 @@
 	<img src="https://github.com/rezakj/scSeqR/blob/master/doc/Slide8.png"/>
 </p>
 
+- Load data 
+
  Load from sparse matrix format
 ```r
 # Step 1: Load the required library
@@ -60,7 +62,7 @@ If you want to see the help page for any function in R, simply use a question ma
 ?load10x
 ```
 
- Aggregate data
+ - Aggregate data
      
 Conditions in iCellR are defined or displayed in the column names of the data and are separated by an underscore `(_)` sign. If you want to merge multiple datasets (data frames/matrices) into one file and run iCellR in aggregate mode (combining all samples together), you can accomplish this using the `data.aggregation` function. 
 
@@ -186,7 +188,7 @@ stats.plot(my.obj, plot.type = "point.gene.umi", out.name = "gene-umi-plot")
   <img src="https://github.com/rezakj/scSeqR/blob/dev/doc/out6.gif" width="400"/>
 </p>
 
-### Filtering Options in iCellR
+- Filtering Options in iCellR
 
 The iCellR package provides flexibility to filter single-cell RNA-seq datasets based on various metrics, helping improve data quality and remove unwanted cells or genes from the analysis. You can filter your data using the following criteria:
 
@@ -239,7 +241,7 @@ dim(my.obj@main.data)
 # Output: [1] 32738  2637
 ```
 
-### Down sampling 
+- Down sampling 
 
 What is Down-Sampling?
 
@@ -249,7 +251,7 @@ Why?:
 
 Prevent bias in downstream analyses caused by unequal cell counts across conditions.
 
-### Down-Sampling: Important Considerations
+ Down-Sampling: Important Considerations
 
 This step is optional and should be used with caution, as it is generally `not recommended`. Down-sampling may result in the loss of important or rare cell populations, which can impact the accuracy of your analysis, especially for heterogeneous datasets with diverse cell types.
 
@@ -274,7 +276,7 @@ Ultimately, the decision to down-sample should be made based on your `specific e
 #Down-sampling has equalized the number of cells across all conditions at 877 cells each.
 ```
 
-### Normalization in iCellR
+- Normalization in iCellR
 Normalization is an essential step in single-cell RNA sequencing analysis. iCellR provides several options for normalization, and you can choose the best approach depending on your study objectives and dataset characteristics.
 
 Options for Normalization:
@@ -293,7 +295,7 @@ You can normalize your data using external tools, like:
 
 After normalization, you can import the externally normalized data into iCellR for further analysis.
 
-### "Ranked GLSF" Normalization:
+- "Ranked GLSF" Normalization:
 What is it?
 
 Ranked Geometric Library Size Factor (ranked.glsf) is inspired by DESeq2's Geometric Mean Size Factor normalization, but adapted for single-cell challenges.
@@ -335,7 +337,7 @@ After initial filtering and normalization, a second QC step can be performed to 
 #	back.col = "white")
 ``` 
 
-### Scale data (optional)
+- Scale data (optional)
 Why Scaling is Not Required in iCellR
 
 In iCellR, scaling the data is handled dynamically or "on the fly" during tasks such as plotting or running dimensionality reduction methods like PCA. 
@@ -350,7 +352,7 @@ Here's why this design is beneficial:
 # my.obj <- data.scale(my.obj)
 ```
 
-### Gene stats
+- Gene stats
 Gene statistics typically involve summarizing the behavior or characteristics of genes across cells in your scRNA-seq dataset. iCellR provides tools to calculate and explore gene-level info, such as:
 
 `Gene Expression Levels`:
@@ -386,7 +388,7 @@ head(my.obj@gene.data[order(my.obj@gene.data$numberOfCells, decreasing = T),])
 #27190 2.661361e+01       all
 ```
 
-### Make a gene model for clustering
+- Make a gene model for clustering
 Creating a gene model for clustering in single-cell RNA-seq analysis involves selecting a subset of genes (e.g., highly variable genes, marker genes, or genes of interest) that are most informative for identifying cell clusters. This process helps reduce noise and focus on biologically relevant features for unsupervised clustering.
 
 This function will help you find a good number of genes to use for running PCA. 
@@ -431,7 +433,7 @@ To view an the html interactive plot click on this links: [Dispersion plot](http
 </p>
 
 
-### Perform Principal component analysis (PCA)
+- Perform Principal component analysis (PCA)
 
 Principal Component Analysis (PCA) is a fundamental dimensionality reduction technique often used in single-cell RNA-seq analysis to represent high-dimensional gene expression data in a lower-dimensional space. However, PCA does not harmonize or integrate or batch align the data. 
 
@@ -465,22 +467,22 @@ For finding top genes in the top principal components (PCs) and re-running PCA t
 #my.obj <- run.pca(my.obj, method = "gene.model", gene.list = my.obj@gene.model,data.type = "main")
 ```        
 
-### Perform tSNE, UMAP, KNetL, PHATE, destiny, diffusion maps and more
+- Perform tSNE, UMAP, KNetL, PHATE, destiny, diffusion maps and more
 
-### Run tSNE
+- Run tSNE
 
 ```r
-# tSNE
+- tSNE
 my.obj <- run.pc.tsne(my.obj, dims = 1:10)
 ```
 
-### Run UMAP
+- Run UMAP
 
 ```r
 # UMAP
 my.obj <- run.umap(my.obj, dims = 1:10)
 ```
-### Run KNetL map
+- Run KNetL map
 
 Don't forget to set the zoom in the right range. 
 
@@ -512,7 +514,7 @@ Lower zoom numbers = zoom in.
 
 Higher zoom numbers = zoom out (reverse logic).
 
-### Run diffusion map
+- Run diffusion map
 
 ```r 
 # diffusion map
@@ -539,7 +541,7 @@ Higher zoom numbers = zoom out (reverse logic).
 # my.obj <- run.diffusion.map(my.obj, dims = 1:10, method = "phate")
 ```
 
-### Visualizing the results of dimensionality reductions before clustering (optional)
+- Visualizing the results of dimensionality reductions before clustering (optional)
 
 ```r
 # Generate cluster plots with different methods
@@ -557,181 +559,4 @@ grid.arrange(A, B, C, D)
 
 <p align="center">
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/All.not.Clustered.png"/>   
-</p>
-
-
-### Clustering
-
-We provide three functions to run the clustering method of your choice:
-
-#### A- iclust (** recommended): 
-This function is optimized for iCellR and supports PCA, UMAP, t-SNE, Destiny (diffusion map), PHATE, or KNetL maps as input. It utilizes the `Louvain algorithm` for clustering a graph constructed using k-Nearest Neighbor (KNN), similar to PhenoGraph (Levine et al., Cell, 2015). However, it employs distance values (Euclidean by default) as weights, instead of Jaccard similarity values.
-
-##### B- run.phenograph: 
-R implementation of the `PhenoGraph` algorithm. [Rphenograph](https://github.com/JinmiaoChenLab/Rphenograph) wrapper (Levine et al., Cell, 2015). 
-
-##### C- run.clustering: 
-This function offers a wide range of options to explore your data using various clustering and indexing methods. You can select any combination from the table below to experiment with different approaches and "flavors" of analysis.
-
-| clustering methods | distance methods | indexing methods | 
-| ------------- | ------------- | ------------- |
-| ward.D, ward.D2, single, complete, average, mcquitty, median, centroid, kmeans| euclidean, maximum, manhattan, canberra, binary, minkowski or NULL | kl, ch, hartigan, ccc, scott, marriot, trcovw, tracew, friedman, rubin, cindex, db, silhouette, duda, pseudot2, beale, ratkowsky, ball, ptbiserial, gap, frey, mcclain, gamma, gplus, tau, dunn, hubert, sdindex, dindex, sdbw |
-
-
-### Option 1: Clustering based on KNetL dimentions (or UMAP dimentions)
-
-Conventionally, clustering is performed using PCA data (usually the first 10 dimensions). However, this function allows you to choose t-SNE, UMAP, or KNetL map dimensions as alternatives. If you have fine-tuned your KNetL map and are confident in its results, we recommend clustering based on the KNetL map.
-
-Clustering can be one of the more challenging aspects of data analysis, and adjustments may be necessary based on marker genes. This might involve merging certain clusters, using gating tools (refer to our cell gating tools), or experimenting with different sensitivity values to identify a greater or smaller number of communities.
-
-Notes:
-
-- Adjust sensitivity for more or less clusters. 
-- Lower sensitivity numbers = more clusters.
-- Higher sensitivity numbers = less clusters (reverse logic).
-- 100-150 generally works best for most data. 
-
-```r
-my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl")
-
-# data.type could be umap or tsne, etc. 
-```
-
-### Option 2: Clustering conventionally based on top pcs
-
-Adjust sensitivity for more or less clusters. 
-
-Top 10 PCs generally works best for most data. 
-
-```
-my.obj <- iclust(my.obj, sensitivity = 150, data.type = "pca", dims=1:10)
-
-```
-
-Other examples: 
-
-```r 
-# my.obj <- iclust(my.obj,
-#    dist.method = "euclidean",
-#    sensitivity = 100,
-#    dims = 1:10,
-#    data.type = "pca")
-
-# or
-# run.phenograph
-# my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
-
-# or 
-# run.clustering
-# my.obj <- run.clustering(my.obj, 
-#	clust.method = "kmeans", 
-#	dist.method = "euclidean",
-#	index.method = "silhouette",
-#	max.clust = 25,
-#	min.clust = 2,
-#	dims = 1:10)
-
-# If you want to manually set the number of clusters, and not used the predicted optimal number, set the minimum and maximum to the number you want:
-#my.obj <- run.clustering(my.obj, 
-#	clust.method = "ward.D",
-#	dist.method = "euclidean",
-#	index.method = "ccc",
-#	max.clust = 8,
-#	min.clust = 8,
-#	dims = 1:10)
-
-# more examples 
-
-#my.obj <- run.clustering(my.obj, 
-#	clust.method = "ward.D", 
-#	dist.method = "euclidean",
-#	index.method = "kl",
-#	max.clust = 25,
-#	min.clust = 2,
-#	dims = 1:10)
-```
-
-### Visualize data after clustering results 
-
-```r
-# plot clusters (in the figures below clustering is done based on KNetL) 
-# example: # my.obj <- iclust(my.obj, k = 150, data.type = "knetl") 
-
-A <- cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
-B <- cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
-C <- cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
-D <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
-
-library(gridExtra)
-grid.arrange(A,B,C,D)
-```
-
-<p align="center">
-  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts_not_in_order.png"/>   
-</p>
-
-
-
-### Re-numbering clusters based on their distances (optional): 
-
-This step rearranges clusters so that they appear in a more consecutive order based on gene expression similarities.
-
-This re-ordering can be visually beneficial when analyzing your heatmap after identifying marker genes. Similar cell communities will appear next to each other, making it easier to visually examine and compare them. Additionally, it can help in deciding which clusters may need merging or adjustment.
-
-```r
-my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "distance")
-#my.obj <- clust.ord(my.obj,top.rank = 500, how.to.order = "random")
-```
-
-Re-plot
-
-```r 
-A= cluster.plot(my.obj,plot.type = "pca",interactive = F,cell.size = 0.5,cell.transparency = 1, anno.clust=T)
-B= cluster.plot(my.obj,plot.type = "umap",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
-C= cluster.plot(my.obj,plot.type = "tsne",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
-D= cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.5,cell.transparency = 1,anno.clust=T)
-
-library(gridExtra)
-grid.arrange(A,B,C,D)
-```
-
-<p align="center">
-    <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allclusts.png"/>    
-</p>
-
-### Visualizing sample conditions
-
-Example 1:
-
-```r
-# conditions 
-A <- cluster.plot(my.obj,plot.type = "pca",col.by = "conditions",interactive = F,cell.size = 0.5)
-B <- cluster.plot(my.obj,plot.type = "umap",col.by = "conditions",interactive = F,cell.size = 0.5)
-C <- cluster.plot(my.obj,plot.type = "tsne",col.by = "conditions",interactive = F,cell.size = 0.5)
-D <- cluster.plot(my.obj,plot.type = "knetl",col.by = "conditions",interactive = F,cell.size = 0.5)
-
-library(gridExtra)
-grid.arrange(A,B,C,D)
-```
-
-Example 2:
-
-```r
-
-png('AllConds_clusts_knetl.png', width = 16, height = 8, units = 'in', res = 300)
-cluster.plot(my.obj,
-              cell.size = 0.1,
-              plot.type = "knetl",
-              cell.color = "black",
-              back.col = "white",
-              cell.transparency = 1,
-              clust.dim = 2,
-              interactive = F,cond.facet = T)
-dev.off()
-
-```
- 
-<p align="center">
-      <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Allconds.png"/> 
-	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/AllConds_clusts_knetl.png"/> 
 </p>
