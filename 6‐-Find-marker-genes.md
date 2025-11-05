@@ -96,7 +96,7 @@ dev.off()
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_bubble_gg_genes.png" width="400"/>
 </p>
 
-### Multiple plots
+#### Multiple plots for markers
 
 Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
 
