@@ -57,7 +57,11 @@ colnames(my.data) <- MyUMIs
 ```r
 my.obj <- make.obj(my.data)
 
+# make the raw data to also be the main data
 my.obj@main.data <- my.obj@raw.data
+
+# normalize using iCellR normalization
+# my.obj <- norm.data(my.obj, norm.method = "ranked.glsf", top.rank = 500) 
 
 my.obj@umap.data <- myUMAP
 my.obj@best.clust <- MyClust
