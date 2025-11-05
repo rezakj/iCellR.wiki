@@ -141,6 +141,9 @@ Take the HTO IDs that passed filtering
 #### create new files (matrices) for each HTO (with number of cells added to the folder names)
 ```r 
 library(Matrix)
+
+# run this function. This will generate and write each sample out. 
+
 for(i in bestHTOs){
 	sample <- row.names(subset(data,data$assignment.annotation == i))
 	message(paste(" getting sample",i,"..."))
