@@ -1,0 +1,89 @@
+- Clustering
+
+We provide three functions to run the clustering method of your choice:
+
+- iclust (** recommended): 
+This function is optimized for iCellR and supports PCA, UMAP, t-SNE, Destiny (diffusion map), PHATE, or KNetL maps as input. It utilizes the `Louvain algorithm` for clustering a graph constructed using k-Nearest Neighbor (KNN), similar to PhenoGraph (Levine et al., Cell, 2015). However, it employs distance values (Euclidean by default) as weights, instead of Jaccard similarity values.
+
+- run.phenograph: 
+R implementation of the `PhenoGraph` algorithm. [Rphenograph](https://github.com/JinmiaoChenLab/Rphenograph) wrapper (Levine et al., Cell, 2015). 
+
+- run.clustering: 
+This function offers a wide range of options to explore your data using various clustering and indexing methods. You can select any combination from the table below to experiment with different approaches and "flavors" of analysis.
+
+| clustering methods | distance methods | indexing methods | 
+| ------------- | ------------- | ------------- |
+| ward.D, ward.D2, single, complete, average, mcquitty, median, centroid, kmeans| euclidean, maximum, manhattan, canberra, binary, minkowski or NULL | kl, ch, hartigan, ccc, scott, marriot, trcovw, tracew, friedman, rubin, cindex, db, silhouette, duda, pseudot2, beale, ratkowsky, ball, ptbiserial, gap, frey, mcclain, gamma, gplus, tau, dunn, hubert, sdindex, dindex, sdbw |
+
+
+### Option 1: Clustering conventionally based on top pcs
+
+Adjust sensitivity for more or less clusters. 
+
+Top 10 PCs generally works best for most data. 
+
+```
+my.obj <- iclust(my.obj, sensitivity = 150, data.type = "pca", dims=1:10)
+
+```
+
+### Option 2: Clustering based on KNetL dimentions (or UMAP dimentions)
+
+Conventionally, clustering is performed using PCA data (usually the first 10 dimensions). However, this function allows you to choose t-SNE, UMAP, or KNetL map dimensions as alternatives. If you have fine-tuned your KNetL map and are confident in its results, we recommend clustering based on the KNetL map.
+
+Clustering can be one of the more challenging aspects of data analysis, and adjustments may be necessary based on marker genes. This might involve merging certain clusters, using gating tools (refer to our cell gating tools), or experimenting with different sensitivity values to identify a greater or smaller number of communities.
+
+Notes:
+
+- Adjust sensitivity for more or less clusters. 
+- Lower sensitivity numbers = more clusters.
+- Higher sensitivity numbers = less clusters (reverse logic).
+- 100-150 generally works best for most data. 
+
+```r
+my.obj <- iclust(my.obj, sensitivity = 150, data.type = "knetl")
+
+# data.type could be umap or tsne, etc. 
+```
+Other examples: 
+
+```r 
+# my.obj <- iclust(my.obj,
+#    dist.method = "euclidean",
+#    sensitivity = 100,
+#    dims = 1:10,
+#    data.type = "pca")
+
+# or
+# run.phenograph
+# my.obj <- run.phenograph(my.obj,k = 100,dims = 1:10)
+
+# or 
+# run.clustering
+# my.obj <- run.clustering(my.obj, 
+#	clust.method = "kmeans", 
+#	dist.method = "euclidean",
+#	index.method = "silhouette",
+#	max.clust = 25,
+#	min.clust = 2,
+#	dims = 1:10)
+
+# If you want to manually set the number of clusters, and not used the predicted optimal number, set the minimum and maximum to the number you want:
+#my.obj <- run.clustering(my.obj, 
+#	clust.method = "ward.D",
+#	dist.method = "euclidean",
+#	index.method = "ccc",
+#	max.clust = 8,
+#	min.clust = 8,
+#	dims = 1:10)
+
+# more examples 
+
+#my.obj <- run.clustering(my.obj, 
+#	clust.method = "ward.D", 
+#	dist.method = "euclidean",
+#	index.method = "kl",
+#	max.clust = 25,
+#	min.clust = 2,
+#	dims = 1:10)
+```
