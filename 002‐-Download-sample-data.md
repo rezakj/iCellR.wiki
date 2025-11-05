@@ -1,6 +1,6 @@
 - Download and unzip a publicly available sample [PBMC](https://en.wikipedia.org/wiki/Peripheral_blood_mononuclear_cell) scRNA-Seq data.
 
-#### in R
+#### In R
 Set your working directory to the location where you want the file to be downloaded to
 ```r
 setwd("/your/download/directory")
@@ -27,7 +27,7 @@ untar("pbmc3k_filtered_gene_bc_matrices.tar.gz")
 list.files()
 ```
 
-#### in your browser
+#### In your browser
 Copy and paste this link in your web browser to download the file and unzip
 ```
 https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz 
