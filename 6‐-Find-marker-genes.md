@@ -1,3 +1,4 @@
+#### Find markers
 Identifying marker genes for clusters helps define the unique biological characteristics of each cluster. Marker genes are genes whose expression is significantly enriched in a specific cluster compared to others, often showcasing distinct cell populations and functions.
 
 ```r
@@ -54,7 +55,7 @@ head(marker.genes)
 # the rest are the average expression for each cluster
 ```
 
-### Heatmap
+#### Heatmap
 
 ```r
 # find top genes
@@ -84,7 +85,7 @@ heatmap.gg.plot(my.obj, gene = MyGenes, interactive = F, cluster.by = "none", da
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_imputed_sudo.png" width="400"/> 
 </p>
 
-### Bubble heatmap
+#### Bubble heatmap
 
 ```r
 png('heatmap_bubble_gg_genes.png', width = 10, height = 20, units = 'in', res = 300)
@@ -95,82 +96,45 @@ dev.off()
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/heatmap_bubble_gg_genes.png" width="400"/>
 </p>
 
-- Plot genes
+### Multiple plots
+
+Change the section in between `####` signs for different plots (e.g. boxplot, bar, ...). 
 
 ```r
-A <- gene.plot(my.obj, gene = "MS4A1", 
-	plot.type = "scatterplot",
-	interactive = F,
-	out.name = "scatter_plot")
-# PCA 2D	
-B <- gene.plot(my.obj, gene = "MS4A1", 
-	plot.type = "scatterplot",
-	interactive = F,
-	out.name = "scatter_plot",
-	plot.data.type = "umap")
-	
-# Box Plot
-C <- gene.plot(my.obj, gene = "MS4A1", 
-	box.to.test = 0, 
-	box.pval = "sig.signs",
-	col.by = "clusters",
-	plot.type = "boxplot",
-	interactive = F,
-	out.name = "box_plot")
-	
-# Bar plot (to visualize fold changes)	
-D <- gene.plot(my.obj, gene = "MS4A1", 
-	col.by = "clusters",
-	plot.type = "barplot",
-	interactive = F,
-	out.name = "bar_plot")
-	
-library(gridExtra)
-png('gene.plots.png', width = 8, height = 8, units = 'in', res = 300)
-grid.arrange(A,B,C,D)	
+genelist = c("MS4A1","GNLY","FCGR3A","NKG7","CD14","CD3E","CD8A","CD4","GZMH","CCR7","CD68")
+
+rm(list = ls(pattern="PL_"))
+for(i in genelist){
+####
+    MyPlot <- gene.plot(my.obj, gene = i,
+        interactive = F,
+        cell.size = 0.1,
+        plot.data.type = "knetl",
+        data.type = "main",
+        scaleValue = T,
+        min.scale = 0,max.scale = 2.0,
+        cell.transparency = 1)
+####
+    NameCol=paste("PL",i,sep="_")
+    eval(call("<-", as.name(NameCol), MyPlot))
+}
+
+library(cowplot)
+filenames <- ls(pattern="PL_")
+
+B <- cluster.plot(my.obj,plot.type = "knetl",interactive = F,cell.size = 0.1,cell.transparency = 1,anno.clust=T)
+filenames <- c("B",filenames)
+
+png('genes_KNetL.png',width = 15, height = 12, units = 'in', res = 300)
+plot_grid(plotlist=mget(filenames))
 dev.off()
 
-### same on imputed data 
-
-A <- gene.plot(my.obj, gene = "MS4A1", 
-	plot.type = "scatterplot",
-	interactive = F,
-	data.type = "imputed",
-	out.name = "scatter_plot")
-# PCA 2D	
-B <- gene.plot(my.obj, gene = "MS4A1", 
-	plot.type = "scatterplot",
-	interactive = F,
-	out.name = "scatter_plot",
-	data.type = "imputed",
-	plot.data.type = "umap")
-	
-# Box Plot
-C <- gene.plot(my.obj, gene = "MS4A1", 
-	box.to.test = 0, 
-	box.pval = "sig.signs",
-	col.by = "clusters",
-	plot.type = "boxplot",
-	interactive = F,
-	data.type = "imputed",
-	out.name = "box_plot")
-	
-# Bar plot (to visualize fold changes)	
-D <- gene.plot(my.obj, gene = "MS4A1", 
-	col.by = "clusters",
-	plot.type = "barplot",
-	interactive = F,
-	data.type = "imputed",
-	out.name = "bar_plot")
-	
-library(gridExtra)
-png('gene.plots_imputed.png', width = 8, height = 8, units = 'in', res = 300)
-grid.arrange(A,B,C,D)	
-dev.off()
+# or heatmap 
+# heatmap.gg.plot(my.obj, gene = genelist, interactive = F, cluster.by = "clusters")
 ```
 
 <p align="center">
-	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene_plots.png" />
-	<img src="https://genome.med.nyu.edu/results/external/iCellR/example1/gene_plots_imputed.png" />
+  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Genes.KNetL.png" />
+	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Genes.heatmap.png" />
 </p>
 
