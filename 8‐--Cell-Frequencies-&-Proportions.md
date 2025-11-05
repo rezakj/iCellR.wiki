@@ -41,15 +41,3 @@ clust.cond.info(my.obj, plot.type = "bar.cond", normalize.ncell = T,my.out.put =
 	  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Clust_cond_freq_pie.cond.png" width="400"/>
   <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/Clust_cond_freq_bar.cond.png" width="400"/> 
 </p>
-
-### Cluster QC
-
-```r
-clust.stats.plot(my.obj, plot.type = "box.mito", interactive = F)
-
-clust.stats.plot(my.obj, plot.type = "box.gene", interactive = F)
-```
-<p align="center">
-  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-mito_ratio.png" width="400"/>
-  <img src="https://genome.med.nyu.edu/results/external/iCellR/example1/cluster-gene_cov.png" width="400"/>
-</p>
