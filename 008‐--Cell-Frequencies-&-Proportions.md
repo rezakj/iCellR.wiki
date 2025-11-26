@@ -2,7 +2,7 @@
 
 - Proportions, on the other hand, represent the relative size of each cluster or category compared to the total number of cells, expressed as a fraction or percentage.
 
-Calculate Cell Frequencies and Proportions
+#### Calculate Cell Frequencies and Proportions
 
 ```r
 my.obj <- clust.cond.info(my.obj)
@@ -23,7 +23,7 @@ head(my.obj@my.freq)
 
 ```
 
-Plot Cell Frequencies and Proportions
+#### Plot Cell Frequencies and Proportions
 
 ```r
 clust.cond.info(my.obj, plot.type = "pie", normalize.ncell = TRUE, my.out.put = "plot", normalize.by = "percentage")
