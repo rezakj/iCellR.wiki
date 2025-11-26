@@ -1,4 +1,4 @@
-Single cell ATAC sequencing with scRNA-Seq (scATAC-Seq)
+#### Single cell ATAC sequencing with scRNA-Seq (scATAC-Seq)
 
 ```r
 library("iCellR")
