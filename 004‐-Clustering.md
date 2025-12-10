@@ -67,7 +67,7 @@ my.obj <- run.phenograph(my.obj, k = 100, data.type = "pca", dims=1:10)
 
 ```
 
-- Alternatively, use the `run.clustering` function to pick and customize your adventure.
+### Option 3: Alternatively, use the `run.clustering` function to pick and customize your adventure.
 
 ```r 
  my.obj <- run.clustering(my.obj, 
